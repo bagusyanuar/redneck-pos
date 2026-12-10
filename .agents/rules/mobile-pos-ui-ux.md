@@ -13,12 +13,20 @@ Design and UI standards for **redneck_pos**, prioritizing fast one-handed smartp
 - **Explicit Async & Sync States**: Every async flow must handle **loading**, **empty**, and **error** states cleanly. Display offline/sync status subtly and calmly (offline mode is normal operation, never an alarming error banner that blocks the cashier).
 - **Text Safety**: Guard menu titles, modifier lists, and customer/table labels with `maxLines` and `TextOverflow.ellipsis` (or clean wrapping) inside compact cards.
 
-## 3. Redneck UI Kit (`R` Prefix in `lib/shared/widgets/`)
-- **Consistent `R` Prefix**: Name general-purpose shared UI primitives with the `R` prefix (`RButton`, `RTextField`, `RCard`, `RBadge`, `RChip`, `RBottomSheet`, `RQuantityStepper`) in `lib/shared/widgets/r_<name>.dart`. Prefer them over ad-hoc styled Material widgets inside feature pages.
-- **Centralized Tokens**: Store spacing, border radii, surface roles, and semantic POS colors in `lib/core/theme/` instead of repeating magic numbers across screens.
+## 3. Redneck UI Kit (`R` Prefix in `lib/shared/widgets/`) & Design Tokens
+- **Brand Palette ("Espresso Charcoal & Burnt Terracotta")**:
+  - Primary / Brand CTA: Burnt Terracotta (`#D94E28`)
+  - Ink / Structural Dark: Espresso Charcoal (`#1C1917`)
+  - Light Canvas & Card Surfaces: Warm Alabaster (`#FAF8F5`), Tonal Container (`#F2EFE9`)
+  - Semantic F&B Status Accents: Paid/Synced Emerald (`#059669`), Open Bill/Pending Amber (`#D97706`), Dine-in Cobalt (`#2563EB`), Takeaway Teal (`#0D9488`), Void/Error Crimson (`#DC2626`)
+- **Typography**: `Outfit` (`display*`, `headline*`, `title*`) for headings/categories and `Inter` (`body*`, `label*`) for menu items, forms, and `tabularFigures` currency amounts.
+- **Consistent `R` Prefix**: Name general-purpose shared UI primitives with the `R` prefix (`RButton`, `RTextField`, `RPasswordField`, `RSelectField`, `RCard`, `RListTile`, `RBadge`, `RChip`, `RSegmentedControl`, `RSwitch`, `RRadio`, `RCheckbox`, `RQuantityStepper`, `RNumpad`, `RMoneyText`, `RStickyCartBar`, `RBottomSheet`, `RConfirmDialog`, `RToast`, `RSkeleton`, `REmptyState`) in `lib/shared/widgets/r_<name>.dart`. Prefer them over ad-hoc styled Material widgets inside feature pages.
+- **Base Card Elevation over Borders**: Default base cards (`RCard`, `RCardVariant.elevated`) use `surfaceContainerLowest` (`#FFFFFF`) with an ultra-soft warm shadow and **no border** in Light mode (adapting via tonal surface lift in Dark mode). Reserve `tonal` (shadowless) for nested cards inside bottom sheets/modals and `outlined` for selected states.
+- **Centralized Tokens**: Store spacing, border radii, surface roles, and semantic POS colors in `lib/core/theme/` (`AppColors`, `PosTokens`, `AppTheme`) instead of repeating magic numbers across screens.
 - **Control Density & Height Parity**: Keep `RTextField` and `RButton` aligned across `small` (`40` dp), `medium` (`48` dp), and `large` (`56` dp) presets.
-- **Icons**: Prefer a consistent icon set (`lucide_icons_flutter` when added, or Material Symbols/Icons consistently) and never rely on bare unstyled icons alone where clear labels improve cashier speed.
+- **Icons**: Prefer `lucide_icons_flutter` (`LucideIcons.*`, e.g., `18` dp) consistently across forms, buttons, and POS cards, paired with clear labels where cashier speed benefits.
 - **Slot-Based Composition & Zero Coupling**: Prefer `Widget` slots (`child`, `leading`, `trailing`, `footer`) and sensible Material 3 defaults with optional overrides. Shared widgets must remain **pure UI** — never import `features/` or Riverpod providers inside `lib/shared/widgets/`.
+- **Widgetbook Preview**: Maintain preview stories in `widgetbook/stories/shared/` for every shared `R` component (`flutter run -t widgetbook/main.dart`).
 
 ## 4. Visual Craft & Anti-AI-Slop Standards
 - **Purposeful POS Hierarchy**: Prioritize scannable menu items, high-contrast primary CTAs (e.g., Pay / Save Bill), and unmistakable separation between **Dine-in**, **Takeaway**, **Open Bill**, **Paid**, and **Void/Refund** states using semantic color tokens + badges (never color alone).

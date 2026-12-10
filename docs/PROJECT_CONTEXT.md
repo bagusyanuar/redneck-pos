@@ -46,7 +46,10 @@ Observed in `pubspec.yaml`:
 
 ### E. Application Architecture
 - [x] **Architecture & State Management:** **Feature-First Clean Architecture** (`domain`, `data`, `presentation`) with **`flutter_riverpod`** (`Notifier`, `AsyncNotifier`, `StreamNotifier`) and `Result<T>` / `Failure` error boundaries (adapted from `vgreen` baseline).
-- [x] **Shared UI Kit Convention:** `R`-prefixed pure UI primitives (`RButton`, `RTextField`, `RCard`, etc.) in `lib/shared/widgets/`.
+- [x] **Design System & Shared UI Kit:**
+  - **Palette:** Espresso Charcoal (`#1C1917`) + Burnt Terracotta (`#D94E28`) on Warm Alabaster (`#FAF8F5`), with semantic F&B accents (Paid Emerald `#059669`, Open Bill Amber `#D97706`, Dine-in Blue `#2563EB`, Takeaway Teal `#0D9488`, Void/Error Crimson `#DC2626`).
+  - **Typography & Icons:** `Outfit` (Display/Headings) + `Inter` (UI/Body & tabular currency numbers) + `lucide_icons_flutter`.
+  - **Shared UI Kit & Preview:** `R`-prefixed pure UI primitives (`RButton`, `RTextField`, `RCard`, `RBadge`, `RChip`, `RQuantityStepper`, `RMoneyText`, `RStickyCartBar`, etc.) in `lib/shared/widgets/`, previewed via `widgetbook/`.
 - [x] **Local Persistence & Sync Strategy:** **Offline-first SQLite** paired with **PowerSync + PostgreSQL** for cloud sync (Pro/Enterprise tiers).
 - [x] **Tiering & Feature Flags:** Capability-based feature flag system (**Lite / Pro / Enterprise**).
 - [x] **Backend & Auth:** **Custom Backend in Go (Golang)** over **PostgreSQL** — responsible for authentication, tenant/RBAC validation, PowerSync `uploadData` write endpoints, and entitlement APIs.
@@ -81,3 +84,4 @@ Observed in `pubspec.yaml`:
 | 2026-12-10 | Architecture set to **Offline-first with PowerSync + PostgreSQL** and **Lite / Pro / Enterprise** feature flags | Lite runs locally without cloud sync; Pro+ enables PowerSync cloud sync; capability flags govern tier features. |
 | 2026-12-10 | Backend stack set to **Custom Go (Golang) backend** + **5 architectural guardrails locked** | Go backend handles auth, PowerSync `uploadData` writes, and entitlements; tier feature matrix deferred to a future session. |
 | 2026-12-10 | Architecture, `AGENTS.md`, rules, and skills adapted from `vgreen` baseline | Feature-First Clean Architecture + Riverpod + `R`-prefixed UI kit + offline-first POS rules & skills set up in `.agents/`. |
+| 2026-12-10 | Design system locked (**Espresso Charcoal + Burnt Terracotta**, `Outfit` + `Inter`, `lucide_icons_flutter`, `Widgetbook`) | Warm high-contrast F&B palette avoiding clash with red Void/Error actions; `Inter` provides crisp `tabularFigures` for currency. |
