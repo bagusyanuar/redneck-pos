@@ -1,23 +1,24 @@
 ---
 name: git-commit
 description: >-
-  Create well-structured, descriptive Git commits following Conventional Commits
-  with pre-commit safety and quality checks for redneck_pos. Use when the user
-  asks to commit changes, write a commit message, or review staged/unstaged diffs
-  before committing.
+  Create well-structured, context-split Git commits following Conventional
+  Commits with changelog descriptions, pre-commit safety/quality checks, and
+  mandatory y/n user confirmation for redneck_pos. Use when the user asks to
+  commit changes, write a commit message, or review staged/unstaged diffs before
+  committing.
 ---
 
 # Git Commit
 
-Create clean, atomic, and descriptive commits tailored to `redneck_pos`.
+Create clean, atomic, context-separated commits tailored to `redneck_pos`, always previewing the split plan and changelogs for explicit `y/n` confirmation before committing.
 
 ## Commit Message Format (Conventional Commits)
 
 ```text
 <type>(<scope>): <short imperative summary>
 
-- <what changed and why (concise bullet)>
-- <secondary change or verification note, if applicable>
+- <changelog item 1: what changed and why>
+- <changelog item 2: key behavior, edge case, or verification note>
 ```
 
 ### Allowed Types
@@ -27,7 +28,7 @@ Create clean, atomic, and descriptive commits tailored to `redneck_pos`.
 - `style`: Formatting, lint, or UI polish only
 - `test`: Adding or updating unit/widget tests
 - `docs`: Documentation, rules, or skills updates
-- `build`: Gradle, dependencies (`pubspec.yaml`), or build config
+- `build`: Gradle, dependencies (`pubspec.yaml` / `pubspec.lock`), or build config
 - `chore`: Tooling, `.gitignore`, hooks, or maintenance
 
 ### Common Scopes
@@ -36,20 +37,21 @@ Create clean, atomic, and descriptive commits tailored to `redneck_pos`.
 - Platform/tooling: `android`, `deps`, `git`, `skills`, `rules`
 
 ### Writing Rules
-- Subject line: lowercase, imperative mood ("add", "fix", "update", not "added"), no trailing period, max ~72 characters.
-- Body: 1–4 concise bullets explaining **what** changed and **why** (not just repeating filenames).
-- Keep commits focused: if unrelated changes exist, suggest splitting into separate commits.
+- **Subject line:** lowercase, imperative mood ("add", "fix", "update", not "added"), no trailing period, max ~72 characters.
+- **Changelog body:** 1–5 concise bullet points describing **what** changed and **why** (clear enough to serve as release/changelog notes, not just repeating filenames).
+- **Split by context:** Never bundle unrelated changes (e.g., `build(deps)` + `docs` + `feat` + `fix` + `chore`) into one monolithic commit. Group files into separate logical commits by change type and scope.
 
 ## Step-by-Step Procedure
 
-### 1. Inspect Repository State
+### 1. Inspect Repository State & Diffs
 Run:
 ```bash
 git status
 git diff --stat
 ```
-Check staged and unstaged changes:
-- Ensure **no** secrets, `.env` files, keystores (`*.jks`, `*.keystore`), or generated build artifacts (`build/`) are included.
+Inspect modified/untracked files carefully:
+- Ensure **no** secrets, `.env` files, keystores (`*.jks`, `*.keystore`), or ignored/generated artifacts (e.g., `graphify-out/`, `build/`) are included.
+- If a single file contains changes from two distinct contexts, note it explicitly to the user (propose hunk splitting or assign it to the dominant context).
 
 ### 2. Pre-Commit Verification (when Dart/Flutter files changed)
 If any `.dart` files or `pubspec.yaml` were modified:
@@ -58,15 +60,35 @@ dart format --output=none --set-exit-if-changed .
 flutter analyze
 flutter test
 ```
-Do not commit broken formatting, analyzer errors, or failing tests unless the user explicitly asks for a WIP commit.
+Do not propose or execute commits with broken formatting, analyzer errors, or failing tests unless the user explicitly asks for a WIP commit.
 
-### 3. Draft & Confirm Commit Message
-Present the list of files to be committed and the proposed commit message to the user for confirmation (unless the user already asked to commit directly without preview).
+### 3. Plan Context-Split Commits & Draft Changelogs
+Group the pending files into an ordered list of atomic commits (e.g., `chore`/`build` → `docs` → `refactor` → `feat`/`fix` → `test`, or keep tightly coupled unit/widget tests with their `feat` when appropriate).
 
-### 4. Stage & Commit
-Stage the intended files explicitly (avoid blind `git add -A` if unrelated untracked files exist) and commit:
+Present the full plan to the user:
+- Total number of proposed commits (`Commit 1`, `Commit 2`, ...)
+- Exact file list per commit
+- Proposed `<type>(<scope>): <subject>` and **changelog description bullets** for each commit
+- Verification check results
+
+### 4. Mandatory User Confirmation (`y/n`)
+**Always** ask the user explicitly for confirmation before staging (`git add`) or committing (`git commit`):
+> *"Apakah rencana split commit dan deskripsi changelog di atas sudah sesuai? (y/n)"*
+
+- Wait for an explicit `y` / approval.
+- If the user replies `n` or requests adjustments (e.g., merge/split commits, rename scope, edit changelog), revise the plan and confirm again before executing.
+
+### 5. Stage & Execute Commits Sequentially
+After user confirmation, execute each planned commit in order using explicit file paths (never blind `git add -A` when untracked/unrelated files exist):
 ```bash
-git add <files>
-git commit -m "<subject>" -m "<body>"
+git add <commit_1_files>
+git commit -m "<subject_1>" -m "<changelog_body_1>"
+
+git add <commit_2_files>
+git commit -m "<subject_2>" -m "<changelog_body_2>"
 ```
-Verify with `git log -1 --stat`.
+Verify the resulting history and working tree:
+```bash
+git log -n <commit_count> --stat
+git status
+```
