@@ -1,0 +1,26 @@
+# Mobile-First POS UI, Ergonomics & Visual Craft
+
+Design and UI standards for **redneck_pos**, prioritizing fast one-handed smartphone operation for UMKM F&B staff while staying adaptable for future Tablet/Desktop layouts.
+
+## 1. Mobile-First POS Ergonomics
+- **Portrait Smartphone Priority**: Design primary cashier flows for portrait mobile screens first (catalog browsing, variant/modifier bottom sheets, sticky bottom cart bar, quick tender checkout). Keep layouts responsive via `LayoutBuilder` where practical for future tablet split-pane expansion.
+- **Thumb-Zone & Fast Tap Targets**: Ensure all interactive controls (menu cards, `+`/`-` quantity steppers, payment keys, action buttons) have a minimum touch target of `48x48` dp with clear visual feedback (`InkWell` / haptic-friendly spacing).
+- **Overflow Prevention**: Always guard screens with `SafeArea`, `Expanded` / `Flexible`, and scrollable containers (`ListView`, `CustomScrollView`, `SingleChildScrollView`) so layouts never overflow on small Android screens, high font-scale settings, or when the soft keyboard opens.
+- **Flexible Dine-in & Takeaway UX**: Support both immediate **Pay-First** checkout and **Open Bill** (Dine-in table or customer name/queue number) without forcing merchants to configure complex floor plans before taking their first order.
+
+## 2. Readability, Money Formatting & Async States
+- **Tabular Numbers for Currency & Totals**: Use `fontFeatures: [FontFeature.tabularFigures()]` on prices, line-item subtotals, taxes, totals, and cash-change displays so digits align cleanly during rapid quantity changes.
+- **Explicit Async & Sync States**: Every async flow must handle **loading**, **empty**, and **error** states cleanly. Display offline/sync status subtly and calmly (offline mode is normal operation, never an alarming error banner that blocks the cashier).
+- **Text Safety**: Guard menu titles, modifier lists, and customer/table labels with `maxLines` and `TextOverflow.ellipsis` (or clean wrapping) inside compact cards.
+
+## 3. Redneck UI Kit (`R` Prefix in `lib/shared/widgets/`)
+- **Consistent `R` Prefix**: Name general-purpose shared UI primitives with the `R` prefix (`RButton`, `RTextField`, `RCard`, `RBadge`, `RChip`, `RBottomSheet`, `RQuantityStepper`) in `lib/shared/widgets/r_<name>.dart`. Prefer them over ad-hoc styled Material widgets inside feature pages.
+- **Centralized Tokens**: Store spacing, border radii, surface roles, and semantic POS colors in `lib/core/theme/` instead of repeating magic numbers across screens.
+- **Control Density & Height Parity**: Keep `RTextField` and `RButton` aligned across `small` (`40` dp), `medium` (`48` dp), and `large` (`56` dp) presets.
+- **Icons**: Prefer a consistent icon set (`lucide_icons_flutter` when added, or Material Symbols/Icons consistently) and never rely on bare unstyled icons alone where clear labels improve cashier speed.
+- **Slot-Based Composition & Zero Coupling**: Prefer `Widget` slots (`child`, `leading`, `trailing`, `footer`) and sensible Material 3 defaults with optional overrides. Shared widgets must remain **pure UI** — never import `features/` or Riverpod providers inside `lib/shared/widgets/`.
+
+## 4. Visual Craft & Anti-AI-Slop Standards
+- **Purposeful POS Hierarchy**: Prioritize scannable menu items, high-contrast primary CTAs (e.g., Pay / Save Bill), and unmistakable separation between **Dine-in**, **Takeaway**, **Open Bill**, **Paid**, and **Void/Refund** states using semantic color tokens + badges (never color alone).
+- **No Generic Template Slop**: Avoid monotonous identical stacked cards, plain lone white form cards on empty backgrounds, or raw default `OutlineInputBorder` + `CircularProgressIndicator` everywhere when tonal surface layering (`surface`, `surfaceContainerLow`, `surfaceContainer`) and structured headers/sheets fit better.
+- **Theming**: Always read colors and typography from `Theme.of(context)` (`ColorScheme`, `TextTheme`) so Light/Dark modes and brand tokens stay consistent.

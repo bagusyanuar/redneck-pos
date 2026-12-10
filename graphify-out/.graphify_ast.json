@@ -1,0 +1,4752 @@
+{
+  "nodes": [
+    {
+      "id": "android_app_build_gradle",
+      "label": "build.gradle.kts",
+      "file_type": "code",
+      "source_file": "android/app/build.gradle.kts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "android_app_src_main_kotlin_com_example_redneck_pos_mainactivity",
+      "label": "MainActivity.kt",
+      "file_type": "code",
+      "source_file": "android/app/src/main/kotlin/com/example/redneck_pos/MainActivity.kt",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "android_app_src_main_kotlin_com_example_redneck_pos_mainactivity_mainactivity",
+      "label": "MainActivity",
+      "file_type": "code",
+      "source_file": "android/app/src/main/kotlin/com/example/redneck_pos/MainActivity.kt",
+      "source_location": "L5",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "flutteractivity",
+      "label": "FlutterActivity",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "android_build_gradle",
+      "label": "build.gradle.kts",
+      "file_type": "code",
+      "source_file": "android/build.gradle.kts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "android_settings_gradle",
+      "label": "settings.gradle.kts",
+      "file_type": "code",
+      "source_file": "android/settings.gradle.kts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "ios_runner_appdelegate",
+      "label": "AppDelegate.swift",
+      "file_type": "code",
+      "source_file": "ios/Runner/AppDelegate.swift",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "flutter",
+      "label": "Flutter",
+      "file_type": "code",
+      "type": "module",
+      "source_file": "ios/Runner/AppDelegate.swift",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "uikit",
+      "label": "UIKit",
+      "file_type": "code",
+      "type": "module",
+      "source_file": "ios/Runner/AppDelegate.swift",
+      "source_location": "L2",
+      "_origin": "ast"
+    },
+    {
+      "id": "ios_runner_appdelegate_appdelegate",
+      "label": "AppDelegate",
+      "file_type": "code",
+      "source_file": "ios/Runner/AppDelegate.swift",
+      "source_location": "L4",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "flutterappdelegate",
+      "label": "FlutterAppDelegate",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "flutterimplicitenginedelegate",
+      "label": "FlutterImplicitEngineDelegate",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "ios_runner_appdelegate_appdelegate_application",
+      "label": ".application()",
+      "file_type": "code",
+      "source_file": "ios/Runner/AppDelegate.swift",
+      "source_location": "L6",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "uiapplication",
+      "label": "UIApplication",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "any",
+      "label": "Any",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "ios_runner_appdelegate_swift_bool",
+      "label": "Bool",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "ios_runner_appdelegate_appdelegate_didinitializeimplicitflutterengine",
+      "label": ".didInitializeImplicitFlutterEngine()",
+      "file_type": "code",
+      "source_file": "ios/Runner/AppDelegate.swift",
+      "source_location": "L13",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "register",
+            "receiver_type": "GeneratedPluginRegistrant",
+            "lang": "swift",
+            "line": "L14"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "flutterimplicitenginebridge",
+      "label": "FlutterImplicitEngineBridge",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "ios_runner_runner_bridging_header",
+      "label": "Runner-Bridging-Header.h",
+      "file_type": "code",
+      "source_file": "ios/Runner/Runner-Bridging-Header.h",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "ios_runner_scenedelegate",
+      "label": "SceneDelegate.swift",
+      "file_type": "code",
+      "source_file": "ios/Runner/SceneDelegate.swift",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "flutter",
+      "label": "Flutter",
+      "file_type": "code",
+      "type": "module",
+      "source_file": "ios/Runner/SceneDelegate.swift",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "uikit",
+      "label": "UIKit",
+      "file_type": "code",
+      "type": "module",
+      "source_file": "ios/Runner/SceneDelegate.swift",
+      "source_location": "L2",
+      "_origin": "ast"
+    },
+    {
+      "id": "ios_runner_scenedelegate_scenedelegate",
+      "label": "SceneDelegate",
+      "file_type": "code",
+      "source_file": "ios/Runner/SceneDelegate.swift",
+      "source_location": "L4",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "flutterscenedelegate",
+      "label": "FlutterSceneDelegate",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "ios_runnertests_runnertests",
+      "label": "RunnerTests.swift",
+      "file_type": "code",
+      "source_file": "ios/RunnerTests/RunnerTests.swift",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "flutter",
+      "label": "Flutter",
+      "file_type": "code",
+      "type": "module",
+      "source_file": "ios/RunnerTests/RunnerTests.swift",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "testing",
+      "label": "Testing",
+      "file_type": "code",
+      "type": "module",
+      "source_file": "ios/RunnerTests/RunnerTests.swift",
+      "source_location": "L2",
+      "_origin": "ast"
+    },
+    {
+      "id": "uikit",
+      "label": "UIKit",
+      "file_type": "code",
+      "type": "module",
+      "source_file": "ios/RunnerTests/RunnerTests.swift",
+      "source_location": "L3",
+      "_origin": "ast"
+    },
+    {
+      "id": "ios_runnertests_runnertests_runnertests",
+      "label": "RunnerTests",
+      "file_type": "code",
+      "source_file": "ios/RunnerTests/RunnerTests.swift",
+      "source_location": "L5",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "ios_runnertests_runnertests_runnertests_testexample",
+      "label": ".testExample()",
+      "file_type": "code",
+      "source_file": "ios/RunnerTests/RunnerTests.swift",
+      "source_location": "L7",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_main",
+      "label": "main.dart",
+      "file_type": "code",
+      "source_file": "lib/main.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_main_myapp",
+      "label": "MyApp",
+      "file_type": "code",
+      "source_file": "lib/main.dart",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "statelesswidget",
+      "label": "StatelessWidget",
+      "file_type": "code",
+      "source_file": null,
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_main_myhomepage",
+      "label": "MyHomePage",
+      "file_type": "code",
+      "source_file": "lib/main.dart",
+      "source_location": "L38",
+      "_origin": "ast"
+    },
+    {
+      "id": "statefulwidget",
+      "label": "StatefulWidget",
+      "file_type": "code",
+      "source_file": null,
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_main_myhomepagestate",
+      "label": "_MyHomePageState",
+      "file_type": "code",
+      "source_file": "lib/main.dart",
+      "source_location": "L56",
+      "_origin": "ast"
+    },
+    {
+      "id": "state",
+      "label": "State",
+      "file_type": "code",
+      "source_file": null,
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_main_title",
+      "label": "title",
+      "file_type": "code",
+      "source_file": "lib/main.dart",
+      "source_location": "L50",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_main_counter",
+      "label": "_counter",
+      "file_type": "code",
+      "source_file": "lib/main.dart",
+      "source_location": "L57",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_main_main",
+      "label": "main",
+      "file_type": "code",
+      "source_file": "lib/main.dart",
+      "source_location": "L3",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_main_build",
+      "label": "build",
+      "file_type": "code",
+      "source_file": "lib/main.dart",
+      "source_location": "L12",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_main_createstate",
+      "label": "createState",
+      "file_type": "code",
+      "source_file": "lib/main.dart",
+      "source_location": "L53",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_main_incrementcounter",
+      "label": "_incrementCounter",
+      "file_type": "code",
+      "source_file": "lib/main.dart",
+      "source_location": "L59",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_material_ui_material_ui_dart",
+      "label": "package:material_ui/material_ui.dart",
+      "file_type": "code",
+      "source_file": null,
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "linux_flutter_generated_plugin_registrant_cc_linux_flutter_generated_plugin_registrant",
+      "label": "generated_plugin_registrant.cc",
+      "file_type": "code",
+      "source_file": "linux/flutter/generated_plugin_registrant.cc",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "linux_flutter_generated_plugin_registrant_fl_register_plugins",
+      "label": "fl_register_plugins()",
+      "file_type": "code",
+      "source_file": "linux/flutter/generated_plugin_registrant.cc",
+      "source_location": "L10",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "flpluginregistry",
+      "label": "FlPluginRegistry",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "linux_flutter_generated_plugin_registrant_h_linux_flutter_generated_plugin_registrant",
+      "label": "generated_plugin_registrant.h",
+      "file_type": "code",
+      "source_file": "linux/flutter/generated_plugin_registrant.h",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "linux_runner_main",
+      "label": "main.cc",
+      "file_type": "code",
+      "source_file": "linux/runner/main.cc",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "linux_runner_main_main",
+      "label": "main()",
+      "file_type": "code",
+      "source_file": "linux/runner/main.cc",
+      "source_location": "L3",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "linux_runner_my_application_cc_linux_runner_my_application",
+      "label": "my_application.cc",
+      "file_type": "code",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "linux_runner_my_application_myapplication",
+      "label": "_MyApplication",
+      "file_type": "code",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L7",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "gtkapplication",
+      "label": "GtkApplication",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "linux_runner_my_application_myapplication_parent_instance",
+      "label": "parent_instance",
+      "file_type": "code",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L8",
+      "_origin": "ast"
+    },
+    {
+      "id": "linux_runner_my_application_myapplication_dart_entrypoint_arguments",
+      "label": "dart_entrypoint_arguments",
+      "file_type": "code",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L9",
+      "_origin": "ast"
+    },
+    {
+      "id": "linux_runner_my_application_first_frame_cb",
+      "label": "first_frame_cb()",
+      "file_type": "code",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L15",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "flview",
+      "label": "FlView",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "linux_runner_my_application_my_application_activate",
+      "label": "my_application_activate()",
+      "file_type": "code",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L20",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "gapplication",
+      "label": "GApplication",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "linux_runner_my_application_my_application_local_command_line",
+      "label": "my_application_local_command_line()",
+      "file_type": "code",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L63",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "gboolean",
+      "label": "gboolean",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "gchar",
+      "label": "gchar",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "linux_runner_my_application_my_application_startup",
+      "label": "my_application_startup()",
+      "file_type": "code",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L84",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "linux_runner_my_application_my_application_shutdown",
+      "label": "my_application_shutdown()",
+      "file_type": "code",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L93",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "linux_runner_my_application_my_application_dispose",
+      "label": "my_application_dispose()",
+      "file_type": "code",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L102",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "gobject",
+      "label": "GObject",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "linux_runner_my_application_my_application_class_init",
+      "label": "my_application_class_init()",
+      "file_type": "code",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L108",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "myapplicationclass",
+      "label": "MyApplicationClass",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "linux_runner_my_application_my_application_init",
+      "label": "my_application_init()",
+      "file_type": "code",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L117",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "linux_runner_my_application_my_application_new",
+      "label": "my_application_new()",
+      "file_type": "code",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L119",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "linux_runner_my_application_h_linux_runner_my_application",
+      "label": "my_application.h",
+      "file_type": "code",
+      "source_file": "linux/runner/my_application.h",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "macos_flutter_generatedpluginregistrant",
+      "label": "GeneratedPluginRegistrant.swift",
+      "file_type": "code",
+      "source_file": "macos/Flutter/GeneratedPluginRegistrant.swift",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "fluttermacos",
+      "label": "FlutterMacOS",
+      "file_type": "code",
+      "type": "module",
+      "source_file": "macos/Flutter/GeneratedPluginRegistrant.swift",
+      "source_location": "L5",
+      "_origin": "ast"
+    },
+    {
+      "id": "foundation",
+      "label": "Foundation",
+      "file_type": "code",
+      "type": "module",
+      "source_file": "macos/Flutter/GeneratedPluginRegistrant.swift",
+      "source_location": "L6",
+      "_origin": "ast"
+    },
+    {
+      "id": "macos_flutter_generatedpluginregistrant_registergeneratedplugins",
+      "label": "RegisterGeneratedPlugins()",
+      "file_type": "code",
+      "source_file": "macos/Flutter/GeneratedPluginRegistrant.swift",
+      "source_location": "L9",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "flutterpluginregistry",
+      "label": "FlutterPluginRegistry",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "macos_runner_appdelegate",
+      "label": "AppDelegate.swift",
+      "file_type": "code",
+      "source_file": "macos/Runner/AppDelegate.swift",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "cocoa",
+      "label": "Cocoa",
+      "file_type": "code",
+      "type": "module",
+      "source_file": "macos/Runner/AppDelegate.swift",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "fluttermacos",
+      "label": "FlutterMacOS",
+      "file_type": "code",
+      "type": "module",
+      "source_file": "macos/Runner/AppDelegate.swift",
+      "source_location": "L2",
+      "_origin": "ast"
+    },
+    {
+      "id": "macos_runner_appdelegate_appdelegate",
+      "label": "AppDelegate",
+      "file_type": "code",
+      "source_file": "macos/Runner/AppDelegate.swift",
+      "source_location": "L4",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "flutterappdelegate",
+      "label": "FlutterAppDelegate",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "macos_runner_appdelegate_appdelegate_applicationshouldterminateafterlastwindowclosed",
+      "label": ".applicationShouldTerminateAfterLastWindowClosed()",
+      "file_type": "code",
+      "source_file": "macos/Runner/AppDelegate.swift",
+      "source_location": "L6",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "nsapplication",
+      "label": "NSApplication",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "macos_runner_appdelegate_swift_bool",
+      "label": "Bool",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "macos_runner_appdelegate_appdelegate_applicationsupportssecurerestorablestate",
+      "label": ".applicationSupportsSecureRestorableState()",
+      "file_type": "code",
+      "source_file": "macos/Runner/AppDelegate.swift",
+      "source_location": "L10",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "macos_runner_mainflutterwindow",
+      "label": "MainFlutterWindow.swift",
+      "file_type": "code",
+      "source_file": "macos/Runner/MainFlutterWindow.swift",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "cocoa",
+      "label": "Cocoa",
+      "file_type": "code",
+      "type": "module",
+      "source_file": "macos/Runner/MainFlutterWindow.swift",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "fluttermacos",
+      "label": "FlutterMacOS",
+      "file_type": "code",
+      "type": "module",
+      "source_file": "macos/Runner/MainFlutterWindow.swift",
+      "source_location": "L2",
+      "_origin": "ast"
+    },
+    {
+      "id": "macos_runner_mainflutterwindow_mainflutterwindow",
+      "label": "MainFlutterWindow",
+      "file_type": "code",
+      "source_file": "macos/Runner/MainFlutterWindow.swift",
+      "source_location": "L4",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "nswindow",
+      "label": "NSWindow",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "macos_runner_mainflutterwindow_mainflutterwindow_awakefromnib",
+      "label": ".awakeFromNib()",
+      "file_type": "code",
+      "source_file": "macos/Runner/MainFlutterWindow.swift",
+      "source_location": "L5",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "macos_runnertests_runnertests",
+      "label": "RunnerTests.swift",
+      "file_type": "code",
+      "source_file": "macos/RunnerTests/RunnerTests.swift",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "cocoa",
+      "label": "Cocoa",
+      "file_type": "code",
+      "type": "module",
+      "source_file": "macos/RunnerTests/RunnerTests.swift",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "fluttermacos",
+      "label": "FlutterMacOS",
+      "file_type": "code",
+      "type": "module",
+      "source_file": "macos/RunnerTests/RunnerTests.swift",
+      "source_location": "L2",
+      "_origin": "ast"
+    },
+    {
+      "id": "testing",
+      "label": "Testing",
+      "file_type": "code",
+      "type": "module",
+      "source_file": "macos/RunnerTests/RunnerTests.swift",
+      "source_location": "L3",
+      "_origin": "ast"
+    },
+    {
+      "id": "macos_runnertests_runnertests_runnertests",
+      "label": "RunnerTests",
+      "file_type": "code",
+      "source_file": "macos/RunnerTests/RunnerTests.swift",
+      "source_location": "L5",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "macos_runnertests_runnertests_runnertests_testexample",
+      "label": ".testExample()",
+      "file_type": "code",
+      "source_file": "macos/RunnerTests/RunnerTests.swift",
+      "source_location": "L7",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "test_widget_test",
+      "label": "widget_test.dart",
+      "file_type": "code",
+      "source_file": "test/widget_test.dart",
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "test_widget_test_main",
+      "label": "main",
+      "file_type": "code",
+      "source_file": "test/widget_test.dart",
+      "source_location": "L13",
+      "_origin": "ast"
+    },
+    {
+      "id": "package_flutter_test_flutter_test_dart",
+      "label": "package:flutter_test/flutter_test.dart",
+      "file_type": "code",
+      "source_file": null,
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "package_material_ui_material_ui_dart",
+      "label": "package:material_ui/material_ui.dart",
+      "file_type": "code",
+      "source_file": null,
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "package_redneck_pos_main_dart",
+      "label": "package:redneck_pos/main.dart",
+      "file_type": "code",
+      "source_file": null,
+      "source_location": null,
+      "_origin": "ast"
+    },
+    {
+      "id": "web_manifest",
+      "label": "manifest.json",
+      "file_type": "code",
+      "source_file": "web/manifest.json",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "web_manifest_name",
+      "label": "name",
+      "file_type": "code",
+      "source_file": "web/manifest.json",
+      "source_location": "L2",
+      "_origin": "ast"
+    },
+    {
+      "id": "web_manifest_short_name",
+      "label": "short_name",
+      "file_type": "code",
+      "source_file": "web/manifest.json",
+      "source_location": "L3",
+      "_origin": "ast"
+    },
+    {
+      "id": "web_manifest_start_url",
+      "label": "start_url",
+      "file_type": "code",
+      "source_file": "web/manifest.json",
+      "source_location": "L4",
+      "_origin": "ast"
+    },
+    {
+      "id": "web_manifest_display",
+      "label": "display",
+      "file_type": "code",
+      "source_file": "web/manifest.json",
+      "source_location": "L5",
+      "_origin": "ast"
+    },
+    {
+      "id": "web_manifest_background_color",
+      "label": "background_color",
+      "file_type": "code",
+      "source_file": "web/manifest.json",
+      "source_location": "L6",
+      "_origin": "ast"
+    },
+    {
+      "id": "web_manifest_theme_color",
+      "label": "theme_color",
+      "file_type": "code",
+      "source_file": "web/manifest.json",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "web_manifest_description",
+      "label": "description",
+      "file_type": "code",
+      "source_file": "web/manifest.json",
+      "source_location": "L8",
+      "_origin": "ast"
+    },
+    {
+      "id": "web_manifest_orientation",
+      "label": "orientation",
+      "file_type": "code",
+      "source_file": "web/manifest.json",
+      "source_location": "L9",
+      "_origin": "ast"
+    },
+    {
+      "id": "web_manifest_prefer_related_applications",
+      "label": "prefer_related_applications",
+      "file_type": "code",
+      "source_file": "web/manifest.json",
+      "source_location": "L10",
+      "_origin": "ast"
+    },
+    {
+      "id": "web_manifest_icons",
+      "label": "icons",
+      "file_type": "code",
+      "source_file": "web/manifest.json",
+      "source_location": "L11",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_flutter_generated_plugin_registrant_cc_windows_flutter_generated_plugin_registrant",
+      "label": "generated_plugin_registrant.cc",
+      "file_type": "code",
+      "source_file": "windows/flutter/generated_plugin_registrant.cc",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_flutter_generated_plugin_registrant_registerplugins",
+      "label": "RegisterPlugins()",
+      "file_type": "code",
+      "source_file": "windows/flutter/generated_plugin_registrant.cc",
+      "source_location": "L10",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "pluginregistry",
+      "label": "PluginRegistry",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_flutter_generated_plugin_registrant_h_windows_flutter_generated_plugin_registrant",
+      "label": "generated_plugin_registrant.h",
+      "file_type": "code",
+      "source_file": "windows/flutter/generated_plugin_registrant.h",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_flutter_window_cpp_windows_runner_flutter_window",
+      "label": "flutter_window.cpp",
+      "file_type": "code",
+      "source_file": "windows/runner/flutter_window.cpp",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_flutter_window_flutterwindow_flutterwindow",
+      "label": "FlutterWindow::FlutterWindow()",
+      "file_type": "code",
+      "source_file": "windows/runner/flutter_window.cpp",
+      "source_location": "L7",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_flutter_window_cpp_dartproject",
+      "label": "DartProject",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_flutter_window_cpp_lresult",
+      "label": "LRESULT",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_flutter_window_cpp_hwnd",
+      "label": "HWND",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_flutter_window_cpp_uint",
+      "label": "UINT",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_flutter_window_cpp_wparam",
+      "label": "WPARAM",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_flutter_window_cpp_lparam",
+      "label": "LPARAM",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_flutter_window_h_windows_runner_flutter_window",
+      "label": "flutter_window.h",
+      "file_type": "code",
+      "source_file": "windows/runner/flutter_window.h",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_flutter_window_flutterwindow",
+      "label": "FlutterWindow",
+      "file_type": "code",
+      "source_file": "windows/runner/flutter_window.h",
+      "source_location": "L12",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_flutter_window_flutterwindow_oncreate",
+      "label": "OnCreate",
+      "file_type": "code",
+      "source_file": "windows/runner/flutter_window.h",
+      "source_location": "L20",
+      "definition_file": "windows/runner/flutter_window.cpp",
+      "definition_location": "L12",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_flutter_window_flutterwindow_ondestroy",
+      "label": "OnDestroy",
+      "file_type": "code",
+      "source_file": "windows/runner/flutter_window.h",
+      "source_location": "L21",
+      "definition_file": "windows/runner/flutter_window.cpp",
+      "definition_location": "L42",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_flutter_window_flutterwindow_messagehandler",
+      "label": "MessageHandler",
+      "file_type": "code",
+      "source_file": "windows/runner/flutter_window.h",
+      "source_location": "L22",
+      "definition_file": "windows/runner/flutter_window.cpp",
+      "definition_location": "L50",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_flutter_window_h_dartproject",
+      "label": "DartProject",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_flutter_window_flutterwindow_project",
+      "label": "project_",
+      "file_type": "code",
+      "source_file": "windows/runner/flutter_window.h",
+      "source_location": "L27",
+      "_origin": "ast"
+    },
+    {
+      "id": "unique_ptr",
+      "label": "unique_ptr",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "flutterviewcontroller",
+      "label": "FlutterViewController",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_flutter_window_flutterwindow_flutter_controller",
+      "label": "flutter_controller_",
+      "file_type": "code",
+      "source_file": "windows/runner/flutter_window.h",
+      "source_location": "L30",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_main",
+      "label": "main.cpp",
+      "file_type": "code",
+      "source_file": "windows/runner/main.cpp",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_main_wwinmain",
+      "label": "wWinMain()",
+      "file_type": "code",
+      "source_file": "windows/runner/main.cpp",
+      "source_location": "L8",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "set_dart_entrypoint_arguments",
+            "receiver_type": "DartProject",
+            "lang": "cpp",
+            "line": "L25"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "in",
+      "label": "_In_",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "in_opt",
+      "label": "_In_opt_",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_resource",
+      "label": "resource.h",
+      "file_type": "code",
+      "source_file": "windows/runner/resource.h",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_utils_cpp_windows_runner_utils",
+      "label": "utils.cpp",
+      "file_type": "code",
+      "source_file": "windows/runner/utils.cpp",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_utils_createandattachconsole",
+      "label": "CreateAndAttachConsole()",
+      "file_type": "code",
+      "source_file": "windows/runner/utils.cpp",
+      "source_location": "L10",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_utils_getcommandlinearguments",
+      "label": "GetCommandLineArguments()",
+      "file_type": "code",
+      "source_file": "windows/runner/utils.cpp",
+      "source_location": "L24",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "vector",
+      "label": "vector",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "string",
+      "label": "string",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_utils_utf8fromutf16",
+      "label": "Utf8FromUtf16()",
+      "file_type": "code",
+      "source_file": "windows/runner/utils.cpp",
+      "source_location": "L44",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_utils_cpp_wchar_t",
+      "label": "wchar_t",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_utils_h_windows_runner_utils",
+      "label": "utils.h",
+      "file_type": "code",
+      "source_file": "windows/runner/utils.h",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_cpp_windows_runner_win32_window",
+      "label": "win32_window.cpp",
+      "file_type": "code",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_scale",
+      "label": "Scale()",
+      "file_type": "code",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L36",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_enablefulldpisupportifavailable",
+      "label": "EnableFullDpiSupportIfAvailable()",
+      "file_type": "code",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L42",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_cpp_hwnd",
+      "label": "HWND",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_windowclassregistrar",
+      "label": "WindowClassRegistrar",
+      "file_type": "code",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L59",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_windowclassregistrar_windowclassregistrar",
+      "label": ".~WindowClassRegistrar()",
+      "file_type": "code",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L61",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_windowclassregistrar_getinstance",
+      "label": ".GetInstance()",
+      "file_type": "code",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L64",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_windowclassregistrar_getwindowclass",
+      "label": "GetWindowClass",
+      "file_type": "code",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L73",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_windowclassregistrar_unregisterwindowclass",
+      "label": "UnregisterWindowClass",
+      "file_type": "code",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L77",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_windowclassregistrar_instance",
+      "label": "instance_",
+      "file_type": "code",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L82",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_windowclassregistrar_class_registered",
+      "label": "class_registered_",
+      "file_type": "code",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L84",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_cpp_wchar_t",
+      "label": "wchar_t",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_win32window_win32window",
+      "label": "Win32Window::Win32Window()",
+      "file_type": "code",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L114",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "wstring",
+      "label": "wstring",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_cpp_lresult",
+      "label": "LRESULT",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_cpp_uint",
+      "label": "UINT",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_cpp_wparam",
+      "label": "WPARAM",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_cpp_lparam",
+      "label": "LPARAM",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "rect",
+      "label": "RECT",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_h_windows_runner_win32_window",
+      "label": "win32_window.h",
+      "file_type": "code",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_win32window",
+      "label": "Win32Window",
+      "file_type": "code",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L13",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_point",
+      "label": "Point",
+      "file_type": "code",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L15",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_point_x",
+      "label": "x",
+      "file_type": "code",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L16",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_point_y",
+      "label": "y",
+      "file_type": "code",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L17",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_point_point",
+      "label": ".Point()",
+      "file_type": "code",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L18",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_size",
+      "label": "Size",
+      "file_type": "code",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L21",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_size_width",
+      "label": "width",
+      "file_type": "code",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L22",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_size_height",
+      "label": "height",
+      "file_type": "code",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L23",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_size_size",
+      "label": ".Size()",
+      "file_type": "code",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L24",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_win32window_create",
+      "label": "Create",
+      "file_type": "code",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L37",
+      "definition_file": "windows/runner/win32_window.cpp",
+      "definition_location": "L123",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_win32window_show",
+      "label": "Show",
+      "file_type": "code",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L40",
+      "definition_file": "windows/runner/win32_window.cpp",
+      "definition_location": "L152",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_win32window_destroy",
+      "label": "Destroy",
+      "file_type": "code",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L43",
+      "definition_file": "windows/runner/win32_window.cpp",
+      "definition_location": "L224",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_win32window_setchildcontent",
+      "label": "SetChildContent",
+      "file_type": "code",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L46",
+      "definition_file": "windows/runner/win32_window.cpp",
+      "definition_location": "L241",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_win32window_gethandle",
+      "label": "GetHandle",
+      "file_type": "code",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L50",
+      "definition_file": "windows/runner/win32_window.cpp",
+      "definition_location": "L258",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_win32window_setquitonclose",
+      "label": "SetQuitOnClose",
+      "file_type": "code",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L53",
+      "definition_file": "windows/runner/win32_window.cpp",
+      "definition_location": "L262",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_win32window_getclientarea",
+      "label": "GetClientArea",
+      "file_type": "code",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L56",
+      "definition_file": "windows/runner/win32_window.cpp",
+      "definition_location": "L252",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_win32window_messagehandler",
+      "label": "MessageHandler",
+      "file_type": "code",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L62",
+      "definition_file": "windows/runner/win32_window.cpp",
+      "definition_location": "L176",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_win32window_oncreate",
+      "label": "OnCreate",
+      "file_type": "code",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L69",
+      "definition_file": "windows/runner/win32_window.cpp",
+      "definition_location": "L266",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_win32window_ondestroy",
+      "label": "OnDestroy",
+      "file_type": "code",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L72",
+      "definition_file": "windows/runner/win32_window.cpp",
+      "definition_location": "L271",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_win32window_wndproc",
+      "label": "WndProc",
+      "file_type": "code",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L82",
+      "definition_file": "windows/runner/win32_window.cpp",
+      "definition_location": "L157",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_win32window_getthisfromhandle",
+      "label": "GetThisFromHandle",
+      "file_type": "code",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L88",
+      "definition_file": "windows/runner/win32_window.cpp",
+      "definition_location": "L236",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_win32window_updatetheme",
+      "label": "UpdateTheme",
+      "file_type": "code",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L91",
+      "definition_file": "windows/runner/win32_window.cpp",
+      "definition_location": "L275",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_win32window_quit_on_close",
+      "label": "quit_on_close_",
+      "file_type": "code",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L93",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_h_hwnd",
+      "label": "HWND",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_win32window_window_handle",
+      "label": "window_handle_",
+      "file_type": "code",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L96",
+      "_origin": "ast"
+    },
+    {
+      "id": "windows_runner_win32_window_win32window_child_content",
+      "label": "child_content_",
+      "file_type": "code",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L99",
+      "_origin": "ast"
+    }
+  ],
+  "edges": [
+    {
+      "source": "android_app_src_main_kotlin_com_example_redneck_pos_mainactivity",
+      "target": "flutteractivity",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "android/app/src/main/kotlin/com/example/redneck_pos/MainActivity.kt",
+      "source_location": "L3",
+      "weight": 1.0,
+      "metadata": {
+        "target_fqn": "io.flutter.embedding.android.FlutterActivity"
+      },
+      "_origin": "ast"
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_example_redneck_pos_mainactivity",
+      "target": "android_app_src_main_kotlin_com_example_redneck_pos_mainactivity_mainactivity",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "android/app/src/main/kotlin/com/example/redneck_pos/MainActivity.kt",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "android_app_src_main_kotlin_com_example_redneck_pos_mainactivity_mainactivity",
+      "target": "flutteractivity",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "android/app/src/main/kotlin/com/example/redneck_pos/MainActivity.kt",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "ios_runner_appdelegate",
+      "target": "flutter",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/Runner/AppDelegate.swift",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "ios_runner_appdelegate",
+      "target": "uikit",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/Runner/AppDelegate.swift",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "ios_runner_appdelegate",
+      "target": "ios_runner_appdelegate_appdelegate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/Runner/AppDelegate.swift",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "ios_runner_appdelegate_appdelegate",
+      "target": "flutterappdelegate",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/Runner/AppDelegate.swift",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "ios_runner_appdelegate_appdelegate",
+      "target": "flutterimplicitenginedelegate",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/Runner/AppDelegate.swift",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "ios_runner_appdelegate_appdelegate",
+      "target": "ios_runner_appdelegate_appdelegate_application",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/Runner/AppDelegate.swift",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "ios_runner_appdelegate_appdelegate_application",
+      "target": "uiapplication",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/Runner/AppDelegate.swift",
+      "source_location": "L6",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "ios_runner_appdelegate_appdelegate_application",
+      "target": "any",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/Runner/AppDelegate.swift",
+      "source_location": "L6",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "ios_runner_appdelegate_appdelegate_application",
+      "target": "ios_runner_appdelegate_swift_bool",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/Runner/AppDelegate.swift",
+      "source_location": "L6",
+      "weight": 1.0,
+      "context": "return_type",
+      "metadata": {
+        "swift_plain_return": true
+      },
+      "_origin": "ast"
+    },
+    {
+      "source": "ios_runner_appdelegate_appdelegate",
+      "target": "ios_runner_appdelegate_appdelegate_didinitializeimplicitflutterengine",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/Runner/AppDelegate.swift",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "ios_runner_appdelegate_appdelegate_didinitializeimplicitflutterengine",
+      "target": "flutterimplicitenginebridge",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/Runner/AppDelegate.swift",
+      "source_location": "L13",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "ios_runner_runner_bridging_header",
+      "target": "users_dystopia_projects_redneck_redneck_pos_ios_runner_generatedpluginregistrant_h",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/Runner/Runner-Bridging-Header.h",
+      "source_location": "L1",
+      "weight": 1.0,
+      "context": "import",
+      "_origin": "ast"
+    },
+    {
+      "source": "ios_runner_scenedelegate",
+      "target": "flutter",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/Runner/SceneDelegate.swift",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "ios_runner_scenedelegate",
+      "target": "uikit",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/Runner/SceneDelegate.swift",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "ios_runner_scenedelegate",
+      "target": "ios_runner_scenedelegate_scenedelegate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/Runner/SceneDelegate.swift",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "ios_runner_scenedelegate_scenedelegate",
+      "target": "flutterscenedelegate",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/Runner/SceneDelegate.swift",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "ios_runnertests_runnertests",
+      "target": "flutter",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/RunnerTests/RunnerTests.swift",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "ios_runnertests_runnertests",
+      "target": "testing",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/RunnerTests/RunnerTests.swift",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "ios_runnertests_runnertests",
+      "target": "uikit",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/RunnerTests/RunnerTests.swift",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "ios_runnertests_runnertests",
+      "target": "ios_runnertests_runnertests_runnertests",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/RunnerTests/RunnerTests.swift",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "ios_runnertests_runnertests_runnertests",
+      "target": "ios_runnertests_runnertests_runnertests_testexample",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "ios/RunnerTests/RunnerTests.swift",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_main",
+      "target": "lib_main_myapp",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/main.dart",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_main_myapp",
+      "target": "statelesswidget",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/main.dart",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_main",
+      "target": "lib_main_myhomepage",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/main.dart",
+      "source_location": "L38",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_main_myhomepage",
+      "target": "statefulwidget",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/main.dart",
+      "source_location": "L38",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_main",
+      "target": "lib_main_myhomepagestate",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/main.dart",
+      "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_main_myhomepagestate",
+      "target": "state",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/main.dart",
+      "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_main_myhomepagestate",
+      "target": "lib_main_myhomepage",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/main.dart",
+      "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_main",
+      "target": "lib_main_title",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/main.dart",
+      "source_location": "L50",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_main",
+      "target": "lib_main_counter",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/main.dart",
+      "source_location": "L57",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_main",
+      "target": "lib_main_main",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/main.dart",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_main",
+      "target": "lib_main_build",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/main.dart",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_main",
+      "target": "lib_main_createstate",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/main.dart",
+      "source_location": "L53",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_main",
+      "target": "lib_main_incrementcounter",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/main.dart",
+      "source_location": "L59",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_main",
+      "target": "package_material_ui_material_ui_dart",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/main.dart",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "linux_flutter_generated_plugin_registrant_cc_linux_flutter_generated_plugin_registrant",
+      "target": "linux_flutter_generated_plugin_registrant_h_linux_flutter_generated_plugin_registrant",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "linux/flutter/generated_plugin_registrant.cc",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "linux_flutter_generated_plugin_registrant_cc_linux_flutter_generated_plugin_registrant",
+      "target": "linux_flutter_generated_plugin_registrant_fl_register_plugins",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "linux/flutter/generated_plugin_registrant.cc",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "linux_flutter_generated_plugin_registrant_fl_register_plugins",
+      "target": "flpluginregistry",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "linux/flutter/generated_plugin_registrant.cc",
+      "source_location": "L10",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "linux_flutter_generated_plugin_registrant_h_linux_flutter_generated_plugin_registrant",
+      "target": "flutter_linux",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "linux/flutter/generated_plugin_registrant.h",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "linux_runner_main",
+      "target": "linux_runner_my_application_h_linux_runner_my_application",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "linux/runner/main.cc",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "linux_runner_main",
+      "target": "linux_runner_main_main",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "linux/runner/main.cc",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "linux_runner_my_application_cc_linux_runner_my_application",
+      "target": "linux_runner_my_application_h_linux_runner_my_application",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "linux_runner_my_application_cc_linux_runner_my_application",
+      "target": "flutter_linux",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "linux_runner_my_application_cc_linux_runner_my_application",
+      "target": "generated_plugin_registrant",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "linux_runner_my_application_cc_linux_runner_my_application",
+      "target": "linux_runner_my_application_myapplication",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "linux_runner_my_application_myapplication",
+      "target": "gtkapplication",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L8",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "linux_runner_my_application_myapplication",
+      "target": "linux_runner_my_application_myapplication_parent_instance",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L8",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "linux_runner_my_application_myapplication",
+      "target": "linux_runner_my_application_myapplication_dart_entrypoint_arguments",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L9",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "linux_runner_my_application_cc_linux_runner_my_application",
+      "target": "linux_runner_my_application_first_frame_cb",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "linux_runner_my_application_first_frame_cb",
+      "target": "linux_runner_my_application_myapplication",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L15",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "linux_runner_my_application_first_frame_cb",
+      "target": "flview",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L15",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "linux_runner_my_application_cc_linux_runner_my_application",
+      "target": "linux_runner_my_application_my_application_activate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "linux_runner_my_application_my_application_activate",
+      "target": "gapplication",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L20",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "linux_runner_my_application_cc_linux_runner_my_application",
+      "target": "linux_runner_my_application_my_application_local_command_line",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L63",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "linux_runner_my_application_my_application_local_command_line",
+      "target": "gboolean",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L63",
+      "weight": 1.0,
+      "context": "return_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "linux_runner_my_application_my_application_local_command_line",
+      "target": "gapplication",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L63",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "linux_runner_my_application_my_application_local_command_line",
+      "target": "gchar",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L63",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "linux_runner_my_application_cc_linux_runner_my_application",
+      "target": "linux_runner_my_application_my_application_startup",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L84",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "linux_runner_my_application_my_application_startup",
+      "target": "gapplication",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L84",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "linux_runner_my_application_cc_linux_runner_my_application",
+      "target": "linux_runner_my_application_my_application_shutdown",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L93",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "linux_runner_my_application_my_application_shutdown",
+      "target": "gapplication",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L93",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "linux_runner_my_application_cc_linux_runner_my_application",
+      "target": "linux_runner_my_application_my_application_dispose",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L102",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "linux_runner_my_application_my_application_dispose",
+      "target": "gobject",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L102",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "linux_runner_my_application_cc_linux_runner_my_application",
+      "target": "linux_runner_my_application_my_application_class_init",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L108",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "linux_runner_my_application_my_application_class_init",
+      "target": "myapplicationclass",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L108",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "linux_runner_my_application_cc_linux_runner_my_application",
+      "target": "linux_runner_my_application_my_application_init",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L117",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "linux_runner_my_application_my_application_init",
+      "target": "linux_runner_my_application_myapplication",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L117",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "linux_runner_my_application_cc_linux_runner_my_application",
+      "target": "linux_runner_my_application_my_application_new",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L119",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "linux_runner_my_application_my_application_new",
+      "target": "linux_runner_my_application_myapplication",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L119",
+      "weight": 1.0,
+      "context": "return_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "linux_runner_my_application_h_linux_runner_my_application",
+      "target": "gtk",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "linux/runner/my_application.h",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "macos_flutter_generatedpluginregistrant",
+      "target": "fluttermacos",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "macos/Flutter/GeneratedPluginRegistrant.swift",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "macos_flutter_generatedpluginregistrant",
+      "target": "foundation",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "macos/Flutter/GeneratedPluginRegistrant.swift",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "macos_flutter_generatedpluginregistrant",
+      "target": "macos_flutter_generatedpluginregistrant_registergeneratedplugins",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "macos/Flutter/GeneratedPluginRegistrant.swift",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "macos_flutter_generatedpluginregistrant_registergeneratedplugins",
+      "target": "flutterpluginregistry",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "macos/Flutter/GeneratedPluginRegistrant.swift",
+      "source_location": "L9",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "macos_runner_appdelegate",
+      "target": "cocoa",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "macos/Runner/AppDelegate.swift",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "macos_runner_appdelegate",
+      "target": "fluttermacos",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "macos/Runner/AppDelegate.swift",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "macos_runner_appdelegate",
+      "target": "macos_runner_appdelegate_appdelegate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "macos/Runner/AppDelegate.swift",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "macos_runner_appdelegate_appdelegate",
+      "target": "flutterappdelegate",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "macos/Runner/AppDelegate.swift",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "macos_runner_appdelegate_appdelegate",
+      "target": "macos_runner_appdelegate_appdelegate_applicationshouldterminateafterlastwindowclosed",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "macos/Runner/AppDelegate.swift",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "macos_runner_appdelegate_appdelegate_applicationshouldterminateafterlastwindowclosed",
+      "target": "nsapplication",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "macos/Runner/AppDelegate.swift",
+      "source_location": "L6",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "macos_runner_appdelegate_appdelegate_applicationshouldterminateafterlastwindowclosed",
+      "target": "macos_runner_appdelegate_swift_bool",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "macos/Runner/AppDelegate.swift",
+      "source_location": "L6",
+      "weight": 1.0,
+      "context": "return_type",
+      "metadata": {
+        "swift_plain_return": true
+      },
+      "_origin": "ast"
+    },
+    {
+      "source": "macos_runner_appdelegate_appdelegate",
+      "target": "macos_runner_appdelegate_appdelegate_applicationsupportssecurerestorablestate",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "macos/Runner/AppDelegate.swift",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "macos_runner_appdelegate_appdelegate_applicationsupportssecurerestorablestate",
+      "target": "nsapplication",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "macos/Runner/AppDelegate.swift",
+      "source_location": "L10",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "macos_runner_appdelegate_appdelegate_applicationsupportssecurerestorablestate",
+      "target": "macos_runner_appdelegate_swift_bool",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "macos/Runner/AppDelegate.swift",
+      "source_location": "L10",
+      "weight": 1.0,
+      "context": "return_type",
+      "metadata": {
+        "swift_plain_return": true
+      },
+      "_origin": "ast"
+    },
+    {
+      "source": "macos_runner_mainflutterwindow",
+      "target": "cocoa",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "macos/Runner/MainFlutterWindow.swift",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "macos_runner_mainflutterwindow",
+      "target": "fluttermacos",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "macos/Runner/MainFlutterWindow.swift",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "macos_runner_mainflutterwindow",
+      "target": "macos_runner_mainflutterwindow_mainflutterwindow",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "macos/Runner/MainFlutterWindow.swift",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "macos_runner_mainflutterwindow_mainflutterwindow",
+      "target": "nswindow",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "macos/Runner/MainFlutterWindow.swift",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "macos_runner_mainflutterwindow_mainflutterwindow",
+      "target": "macos_runner_mainflutterwindow_mainflutterwindow_awakefromnib",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "macos/Runner/MainFlutterWindow.swift",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "macos_runnertests_runnertests",
+      "target": "cocoa",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "macos/RunnerTests/RunnerTests.swift",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "macos_runnertests_runnertests",
+      "target": "fluttermacos",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "macos/RunnerTests/RunnerTests.swift",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "macos_runnertests_runnertests",
+      "target": "testing",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "macos/RunnerTests/RunnerTests.swift",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "macos_runnertests_runnertests",
+      "target": "macos_runnertests_runnertests_runnertests",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "macos/RunnerTests/RunnerTests.swift",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "macos_runnertests_runnertests_runnertests",
+      "target": "macos_runnertests_runnertests_runnertests_testexample",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "macos/RunnerTests/RunnerTests.swift",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "test_widget_test",
+      "target": "test_widget_test_main",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "test/widget_test.dart",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "test_widget_test",
+      "target": "package_flutter_test_flutter_test_dart",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "test/widget_test.dart",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "test_widget_test",
+      "target": "package_material_ui_material_ui_dart",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "test/widget_test.dart",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "test_widget_test",
+      "target": "package_redneck_pos_main_dart",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "test/widget_test.dart",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "web_manifest",
+      "target": "web_manifest_name",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "web/manifest.json",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "web_manifest",
+      "target": "web_manifest_short_name",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "web/manifest.json",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "web_manifest",
+      "target": "web_manifest_start_url",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "web/manifest.json",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "web_manifest",
+      "target": "web_manifest_display",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "web/manifest.json",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "web_manifest",
+      "target": "web_manifest_background_color",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "web/manifest.json",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "web_manifest",
+      "target": "web_manifest_theme_color",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "web/manifest.json",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "web_manifest",
+      "target": "web_manifest_description",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "web/manifest.json",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "web_manifest",
+      "target": "web_manifest_orientation",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "web/manifest.json",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "web_manifest",
+      "target": "web_manifest_prefer_related_applications",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "web/manifest.json",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "web_manifest",
+      "target": "web_manifest_icons",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "web/manifest.json",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_flutter_generated_plugin_registrant_cc_windows_flutter_generated_plugin_registrant",
+      "target": "windows_flutter_generated_plugin_registrant_h_windows_flutter_generated_plugin_registrant",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/flutter/generated_plugin_registrant.cc",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_flutter_generated_plugin_registrant_cc_windows_flutter_generated_plugin_registrant",
+      "target": "windows_flutter_generated_plugin_registrant_registerplugins",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/flutter/generated_plugin_registrant.cc",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_flutter_generated_plugin_registrant_registerplugins",
+      "target": "pluginregistry",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/flutter/generated_plugin_registrant.cc",
+      "source_location": "L10",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_flutter_generated_plugin_registrant_h_windows_flutter_generated_plugin_registrant",
+      "target": "plugin_registry",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/flutter/generated_plugin_registrant.h",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_flutter_window_cpp_windows_runner_flutter_window",
+      "target": "windows_runner_flutter_window_h_windows_runner_flutter_window",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/flutter_window.cpp",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_flutter_window_cpp_windows_runner_flutter_window",
+      "target": "optional",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/flutter_window.cpp",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_flutter_window_cpp_windows_runner_flutter_window",
+      "target": "generated_plugin_registrant",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/flutter_window.cpp",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_flutter_window_cpp_windows_runner_flutter_window",
+      "target": "windows_runner_flutter_window_flutterwindow_flutterwindow",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/flutter_window.cpp",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_flutter_window_flutterwindow_flutterwindow",
+      "target": "windows_runner_flutter_window_cpp_dartproject",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/flutter_window.cpp",
+      "source_location": "L7",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_flutter_window_cpp_windows_runner_flutter_window",
+      "target": "windows_runner_flutter_window_flutterwindow_oncreate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/flutter_window.cpp",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_flutter_window_cpp_windows_runner_flutter_window",
+      "target": "windows_runner_flutter_window_flutterwindow_ondestroy",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/flutter_window.cpp",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_flutter_window_cpp_windows_runner_flutter_window",
+      "target": "windows_runner_flutter_window_flutterwindow_messagehandler",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/flutter_window.cpp",
+      "source_location": "L50",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_flutter_window_flutterwindow_messagehandler",
+      "target": "windows_runner_flutter_window_cpp_lresult",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/flutter_window.cpp",
+      "source_location": "L50",
+      "weight": 1.0,
+      "context": "return_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_flutter_window_flutterwindow_messagehandler",
+      "target": "windows_runner_flutter_window_cpp_hwnd",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/flutter_window.cpp",
+      "source_location": "L50",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_flutter_window_flutterwindow_messagehandler",
+      "target": "windows_runner_flutter_window_cpp_uint",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/flutter_window.cpp",
+      "source_location": "L50",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_flutter_window_flutterwindow_messagehandler",
+      "target": "windows_runner_flutter_window_cpp_wparam",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/flutter_window.cpp",
+      "source_location": "L50",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_flutter_window_flutterwindow_messagehandler",
+      "target": "windows_runner_flutter_window_cpp_lparam",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/flutter_window.cpp",
+      "source_location": "L50",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_flutter_window_h_windows_runner_flutter_window",
+      "target": "dart_project",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/flutter_window.h",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_flutter_window_h_windows_runner_flutter_window",
+      "target": "flutter_view_controller",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/flutter_window.h",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_flutter_window_h_windows_runner_flutter_window",
+      "target": "memory",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/flutter_window.h",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_flutter_window_h_windows_runner_flutter_window",
+      "target": "windows_runner_win32_window_h_windows_runner_win32_window",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/flutter_window.h",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_flutter_window_h_windows_runner_flutter_window",
+      "target": "windows_runner_flutter_window_flutterwindow",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/flutter_window.h",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_flutter_window_flutterwindow",
+      "target": "windows_runner_win32_window_win32window",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/flutter_window.h",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_flutter_window_flutterwindow",
+      "target": "windows_runner_flutter_window_flutterwindow_oncreate",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/flutter_window.h",
+      "source_location": "L20",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_flutter_window_flutterwindow",
+      "target": "windows_runner_flutter_window_flutterwindow_ondestroy",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/flutter_window.h",
+      "source_location": "L21",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_flutter_window_flutterwindow",
+      "target": "windows_runner_flutter_window_flutterwindow_messagehandler",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/flutter_window.h",
+      "source_location": "L22",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_flutter_window_flutterwindow",
+      "target": "windows_runner_flutter_window_h_dartproject",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/flutter_window.h",
+      "source_location": "L27",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_flutter_window_flutterwindow",
+      "target": "windows_runner_flutter_window_flutterwindow_project",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/flutter_window.h",
+      "source_location": "L27",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_flutter_window_flutterwindow",
+      "target": "unique_ptr",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/flutter_window.h",
+      "source_location": "L30",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_flutter_window_flutterwindow",
+      "target": "flutterviewcontroller",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/flutter_window.h",
+      "source_location": "L30",
+      "weight": 1.0,
+      "context": "generic_arg",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_flutter_window_flutterwindow",
+      "target": "windows_runner_flutter_window_flutterwindow_flutter_controller",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/flutter_window.h",
+      "source_location": "L30",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_main",
+      "target": "dart_project",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/main.cpp",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_main",
+      "target": "flutter_view_controller",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/main.cpp",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_main",
+      "target": "windows",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/main.cpp",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_main",
+      "target": "windows_runner_flutter_window_h_windows_runner_flutter_window",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/main.cpp",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_main",
+      "target": "windows_runner_utils_h_windows_runner_utils",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/main.cpp",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_main",
+      "target": "windows_runner_main_wwinmain",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/main.cpp",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_main_wwinmain",
+      "target": "in",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/main.cpp",
+      "source_location": "L8",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_main_wwinmain",
+      "target": "in_opt",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/main.cpp",
+      "source_location": "L8",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_utils_cpp_windows_runner_utils",
+      "target": "windows_runner_utils_h_windows_runner_utils",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/utils.cpp",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_utils_cpp_windows_runner_utils",
+      "target": "flutter_windows",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/utils.cpp",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_utils_cpp_windows_runner_utils",
+      "target": "io",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/utils.cpp",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_utils_cpp_windows_runner_utils",
+      "target": "stdio",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/utils.cpp",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_utils_cpp_windows_runner_utils",
+      "target": "windows",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/utils.cpp",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_utils_cpp_windows_runner_utils",
+      "target": "iostream",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/utils.cpp",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_utils_cpp_windows_runner_utils",
+      "target": "windows_runner_utils_createandattachconsole",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/utils.cpp",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_utils_cpp_windows_runner_utils",
+      "target": "windows_runner_utils_getcommandlinearguments",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/utils.cpp",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_utils_getcommandlinearguments",
+      "target": "vector",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/utils.cpp",
+      "source_location": "L24",
+      "weight": 1.0,
+      "context": "return_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_utils_getcommandlinearguments",
+      "target": "string",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/utils.cpp",
+      "source_location": "L24",
+      "weight": 1.0,
+      "context": "generic_arg",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_utils_cpp_windows_runner_utils",
+      "target": "windows_runner_utils_utf8fromutf16",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/utils.cpp",
+      "source_location": "L44",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_utils_utf8fromutf16",
+      "target": "string",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/utils.cpp",
+      "source_location": "L44",
+      "weight": 1.0,
+      "context": "return_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_utils_utf8fromutf16",
+      "target": "windows_runner_utils_cpp_wchar_t",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/utils.cpp",
+      "source_location": "L44",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_utils_getcommandlinearguments",
+      "target": "windows_runner_utils_utf8fromutf16",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/utils.cpp",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_utils_utf8fromutf16",
+      "target": "string",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/utils.cpp",
+      "source_location": "L46",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_utils_h_windows_runner_utils",
+      "target": "string",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/utils.h",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_utils_h_windows_runner_utils",
+      "target": "vector",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/utils.h",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_cpp_windows_runner_win32_window",
+      "target": "windows_runner_win32_window_h_windows_runner_win32_window",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_cpp_windows_runner_win32_window",
+      "target": "dwmapi",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_cpp_windows_runner_win32_window",
+      "target": "flutter_windows",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_cpp_windows_runner_win32_window",
+      "target": "windows_runner_resource",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_cpp_windows_runner_win32_window",
+      "target": "windows_runner_win32_window_scale",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_cpp_windows_runner_win32_window",
+      "target": "windows_runner_win32_window_enablefulldpisupportifavailable",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_enablefulldpisupportifavailable",
+      "target": "windows_runner_win32_window_cpp_hwnd",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L42",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_cpp_windows_runner_win32_window",
+      "target": "windows_runner_win32_window_windowclassregistrar",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L59",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_windowclassregistrar",
+      "target": "windows_runner_win32_window_windowclassregistrar_windowclassregistrar",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L61",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_windowclassregistrar",
+      "target": "windows_runner_win32_window_windowclassregistrar_getinstance",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L64",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_windowclassregistrar_getinstance",
+      "target": "windows_runner_win32_window_windowclassregistrar",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L64",
+      "weight": 1.0,
+      "context": "return_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_windowclassregistrar",
+      "target": "windows_runner_win32_window_windowclassregistrar_getwindowclass",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L73",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_windowclassregistrar",
+      "target": "windows_runner_win32_window_windowclassregistrar_unregisterwindowclass",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L77",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_windowclassregistrar",
+      "target": "windows_runner_win32_window_windowclassregistrar_instance",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L82",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_windowclassregistrar",
+      "target": "windows_runner_win32_window_windowclassregistrar_class_registered",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L84",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_cpp_windows_runner_win32_window",
+      "target": "windows_runner_win32_window_windowclassregistrar_getwindowclass",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L89",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_windowclassregistrar_getwindowclass",
+      "target": "windows_runner_win32_window_cpp_wchar_t",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L89",
+      "weight": 1.0,
+      "context": "return_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_cpp_windows_runner_win32_window",
+      "target": "windows_runner_win32_window_windowclassregistrar_unregisterwindowclass",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L109",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_cpp_windows_runner_win32_window",
+      "target": "windows_runner_win32_window_win32window_win32window",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L114",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_cpp_windows_runner_win32_window",
+      "target": "windows_runner_win32_window_win32window_create",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L123",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window_create",
+      "target": "wstring",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L123",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window_create",
+      "target": "windows_runner_win32_window_point",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L123",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window_create",
+      "target": "windows_runner_win32_window_size",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L123",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_cpp_windows_runner_win32_window",
+      "target": "windows_runner_win32_window_win32window_show",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L152",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_cpp_windows_runner_win32_window",
+      "target": "windows_runner_win32_window_win32window_wndproc",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L157",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window_wndproc",
+      "target": "windows_runner_win32_window_cpp_lresult",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L157",
+      "weight": 1.0,
+      "context": "return_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window_wndproc",
+      "target": "windows_runner_win32_window_cpp_hwnd",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L157",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window_wndproc",
+      "target": "windows_runner_win32_window_cpp_uint",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L157",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window_wndproc",
+      "target": "windows_runner_win32_window_cpp_wparam",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L157",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window_wndproc",
+      "target": "windows_runner_win32_window_cpp_lparam",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L157",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_cpp_windows_runner_win32_window",
+      "target": "windows_runner_win32_window_win32window_messagehandler",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L176",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window_messagehandler",
+      "target": "windows_runner_win32_window_cpp_lresult",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L176",
+      "weight": 1.0,
+      "context": "return_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window_messagehandler",
+      "target": "windows_runner_win32_window_cpp_hwnd",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L176",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window_messagehandler",
+      "target": "windows_runner_win32_window_cpp_uint",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L176",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window_messagehandler",
+      "target": "windows_runner_win32_window_cpp_wparam",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L176",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window_messagehandler",
+      "target": "windows_runner_win32_window_cpp_lparam",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L176",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_cpp_windows_runner_win32_window",
+      "target": "windows_runner_win32_window_win32window_destroy",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L224",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_cpp_windows_runner_win32_window",
+      "target": "windows_runner_win32_window_win32window_getthisfromhandle",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L236",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window_getthisfromhandle",
+      "target": "windows_runner_win32_window_win32window",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L236",
+      "weight": 1.0,
+      "context": "return_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window_getthisfromhandle",
+      "target": "windows_runner_win32_window_cpp_hwnd",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L236",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_cpp_windows_runner_win32_window",
+      "target": "windows_runner_win32_window_win32window_setchildcontent",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L241",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window_setchildcontent",
+      "target": "windows_runner_win32_window_cpp_hwnd",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L241",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_cpp_windows_runner_win32_window",
+      "target": "windows_runner_win32_window_win32window_getclientarea",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L252",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window_getclientarea",
+      "target": "rect",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L252",
+      "weight": 1.0,
+      "context": "return_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_cpp_windows_runner_win32_window",
+      "target": "windows_runner_win32_window_win32window_gethandle",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L258",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window_gethandle",
+      "target": "windows_runner_win32_window_cpp_hwnd",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L258",
+      "weight": 1.0,
+      "context": "return_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_cpp_windows_runner_win32_window",
+      "target": "windows_runner_win32_window_win32window_setquitonclose",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L262",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_cpp_windows_runner_win32_window",
+      "target": "windows_runner_win32_window_win32window_oncreate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L266",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_cpp_windows_runner_win32_window",
+      "target": "windows_runner_win32_window_win32window_ondestroy",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L271",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_cpp_windows_runner_win32_window",
+      "target": "windows_runner_win32_window_win32window_updatetheme",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L275",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window_updatetheme",
+      "target": "windows_runner_win32_window_cpp_hwnd",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L275",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window_create",
+      "target": "windows_runner_win32_window_windowclassregistrar_getwindowclass",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L129",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window_create",
+      "target": "windows_runner_win32_window_scale",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L139",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window_wndproc",
+      "target": "windows_runner_win32_window_enablefulldpisupportifavailable",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L167",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window_destroy",
+      "target": "windows_runner_win32_window_windowclassregistrar_unregisterwindowclass",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L232",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_h_windows_runner_win32_window",
+      "target": "windows",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_h_windows_runner_win32_window",
+      "target": "functional",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_h_windows_runner_win32_window",
+      "target": "memory",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_h_windows_runner_win32_window",
+      "target": "string",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_h_windows_runner_win32_window",
+      "target": "windows_runner_win32_window_win32window",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window",
+      "target": "windows_runner_win32_window_point",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_point",
+      "target": "windows_runner_win32_window_point_x",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L16",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_point",
+      "target": "windows_runner_win32_window_point_y",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L17",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_point",
+      "target": "windows_runner_win32_window_point_point",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window",
+      "target": "windows_runner_win32_window_size",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_size",
+      "target": "windows_runner_win32_window_size_width",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L22",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_size",
+      "target": "windows_runner_win32_window_size_height",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L23",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_size",
+      "target": "windows_runner_win32_window_size_size",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window",
+      "target": "windows_runner_win32_window_win32window_create",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L37",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window",
+      "target": "windows_runner_win32_window_win32window_show",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L40",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window",
+      "target": "windows_runner_win32_window_win32window_destroy",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L43",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window",
+      "target": "windows_runner_win32_window_win32window_setchildcontent",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L46",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window",
+      "target": "windows_runner_win32_window_win32window_gethandle",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L50",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window",
+      "target": "windows_runner_win32_window_win32window_setquitonclose",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L53",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window",
+      "target": "windows_runner_win32_window_win32window_getclientarea",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L56",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window",
+      "target": "windows_runner_win32_window_win32window_messagehandler",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L62",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window",
+      "target": "windows_runner_win32_window_win32window_oncreate",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L69",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window",
+      "target": "windows_runner_win32_window_win32window_ondestroy",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L72",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window",
+      "target": "windows_runner_win32_window_win32window_wndproc",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L82",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window",
+      "target": "windows_runner_win32_window_win32window_getthisfromhandle",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L88",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window",
+      "target": "windows_runner_win32_window_win32window_updatetheme",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L91",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window",
+      "target": "windows_runner_win32_window_win32window_quit_on_close",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L93",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window",
+      "target": "windows_runner_win32_window_h_hwnd",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L96",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window",
+      "target": "windows_runner_win32_window_win32window_window_handle",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L96",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window",
+      "target": "windows_runner_win32_window_win32window_child_content",
+      "relation": "defines",
+      "confidence": "EXTRACTED",
+      "source_file": "windows/runner/win32_window.h",
+      "source_location": "L99",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "linux_runner_main_main",
+      "target": "linux_runner_my_application_my_application_new",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "linux/runner/main.cc",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "linux_runner_my_application_my_application_activate",
+      "target": "linux_flutter_generated_plugin_registrant_fl_register_plugins",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "linux/runner/my_application.cc",
+      "source_location": "L57",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "macos_runner_mainflutterwindow_mainflutterwindow_awakefromnib",
+      "target": "flutterviewcontroller",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "macos/Runner/MainFlutterWindow.swift",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "macos_runner_mainflutterwindow_mainflutterwindow_awakefromnib",
+      "target": "macos_flutter_generatedpluginregistrant_registergeneratedplugins",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "macos/Runner/MainFlutterWindow.swift",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_flutter_window_flutterwindow_oncreate",
+      "target": "windows_runner_win32_window_win32window_getclientarea",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "windows/runner/flutter_window.cpp",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_flutter_window_flutterwindow_oncreate",
+      "target": "windows_flutter_generated_plugin_registrant_registerplugins",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "windows/runner/flutter_window.cpp",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_flutter_window_flutterwindow_oncreate",
+      "target": "windows_runner_win32_window_win32window_setchildcontent",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "windows/runner/flutter_window.cpp",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_main_wwinmain",
+      "target": "windows_runner_utils_createandattachconsole",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "windows/runner/main.cpp",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_main_wwinmain",
+      "target": "windows_runner_utils_getcommandlinearguments",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "windows/runner/main.cpp",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window_win32window",
+      "target": "windows_runner_win32_window_win32window_destroy",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L120",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window_create",
+      "target": "windows_runner_win32_window_win32window_destroy",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L126",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window_create",
+      "target": "windows_runner_win32_window_win32window_updatetheme",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L147",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window_wndproc",
+      "target": "windows_runner_win32_window_win32window_getthisfromhandle",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L169",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window_messagehandler",
+      "target": "windows_runner_win32_window_win32window_destroy",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L184",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window_messagehandler",
+      "target": "windows_runner_win32_window_win32window_getclientarea",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L201",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window_messagehandler",
+      "target": "windows_runner_win32_window_win32window_updatetheme",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L217",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window_setchildcontent",
+      "target": "windows_runner_win32_window_win32window_getclientarea",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L244",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_flutter_window_flutterwindow_oncreate",
+      "target": "windows_runner_win32_window_win32window",
+      "relation": "references",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "windows/runner/flutter_window.cpp",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_flutter_window_flutterwindow_ondestroy",
+      "target": "windows_runner_win32_window_win32window",
+      "relation": "references",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "windows/runner/flutter_window.cpp",
+      "source_location": "L47",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_flutter_window_flutterwindow_messagehandler",
+      "target": "windows_runner_win32_window_win32window",
+      "relation": "references",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "windows/runner/flutter_window.cpp",
+      "source_location": "L70",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window_create",
+      "target": "windows_runner_win32_window_windowclassregistrar_getinstance",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L129",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window_destroy",
+      "target": "windows_runner_win32_window_windowclassregistrar_getinstance",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L232",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_flutter_window_flutterwindow_oncreate",
+      "target": "windows_runner_win32_window_win32window_oncreate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "windows/runner/flutter_window.cpp",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_flutter_window_flutterwindow_oncreate",
+      "target": "windows_runner_flutter_window_flutterwindow",
+      "relation": "references",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "windows/runner/flutter_window.cpp",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_flutter_window_flutterwindow_ondestroy",
+      "target": "windows_runner_win32_window_win32window_ondestroy",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "windows/runner/flutter_window.cpp",
+      "source_location": "L47",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_flutter_window_flutterwindow_messagehandler",
+      "target": "windows_runner_win32_window_win32window_messagehandler",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "windows/runner/flutter_window.cpp",
+      "source_location": "L70",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "windows_runner_win32_window_win32window_wndproc",
+      "target": "windows_runner_win32_window_win32window_messagehandler",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "windows/runner/win32_window.cpp",
+      "source_location": "L170",
+      "weight": 1.0,
+      "_origin": "ast"
+    }
+  ],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "failed_sources": [],
+  "extracted_sources": [
+    "/Users/dystopia/projects/redneck/redneck_pos/android/app/build.gradle.kts",
+    "/Users/dystopia/projects/redneck/redneck_pos/android/app/src/main/kotlin/com/example/redneck_pos/MainActivity.kt",
+    "/Users/dystopia/projects/redneck/redneck_pos/android/build.gradle.kts",
+    "/Users/dystopia/projects/redneck/redneck_pos/android/settings.gradle.kts",
+    "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/AppDelegate.swift",
+    "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json",
+    "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/Assets.xcassets/LaunchImage.imageset/Contents.json",
+    "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/Runner-Bridging-Header.h",
+    "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/SceneDelegate.swift",
+    "/Users/dystopia/projects/redneck/redneck_pos/ios/RunnerTests/RunnerTests.swift",
+    "/Users/dystopia/projects/redneck/redneck_pos/lib/main.dart",
+    "/Users/dystopia/projects/redneck/redneck_pos/linux/flutter/generated_plugin_registrant.cc",
+    "/Users/dystopia/projects/redneck/redneck_pos/linux/flutter/generated_plugin_registrant.h",
+    "/Users/dystopia/projects/redneck/redneck_pos/linux/runner/main.cc",
+    "/Users/dystopia/projects/redneck/redneck_pos/linux/runner/my_application.cc",
+    "/Users/dystopia/projects/redneck/redneck_pos/linux/runner/my_application.h",
+    "/Users/dystopia/projects/redneck/redneck_pos/macos/Flutter/GeneratedPluginRegistrant.swift",
+    "/Users/dystopia/projects/redneck/redneck_pos/macos/Runner/AppDelegate.swift",
+    "/Users/dystopia/projects/redneck/redneck_pos/macos/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json",
+    "/Users/dystopia/projects/redneck/redneck_pos/macos/Runner/MainFlutterWindow.swift",
+    "/Users/dystopia/projects/redneck/redneck_pos/macos/RunnerTests/RunnerTests.swift",
+    "/Users/dystopia/projects/redneck/redneck_pos/test/widget_test.dart",
+    "/Users/dystopia/projects/redneck/redneck_pos/web/manifest.json",
+    "/Users/dystopia/projects/redneck/redneck_pos/windows/flutter/generated_plugin_registrant.cc",
+    "/Users/dystopia/projects/redneck/redneck_pos/windows/flutter/generated_plugin_registrant.h",
+    "/Users/dystopia/projects/redneck/redneck_pos/windows/runner/flutter_window.cpp",
+    "/Users/dystopia/projects/redneck/redneck_pos/windows/runner/flutter_window.h",
+    "/Users/dystopia/projects/redneck/redneck_pos/windows/runner/main.cpp",
+    "/Users/dystopia/projects/redneck/redneck_pos/windows/runner/resource.h",
+    "/Users/dystopia/projects/redneck/redneck_pos/windows/runner/utils.cpp",
+    "/Users/dystopia/projects/redneck/redneck_pos/windows/runner/utils.h",
+    "/Users/dystopia/projects/redneck/redneck_pos/windows/runner/win32_window.cpp",
+    "/Users/dystopia/projects/redneck/redneck_pos/windows/runner/win32_window.h"
+  ]
+}

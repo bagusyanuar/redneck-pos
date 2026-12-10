@@ -1,0 +1,514 @@
+{
+  "nodes": [
+    {
+      "id": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_1024x1024_1x_icon",
+      "label": "iOS App Icon (1024x1024@1x, Default Flutter Logo)",
+      "file_type": "image",
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_20x20_1x_icon",
+      "label": "iOS App Icon (20x20@1x)",
+      "file_type": "image",
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@1x.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_20x20_2x_icon",
+      "label": "iOS App Icon (20x20@2x)",
+      "file_type": "image",
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@2x.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_20x20_3x_icon",
+      "label": "iOS App Icon (20x20@3x)",
+      "file_type": "image",
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@3x.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_29x29_1x_icon",
+      "label": "iOS App Icon (29x29@1x)",
+      "file_type": "image",
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@1x.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_29x29_2x_icon",
+      "label": "iOS App Icon (29x29@2x)",
+      "file_type": "image",
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@2x.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_29x29_3x_icon",
+      "label": "iOS App Icon (29x29@3x)",
+      "file_type": "image",
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@3x.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_40x40_1x_icon",
+      "label": "iOS App Icon (40x40@1x)",
+      "file_type": "image",
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@1x.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_40x40_2x_icon",
+      "label": "iOS App Icon (40x40@2x)",
+      "file_type": "image",
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@2x.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_40x40_3x_icon",
+      "label": "iOS App Icon (40x40@3x)",
+      "file_type": "image",
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@3x.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_60x60_2x_icon",
+      "label": "iOS App Icon (60x60@2x)",
+      "file_type": "image",
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@2x.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_60x60_3x_icon",
+      "label": "iOS App Icon (60x60@3x)",
+      "file_type": "image",
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@3x.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_76x76_1x_icon",
+      "label": "iOS App Icon (76x76@1x)",
+      "file_type": "image",
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@1x.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_76x76_2x_icon",
+      "label": "iOS App Icon (76x76@2x)",
+      "file_type": "image",
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@2x.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_83_5x83_5_2x_icon",
+      "label": "iOS App Icon (83.5x83.5@2x)",
+      "file_type": "image",
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-83.5x83.5@2x.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ios_runner_assets_xcassets_launchimage_imageset_launchimage_image",
+      "label": "iOS Launch Image (1x Placeholder)",
+      "file_type": "image",
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ios_runner_assets_xcassets_launchimage_imageset_launchimage_2x_image",
+      "label": "iOS Launch Image (@2x Placeholder)",
+      "file_type": "image",
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@2x.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ios_runner_assets_xcassets_launchimage_imageset_launchimage_3x_image",
+      "label": "iOS Launch Image (@3x Placeholder)",
+      "file_type": "image",
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@3x.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "macos_runner_assets_xcassets_appicon_appiconset_app_icon_1024_icon",
+      "label": "macOS App Icon (1024x1024, Default Flutter Squircle)",
+      "file_type": "image",
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_1024.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "macos_runner_assets_xcassets_appicon_appiconset_app_icon_128_icon",
+      "label": "macOS App Icon (128x128)",
+      "file_type": "image",
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_128.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "macos_runner_assets_xcassets_appicon_appiconset_app_icon_16_icon",
+      "label": "macOS App Icon (16x16)",
+      "file_type": "image",
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_16.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "macos_runner_assets_xcassets_appicon_appiconset_app_icon_256_icon",
+      "label": "macOS App Icon (256x256)",
+      "file_type": "image",
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_256.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "macos_runner_assets_xcassets_appicon_appiconset_app_icon_32_icon",
+      "label": "macOS App Icon (32x32)",
+      "file_type": "image",
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_32.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "macos_runner_assets_xcassets_appicon_appiconset_app_icon_512_icon",
+      "label": "macOS App Icon (512x512)",
+      "file_type": "image",
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_512.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "macos_runner_assets_xcassets_appicon_appiconset_app_icon_64_icon",
+      "label": "macOS App Icon (64x64)",
+      "file_type": "image",
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_64.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_20x20_1x_icon",
+      "target": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_1024x1024_1x_icon",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@1x.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_20x20_2x_icon",
+      "target": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_1024x1024_1x_icon",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@2x.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_20x20_3x_icon",
+      "target": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_1024x1024_1x_icon",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@3x.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_29x29_1x_icon",
+      "target": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_1024x1024_1x_icon",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@1x.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_29x29_2x_icon",
+      "target": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_1024x1024_1x_icon",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@2x.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_29x29_3x_icon",
+      "target": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_1024x1024_1x_icon",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@3x.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_40x40_1x_icon",
+      "target": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_1024x1024_1x_icon",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@1x.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_40x40_2x_icon",
+      "target": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_1024x1024_1x_icon",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@2x.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_40x40_3x_icon",
+      "target": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_1024x1024_1x_icon",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@3x.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_60x60_2x_icon",
+      "target": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_1024x1024_1x_icon",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@2x.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_60x60_3x_icon",
+      "target": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_1024x1024_1x_icon",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@3x.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_76x76_1x_icon",
+      "target": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_1024x1024_1x_icon",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@1x.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_76x76_2x_icon",
+      "target": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_1024x1024_1x_icon",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@2x.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_83_5x83_5_2x_icon",
+      "target": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_1024x1024_1x_icon",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-83.5x83.5@2x.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "ios_runner_assets_xcassets_launchimage_imageset_launchimage_2x_image",
+      "target": "ios_runner_assets_xcassets_launchimage_imageset_launchimage_image",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@2x.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "ios_runner_assets_xcassets_launchimage_imageset_launchimage_3x_image",
+      "target": "ios_runner_assets_xcassets_launchimage_imageset_launchimage_image",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@3x.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "macos_runner_assets_xcassets_appicon_appiconset_app_icon_128_icon",
+      "target": "macos_runner_assets_xcassets_appicon_appiconset_app_icon_1024_icon",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_128.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "macos_runner_assets_xcassets_appicon_appiconset_app_icon_16_icon",
+      "target": "macos_runner_assets_xcassets_appicon_appiconset_app_icon_1024_icon",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_16.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "macos_runner_assets_xcassets_appicon_appiconset_app_icon_256_icon",
+      "target": "macos_runner_assets_xcassets_appicon_appiconset_app_icon_1024_icon",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_256.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "macos_runner_assets_xcassets_appicon_appiconset_app_icon_32_icon",
+      "target": "macos_runner_assets_xcassets_appicon_appiconset_app_icon_1024_icon",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_32.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "macos_runner_assets_xcassets_appicon_appiconset_app_icon_512_icon",
+      "target": "macos_runner_assets_xcassets_appicon_appiconset_app_icon_1024_icon",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_512.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "macos_runner_assets_xcassets_appicon_appiconset_app_icon_64_icon",
+      "target": "macos_runner_assets_xcassets_appicon_appiconset_app_icon_1024_icon",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_64.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "macos_runner_assets_xcassets_appicon_appiconset_app_icon_1024_icon",
+      "target": "ios_runner_assets_xcassets_appicon_appiconset_icon_app_1024x1024_1x_icon",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "/Users/dystopia/projects/redneck/redneck_pos/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_1024.png",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0
+}
