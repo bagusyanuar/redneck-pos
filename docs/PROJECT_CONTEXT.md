@@ -53,6 +53,7 @@ Observed in `pubspec.yaml`:
 - [x] **Local Persistence & Sync Strategy:** **Offline-first SQLite** paired with **PowerSync + PostgreSQL** for cloud sync (Pro/Enterprise tiers).
 - [x] **Tiering & Feature Flags:** Capability-based feature flag system (**Lite / Pro / Enterprise**).
 - [x] **Backend & Auth:** **Custom Backend in Go (Golang)** over **PostgreSQL** — responsible for authentication, tenant/RBAC validation, PowerSync `uploadData` write endpoints, and entitlement APIs.
+- [x] **Account & Auth Lifecycle:** **Option 3 — Hybrid (Local-First Start + Optional Account Link / Migration on Upgrade)** ([spec](./accounts/option-3-hybrid-local-first-claim-on-upgrade.md)) — Lite starts 100% offline with Store Name + Owner PIN + Local Recovery Key (zero server calls); Pro/Enterprise adds Go backend login + idempotent batch migration + PowerSync; daily cashier/shift switching runs 100% offline via Staff PIN across all tiers.
 - [ ] **Multi-Outlet & RBAC:** Owner, Manager, Cashier, Server/Waiter, Kitchen staff (exact permission matrix TBD).
 
 ---
@@ -85,3 +86,5 @@ Observed in `pubspec.yaml`:
 | 2026-12-10 | Backend stack set to **Custom Go (Golang) backend** + **5 architectural guardrails locked** | Go backend handles auth, PowerSync `uploadData` writes, and entitlements; tier feature matrix deferred to a future session. |
 | 2026-12-10 | Architecture, `AGENTS.md`, rules, and skills adapted from `vgreen` baseline | Feature-First Clean Architecture + Riverpod + `R`-prefixed UI kit + offline-first POS rules & skills set up in `.agents/`. |
 | 2026-12-10 | Design system locked (**Espresso Charcoal + Burnt Terracotta**, `Outfit` + `Inter`, `lucide_icons_flutter`, `Widgetbook`) | Warm high-contrast F&B palette avoiding clash with red Void/Error actions; `Inter` provides crisp `tabularFigures` for currency. |
+| 2026-12-11 | Auth & account lifecycle locked to **Option 3 (Hybrid)** | Lite runs `local_anonymous` offline with zero server cost; upgrade to Pro claims local `tenant_id` via idempotent batch migration before enabling PowerSync. See [option-3](./accounts/option-3-hybrid-local-first-claim-on-upgrade.md). |
+| 2026-12-11 | Global PRD baseline created at `docs/PRD/global-prd.md` | Consolidates product vision, locked technical/auth architecture, phased roadmap, and open scope items for future feature PRDs. |
