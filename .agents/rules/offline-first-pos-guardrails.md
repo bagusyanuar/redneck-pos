@@ -18,13 +18,16 @@ Non-negotiable architectural invariants for **redneck_pos**. Every schema, use c
 ## 4. Atomic Local Transactions
 - Multi-step POS operations (e.g., finalizing checkout: creating order + payment records + stock movement rows + closing/updating table/open-bill state) must execute inside a **single atomic local database transaction** (`writeTransaction` / unit-of-work). Partial writes on failure are forbidden.
 
-## 5. Secure & Idempotent Go Backend `uploadData`
+## 5. Secure & Idempotent Go Backend `uploadData` & Upgrade Migration
 - Every client mutation sent through PowerSync `uploadData` to the Go backend must include an **idempotency key** so retries on unstable UMKM mobile networks never create duplicate orders or double stock deductions.
+- Upgrading from **Lite** (`local_anonymous`) to **Pro** (`cloud_synced`) must use an **idempotent, resumable batch migration + tenant-claim flow** preserving the client-generated `tenant_id` UUID before initializing PowerSync.
 - Backend endpoints must enforce `tenant_id` ownership and role permissions server-side; never trust client-supplied role or tenant claims without token verification.
 
-## 6. Capability-Based Feature Flags & Offline Grace Period
+## 6. Capability-Based Feature Flags, Two-Layer Auth & Offline Grace Period
 - Gate tier-specific capabilities (**Lite / Pro / Enterprise**) through a centralized `EntitlementService` / capability provider (e.g., `canCloudSync`, `maxOutlets`, `canUseKitchenDisplay`), **never** by scattering raw `plan == 'pro'` string checks across UI or business logic.
 - Persist verified entitlements locally with an **offline grace period** (e.g., 3–7 days) so paying Pro/Enterprise cashiers are never locked out during extended internet outages.
+- Use **Two-Layer Auth**: daily cashier/shift switching runs 100% offline via local Staff PINs; an expired JWT during an offline outage must never kick cashiers out of the POS UI while within the grace period.
 
-## 7. Zero Server Overhead for Lite Tier
+## 7. Zero Server Overhead & `ps_crud` Hygiene for Lite Tier
 - When the active tier is **Lite** (`canCloudSync == false`), the app must run purely against local SQLite and **must not** initialize PowerSync sync connections or WebSockets. Cloud sync resources are strictly reserved for paid Pro/Enterprise tiers.
+- Do **not** let PowerSync's local `ps_crud` upload queue accumulate unbounded delta logs during months of offline Lite usage; migrate historical data via the clean batch-migration path upon Pro upgrade instead.

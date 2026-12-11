@@ -16,7 +16,8 @@ Extend local SQLite persistence and PowerSync/PostgreSQL sync while keeping `dom
 2. **Multi-Tenant & Sync Columns**: Include `tenant_id`, `outlet_id`, `device_id`, `created_at`, and `updated_at` (UTC ISO-8601) from day one so Lite local data upgrades cleanly to Pro sync.
 3. **No Direct Stock Overwrites**: Inventory tables must use an append-only **stock movement ledger** (`delta_qty`, `reason`, `reference_id`), never `stock = stock - qty` updates.
 4. **Device-Prefixed Receipt Numbers**: Offline order/receipt numbers must include a per-device prefix (e.g., `<DEVICE_CODE>-YYMMDD-XXXX`).
-5. **Lite Isolation**: Ensure Lite tier (`canCloudSync == false`) executes queries solely against local SQLite without opening PowerSync sync connections or WebSockets.
+5. **Lite Isolation & `ps_crud` Hygiene**: Ensure Lite tier (`canCloudSync == false`) executes queries solely against local SQLite without opening PowerSync sync connections, WebSockets, or accumulating unbounded `ps_crud` upload delta queues.
+6. **Hybrid Upgrade Migration**: Upgrading `local_anonymous` Lite data to Pro must run an idempotent, resumable batch migration (`register-and-claim` preserving `tenant_id`) before connecting PowerSync.
 
 ## Step-by-Step Procedure
 
@@ -34,10 +35,10 @@ Extend local SQLite persistence and PowerSync/PostgreSQL sync while keeping `dom
 - Keep `<Feature>MockDataSourceImpl` aligned with interface changes.
 - Catch SQLite/mapping errors in `<Feature>RepositoryImpl` and convert them to typed `Failure` / `Result` values.
 
-### 4. Wire Go Backend `uploadData` Mutation (`lib/core/sync/`)
+### 4. Wire Go Backend `uploadData` & Upgrade Migration (`lib/core/sync/`)
 - When the table syncs in **Pro / Enterprise**, map CRUD batch operations inside PowerSync's `BackendConnector.uploadData()` to the Custom Go backend endpoint via `Dio` (`lib/core/network/`).
-- Include an **idempotency key** (e.g., transaction/mutation UUID) on write requests so retries on unstable networks never duplicate orders or stock deductions.
-- Never trust client-only tenant/role assertions; expect the Go backend to validate `tenant_id` and RBAC from the authenticated session token.
+- Include an **idempotency key** (e.g., transaction/mutation UUID) on write requests and Lite-to-Pro batch migration payloads so retries on unstable networks never duplicate orders or stock deductions.
+- Never trust client-only tenant/role assertions; expect the Go backend to validate `tenant_id` and RBAC from the authenticated session token (and prevent unauthorized claims of existing cloud `tenant_id`s).
 
 ### 5. Add Tests & Verify
 - Add unit tests for:

@@ -11,7 +11,7 @@ Design and UI standards for **redneck_pos**, prioritizing fast one-handed smartp
 ## 2. Readability, Money Formatting & Async States
 - **Tabular Numbers for Currency & Totals**: Use `fontFeatures: [FontFeature.tabularFigures()]` on prices, line-item subtotals, taxes, totals, and cash-change displays so digits align cleanly during rapid quantity changes.
 - **Explicit Async & Sync States**: Every async flow must handle **loading**, **empty**, and **error** states cleanly. Display offline/sync status subtly and calmly (offline mode is normal operation, never an alarming error banner that blocks the cashier).
-- **Text Safety**: Guard menu titles, modifier lists, and customer/table labels with `maxLines` and `TextOverflow.ellipsis` (or clean wrapping) inside compact cards.
+- **Text Safety**: Guard menu titles, modifier lists, customer/table labels, and horizontal `Row` items inside fixed-width/narrow cards with `Expanded` / `Flexible`, `maxLines`, and `TextOverflow.ellipsis` (or use `Wrap` for multi-badge groups) so text and badges never overflow under font scaling.
 
 ## 3. Redneck UI Kit (`R` Prefix in `lib/shared/widgets/`) & Design Tokens
 - **Brand Palette ("Espresso Charcoal & Burnt Terracotta")**:
@@ -30,5 +30,5 @@ Design and UI standards for **redneck_pos**, prioritizing fast one-handed smartp
 
 ## 4. Visual Craft & Anti-AI-Slop Standards
 - **Purposeful POS Hierarchy**: Prioritize scannable menu items, high-contrast primary CTAs (e.g., Pay / Save Bill), and unmistakable separation between **Dine-in**, **Takeaway**, **Open Bill**, **Paid**, and **Void/Refund** states using semantic color tokens + badges (never color alone).
-- **No Generic Template Slop**: Avoid monotonous identical stacked cards, plain lone white form cards on empty backgrounds, or raw default `OutlineInputBorder` + `CircularProgressIndicator` everywhere when tonal surface layering (`surface`, `surfaceContainerLow`, `surfaceContainer`) and structured headers/sheets fit better.
+- **No Generic Template Slop**: Avoid monotonous identical stacked cards, plain lone white form cards on empty backgrounds, or raw default `OutlineInputBorder` + `CircularProgressIndicator` everywhere when tonal surface layering (`surface`, `surfaceContainerLow`, `surfaceContainer`), tactile F&B compositions (e.g., layered receipts/order previews), and purposeful motion (`PageController` parallax, staggered entrances, `AnimatedSwitcher`) fit better.
 - **Theming**: Always read colors and typography from `Theme.of(context)` (`ColorScheme`, `TextTheme`) so Light/Dark modes and brand tokens stay consistent.

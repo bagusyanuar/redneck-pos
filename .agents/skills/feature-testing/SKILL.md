@@ -38,6 +38,7 @@ Write comprehensive unit and widget tests for a feature under `test/features/<fe
 - **Widget tests** (`test/features/<feature>/presentation/pages/<feature>_page_test.dart`):
   - Wrap `<Feature>Page` in `ProviderScope(overrides: [...])` + `MaterialApp`.
   - Verify **loading**, **data**, **empty**, and **error** UI states, mobile viewport overflow safety, and key cashier interactions (taps, quantity changes, bottom sheet modifiers, entitlement lock badges).
+  - For screens with repeating ambient animations (`AnimationController.repeat()`), drive transitions deterministically with `tester.pump(Duration(...))` instead of `pumpAndSettle()` to avoid animation-settlement timeouts.
 
 ### 4. Execute & Verify
 Run:
