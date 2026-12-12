@@ -11,7 +11,7 @@ enum RChipVariant { tonal, outlined, solid }
 enum RChipTone { primary, neutral, success, warning, info, teal, error }
 
 /// Size presets for [RChip].
-enum RChipSize { small, medium, large }
+enum RChipSize { compact, small, medium, large }
 
 /// Interactive chip for menu categories, order filters, and modifier tags.
 class RChip extends StatelessWidget {
@@ -73,6 +73,10 @@ class RChip extends StatelessWidget {
   EdgeInsetsGeometry get _resolvedPadding =>
       padding ??
       switch (size) {
+        RChipSize.compact => const EdgeInsets.symmetric(
+          horizontal: 12,
+          vertical: 4,
+        ),
         RChipSize.small => const EdgeInsets.symmetric(
           horizontal: 10,
           vertical: 6,
@@ -129,7 +133,10 @@ class RChip extends StatelessWidget {
                       ? colorScheme.surfaceContainerLow
                       : colorScheme.surfaceContainerLowest,
                 RChipVariant.outlined => colorScheme.surface,
-                RChipVariant.solid => colorScheme.surfaceContainerHighest,
+                RChipVariant.solid =>
+                  isDark
+                      ? colorScheme.surfaceContainerLow
+                      : colorScheme.surfaceContainerLowest,
               });
 
     final Color resolvedFg =
@@ -157,22 +164,27 @@ class RChip extends StatelessWidget {
                 RChipVariant.outlined => colorScheme.outlineVariant.withValues(
                   alpha: 0.85,
                 ),
-                RChipVariant.solid => Colors.transparent,
+                RChipVariant.solid => colorScheme.outlineVariant.withValues(
+                  alpha: 0.45,
+                ),
               });
 
     final textStyle = switch (size) {
+      RChipSize.compact => theme.textTheme.labelSmall,
       RChipSize.small => theme.textTheme.labelSmall,
       RChipSize.medium => theme.textTheme.labelMedium,
       RChipSize.large => theme.textTheme.labelLarge,
     }?.copyWith(color: resolvedFg, fontWeight: FontWeight.w600);
 
     final iconSize = switch (size) {
+      RChipSize.compact => 12.0,
       RChipSize.small => 13.0,
       RChipSize.medium => 15.0,
       RChipSize.large => 16.0,
     };
 
     final dotSize = switch (size) {
+      RChipSize.compact => 5.0,
       RChipSize.small => 6.0,
       RChipSize.medium => 7.0,
       RChipSize.large => 8.0,
@@ -204,6 +216,7 @@ class RChip extends StatelessWidget {
             child: ConstrainedBox(
               constraints: BoxConstraints(
                 minHeight: switch (size) {
+                  RChipSize.compact => 32.0,
                   RChipSize.small => 36.0,
                   RChipSize.medium => 40.0,
                   RChipSize.large => PosTokens.minTouchTarget,
@@ -264,7 +277,11 @@ class RChip extends StatelessWidget {
                               style: theme.textTheme.labelSmall?.copyWith(
                                 color: resolvedFg,
                                 fontWeight: FontWeight.w700,
-                                fontSize: size == RChipSize.small ? 10 : 11,
+                                fontSize:
+                                    size == RChipSize.compact ||
+                                        size == RChipSize.small
+                                    ? 10
+                                    : 11,
                               ),
                             ),
                           ),

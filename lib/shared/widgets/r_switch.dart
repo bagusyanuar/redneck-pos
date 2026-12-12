@@ -3,6 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:redneck_pos/core/theme/app_colors.dart';
 import 'package:redneck_pos/core/theme/pos_tokens.dart';
 
+/// Size presets for [RSwitch].
+enum RSwitchSize { small, medium }
+
 /// Animated toggle switch for POS settings, menu availability, and taxes.
 class RSwitch extends StatelessWidget {
   const RSwitch({
@@ -12,6 +15,7 @@ class RSwitch extends StatelessWidget {
     this.subtitle,
     this.leading,
     this.activeColor,
+    this.size = RSwitchSize.medium,
     this.animationDuration = const Duration(milliseconds: 180),
     super.key,
   });
@@ -22,6 +26,7 @@ class RSwitch extends StatelessWidget {
   final String? subtitle;
   final Widget? leading;
   final Color? activeColor;
+  final RSwitchSize size;
   final Duration animationDuration;
 
   bool get _isEnabled => onChanged != null;
@@ -40,12 +45,17 @@ class RSwitch extends StatelessWidget {
               ? colorScheme.surfaceContainerHighest
               : colorScheme.surfaceContainer);
 
+    final (trackWidth, trackHeight, knobSize, trackPadding) = switch (size) {
+      RSwitchSize.small => (38.0, 22.0, 16.0, 3.0),
+      RSwitchSize.medium => (48.0, 28.0, 22.0, 3.0),
+    };
+
     final thumb = AnimatedContainer(
       duration: animationDuration,
       curve: Curves.easeOutCubic,
-      width: 48,
-      height: 28,
-      padding: const EdgeInsets.all(3),
+      width: trackWidth,
+      height: trackHeight,
+      padding: EdgeInsets.all(trackPadding),
       decoration: BoxDecoration(
         color: trackColor,
         borderRadius: BorderRadius.circular(PosTokens.pillRadius),
@@ -55,8 +65,8 @@ class RSwitch extends StatelessWidget {
         curve: Curves.easeOutCubic,
         alignment: value ? Alignment.centerRight : Alignment.centerLeft,
         child: Container(
-          width: 22,
-          height: 22,
+          width: knobSize,
+          height: knobSize,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: value

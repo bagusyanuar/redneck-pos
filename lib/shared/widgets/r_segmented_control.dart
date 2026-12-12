@@ -12,15 +12,15 @@ class RSegment<T> {
   final IconData? icon;
 }
 
-/// Tactile segmented switcher for rapid POS mode selection (e.g.,
-/// Dine-in / Takeaway, Open Bill / Riwayat, or report date ranges).
+/// Tactile segmented switcher with a sliding thumb pill for rapid POS mode
+/// selection (e.g., Dine-in / Takeaway, Pilih 1 / Pilih Banyak).
 class RSegmentedControl<T> extends StatelessWidget {
   const RSegmentedControl({
     required this.segments,
     required this.selected,
     required this.onChanged,
     this.enabled = true,
-    this.animationDuration = const Duration(milliseconds: 180),
+    this.animationDuration = const Duration(milliseconds: 220),
     super.key,
   }) : assert(segments.length >= 2, 'Provide at least 2 segments.');
 
@@ -29,6 +29,16 @@ class RSegmentedControl<T> extends StatelessWidget {
   final ValueChanged<T> onChanged;
   final bool enabled;
   final Duration animationDuration;
+
+  int get _selectedIndex {
+    final index = segments.indexWhere((s) => s.value == selected);
+    return index < 0 ? 0 : index;
+  }
+
+  double get _thumbAlignmentX {
+    if (segments.length <= 1) return 0;
+    return -1.0 + (2.0 * _selectedIndex) / (segments.length - 1);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -42,24 +52,58 @@ class RSegmentedControl<T> extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(4),
         decoration: BoxDecoration(
-          color: isDark
-              ? colorScheme.surfaceContainerLow
-              : colorScheme.surfaceContainerLow,
+          color: colorScheme.surfaceContainerLow,
           borderRadius: BorderRadius.circular(PosTokens.controlRadiusLarge),
         ),
-        child: Row(
+        child: Stack(
           children: [
-            for (final segment in segments)
-              Expanded(
-                child: _SegmentTile<T>(
-                  segment: segment,
-                  isSelected: segment.value == selected,
-                  enabled: enabled,
-                  duration: animationDuration,
-                  textStyle: textTheme.labelLarge,
-                  onTap: () => onChanged(segment.value),
+            Positioned.fill(
+              child: AnimatedAlign(
+                duration: animationDuration,
+                curve: Curves.easeOutCubic,
+                alignment: Alignment(_thumbAlignmentX, 0),
+                child: FractionallySizedBox(
+                  widthFactor: 1 / segments.length,
+                  heightFactor: 1,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: isDark
+                          ? colorScheme.surfaceContainerHighest
+                          : colorScheme.surfaceContainerLowest,
+                      borderRadius: BorderRadius.circular(
+                        PosTokens.controlRadiusMedium,
+                      ),
+                      boxShadow: !isDark
+                          ? [
+                              BoxShadow(
+                                color: AppColors.espressoCharcoal.withValues(
+                                  alpha: 0.08,
+                                ),
+                                blurRadius: 8,
+                                offset: const Offset(0, 2),
+                              ),
+                            ]
+                          : const [],
+                    ),
+                  ),
                 ),
               ),
+            ),
+            Row(
+              children: [
+                for (final segment in segments)
+                  Expanded(
+                    child: _SegmentTile<T>(
+                      segment: segment,
+                      isSelected: segment.value == selected,
+                      enabled: enabled,
+                      duration: animationDuration,
+                      textStyle: textTheme.labelLarge,
+                      onTap: () => onChanged(segment.value),
+                    ),
+                  ),
+              ],
+            ),
           ],
         ),
       ),
@@ -86,10 +130,7 @@ class _SegmentTile<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    final isDark = theme.brightness == Brightness.dark;
-
+    final colorScheme = Theme.of(context).colorScheme;
     final fg = isSelected
         ? colorScheme.onSurface
         : colorScheme.onSurfaceVariant;
@@ -101,53 +142,42 @@ class _SegmentTile<T> extends StatelessWidget {
       child: InkWell(
         onTap: enabled ? onTap : null,
         borderRadius: BorderRadius.circular(PosTokens.controlRadiusMedium),
-        child: AnimatedContainer(
-          duration: duration,
-          curve: Curves.easeOutCubic,
+        child: ConstrainedBox(
           constraints: const BoxConstraints(
             minHeight: PosTokens.controlHeightSmall,
           ),
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-          decoration: BoxDecoration(
-            color: isSelected
-                ? (isDark
-                      ? colorScheme.surfaceContainerHighest
-                      : colorScheme.surfaceContainerLowest)
-                : Colors.transparent,
-            borderRadius: BorderRadius.circular(PosTokens.controlRadiusMedium),
-            boxShadow: isSelected && !isDark
-                ? [
-                    BoxShadow(
-                      color: AppColors.espressoCharcoal.withValues(alpha: 0.07),
-                      blurRadius: 6,
-                      offset: const Offset(0, 2),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                if (segment.icon != null) ...[
+                  Icon(
+                    segment.icon,
+                    size: 16,
+                    color: isSelected ? colorScheme.primary : fg,
+                  ),
+                  const SizedBox(width: 6),
+                ],
+                Flexible(
+                  child: AnimatedDefaultTextStyle(
+                    duration: duration,
+                    curve: Curves.easeOutCubic,
+                    style: (textStyle ?? const TextStyle()).copyWith(
+                      color: fg,
+                      fontWeight: isSelected
+                          ? FontWeight.w700
+                          : FontWeight.w500,
                     ),
-                  ]
-                : const [],
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              if (segment.icon != null) ...[
-                Icon(
-                  segment.icon,
-                  size: 16,
-                  color: isSelected ? colorScheme.primary : fg,
-                ),
-                const SizedBox(width: 6),
-              ],
-              Flexible(
-                child: Text(
-                  segment.label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: textStyle?.copyWith(
-                    color: fg,
-                    fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                    child: Text(
+                      segment.label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
