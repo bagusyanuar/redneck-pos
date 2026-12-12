@@ -2,12 +2,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:redneck_pos/core/theme/app_colors.dart';
 import 'package:redneck_pos/core/theme/pos_tokens.dart';
 import 'package:redneck_pos/features/catalog/domain/entities/modifier_group.dart';
 import 'package:redneck_pos/features/catalog/presentation/providers/catalog_mock_providers.dart';
+import 'package:redneck_pos/features/catalog/presentation/widgets/catalog_info_banner.dart';
 import 'package:redneck_pos/shared/widgets/r_badge.dart';
 import 'package:redneck_pos/shared/widgets/r_card.dart';
-import 'package:redneck_pos/shared/widgets/r_chip.dart';
 import 'package:redneck_pos/shared/widgets/r_empty_state.dart';
 import 'package:redneck_pos/shared/widgets/r_money_text.dart';
 import 'package:redneck_pos/shared/widgets/r_toast.dart';
@@ -42,35 +43,13 @@ class CatalogModifierTabSection extends ConsumerWidget {
 
     return Column(
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(
-            PosTokens.screenPadding,
-            12,
-            PosTokens.screenPadding,
-            8,
-          ),
-          child: RCard(
-            variant: RCardVariant.tonal,
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-            child: Row(
-              children: [
-                Icon(
-                  LucideIcons.layers,
-                  size: 16,
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    'Bahan lagi kosong? Tap opsinya buat matiin di semua menu sekaligus.',
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
+        const CatalogInfoBanner(
+          key: ValueKey('modifier_bulk_toggle_banner'),
+          tone: CatalogInfoBannerTone.brand,
+          icon: LucideIcons.layers,
+          title: 'Bahan lagi habis?',
+          description:
+              'Tap aja opsinya di bawah buat matiin di semua menu sekaligus.',
         ),
         Expanded(
           child: ListView.separated(
@@ -135,7 +114,14 @@ class _ModifierGroupManageCard extends StatelessWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final textTheme = theme.textTheme;
-    final isSingle = group.selectionMode == ModifierSelectionMode.single;
+    final isDark = theme.brightness == Brightness.dark;
+    final availableAccent = isDark
+        ? const Color(0xFF34D399)
+        : AppColors.paidEmerald;
+    final ruleLabel = _buildRuleLabel(group);
+    final usageLabel = attachedMenuCount == 0
+        ? 'Belum dipakai'
+        : 'Dipakai $attachedMenuCount menu';
 
     return RCard(
       key: ValueKey('manage_modifier_card_${group.id}'),
@@ -165,40 +151,6 @@ class _ModifierGroupManageCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 6),
-          Wrap(
-            spacing: 6,
-            runSpacing: 6,
-            children: [
-              RBadge(
-                label: isSingle ? 'Pilih 1' : 'Pilih Banyak',
-                tone: RBadgeTone.info,
-                size: RBadgeSize.small,
-              ),
-              RBadge(
-                label: group.isRequired ? 'Wajib' : 'Opsional',
-                tone: group.isRequired
-                    ? RBadgeTone.warning
-                    : RBadgeTone.neutral,
-                size: RBadgeSize.small,
-              ),
-              if (!isSingle && group.maxSelections != null)
-                RBadge(
-                  label: 'Maks ${group.maxSelections}',
-                  tone: RBadgeTone.neutral,
-                  size: RBadgeSize.small,
-                ),
-              RBadge(
-                label: attachedMenuCount == 0
-                    ? 'Belum dipakai'
-                    : 'Dipakai $attachedMenuCount menu',
-                tone: attachedMenuCount == 0
-                    ? RBadgeTone.neutral
-                    : RBadgeTone.teal,
-                size: RBadgeSize.small,
-              ),
-            ],
-          ),
           if (group.options.isNotEmpty) ...[
             const SizedBox(height: 10),
             Wrap(
@@ -206,13 +158,23 @@ class _ModifierGroupManageCard extends StatelessWidget {
               runSpacing: 6,
               children: [
                 for (final option in group.options)
-                  RChip(
-                    size: RChipSize.small,
-                    variant: RChipVariant.outlined,
+                  RBadge(
+                    key: ValueKey('modifier_option_badge_${option.id}'),
+                    size: RBadgeSize.small,
+                    variant: RBadgeVariant.outlined,
                     tone: option.isAvailable
-                        ? RChipTone.success
-                        : RChipTone.error,
-                    selected: option.isAvailable,
+                        ? RBadgeTone.success
+                        : RBadgeTone.error,
+                    backgroundColor: option.isAvailable
+                        ? availableAccent.withValues(alpha: 0.10)
+                        : colorScheme.error.withValues(alpha: 0.08),
+                    borderColor: option.isAvailable
+                        ? availableAccent.withValues(alpha: 0.55)
+                        : colorScheme.error.withValues(alpha: 0.50),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 9,
+                      vertical: 5,
+                    ),
                     showDot: true,
                     onTap: () => onToggleOption(option),
                     child: Row(
@@ -241,7 +203,9 @@ class _ModifierGroupManageCard extends StatelessWidget {
                             currencyPrefix: '+Rp ',
                             style: textTheme.labelSmall?.copyWith(
                               fontWeight: FontWeight.w700,
-                              color: colorScheme.primary,
+                              color: option.isAvailable
+                                  ? colorScheme.primary
+                                  : colorScheme.onSurfaceVariant,
                             ),
                           ),
                         ],
@@ -251,8 +215,55 @@ class _ModifierGroupManageCard extends StatelessWidget {
               ],
             ),
           ],
+          const SizedBox(height: 12),
+          Divider(
+            height: 1,
+            thickness: 1,
+            color: colorScheme.outlineVariant.withValues(alpha: 0.45),
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  ruleLabel,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: textTheme.labelSmall?.copyWith(
+                    fontWeight: group.isRequired
+                        ? FontWeight.w700
+                        : FontWeight.w600,
+                    color: group.isRequired
+                        ? colorScheme.onSurface
+                        : colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Text(
+                usageLabel,
+                style: textTheme.labelSmall?.copyWith(
+                  fontWeight: FontWeight.w600,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                  color: colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );
+  }
+
+  String _buildRuleLabel(ModifierGroup group) {
+    final isSingle = group.selectionMode == ModifierSelectionMode.single;
+    if (isSingle) {
+      return group.isRequired ? 'Wajib pilih 1' : 'Opsional • Pilih 1';
+    }
+    final max = group.maxSelections;
+    if (group.isRequired) {
+      return max != null ? 'Wajib pilih (maks. $max)' : 'Wajib pilih banyak';
+    }
+    return max != null ? 'Bebas pilih (maks. $max)' : 'Bebas pilih banyak';
   }
 }

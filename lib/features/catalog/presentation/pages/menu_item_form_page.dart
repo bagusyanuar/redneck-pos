@@ -382,7 +382,7 @@ class _MenuItemFormPageState extends ConsumerState<MenuItemFormPage> {
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
                                 Text(
-                                  'IDENTITAS & TAMPILAN MENU',
+                                  'DETAIL MENU',
                                   style: textTheme.labelSmall?.copyWith(
                                     fontWeight: FontWeight.w700,
                                     letterSpacing: 0.9,
@@ -412,11 +412,22 @@ class _MenuItemFormPageState extends ConsumerState<MenuItemFormPage> {
                                             children: [
                                               RButton(
                                                 label: _hasMockPhoto
-                                                    ? 'Ganti Foto (Mock)'
-                                                    : 'Tambah Foto (Opsional)',
-                                                variant: RButtonVariant.tonal,
+                                                    ? 'Ganti Foto'
+                                                    : 'Tambah Foto',
+                                                variant:
+                                                    RButtonVariant.outlined,
                                                 size: RButtonSize.small,
                                                 isFullWidth: false,
+                                                style: OutlinedButton.styleFrom(
+                                                  foregroundColor:
+                                                      colorScheme.primary,
+                                                  side: BorderSide(
+                                                    color: colorScheme.primary
+                                                        .withValues(
+                                                          alpha: 0.45,
+                                                        ),
+                                                  ),
+                                                ),
                                                 leading: const Icon(
                                                   LucideIcons.camera,
                                                   size: 15,
@@ -530,8 +541,8 @@ class _MenuItemFormPageState extends ConsumerState<MenuItemFormPage> {
                                 const SizedBox(height: 8),
                                 RTextField(
                                   controller: _descriptionController,
-                                  label: 'Deskripsi Singkat (Opsional)',
-                                  hint: 'Catatan rasa atau komposisi singkat',
+                                  label: 'Catatan Menu',
+                                  hint: 'Opsional — misal: Kopi susu creamy gula aren',
                                   maxLines: 2,
                                 ),
                               ],
@@ -575,7 +586,7 @@ class _MenuItemFormPageState extends ConsumerState<MenuItemFormPage> {
                                       'menu_form_base_price_field',
                                     ),
                                     controller: _basePriceController,
-                                    label: 'Harga Jual (Rp)',
+                                    label: 'Harga Jual',
                                     hint: 'Misal: 18000',
                                     isRequired: true,
                                     keyboardType: TextInputType.number,
@@ -648,7 +659,7 @@ class _MenuItemFormPageState extends ConsumerState<MenuItemFormPage> {
                                   if (distinctVariantNames.isNotEmpty) ...[
                                     const SizedBox(height: 10),
                                     Text(
-                                      'Yang pernah kamu pakai:',
+                                      'Sering dipakai:',
                                       style: textTheme.labelSmall?.copyWith(
                                         color: colorScheme.onSurfaceVariant,
                                       ),
@@ -692,10 +703,18 @@ class _MenuItemFormPageState extends ConsumerState<MenuItemFormPage> {
                                   Align(
                                     alignment: Alignment.centerLeft,
                                     child: RButton(
-                                      label: '+ Tambah Baris Varian',
-                                      variant: RButtonVariant.tonal,
+                                      label: '+ Tambah Varian',
+                                      variant: RButtonVariant.outlined,
                                       size: RButtonSize.small,
                                       isFullWidth: false,
+                                      style: OutlinedButton.styleFrom(
+                                        foregroundColor: colorScheme.primary,
+                                        side: BorderSide(
+                                          color: colorScheme.primary.withValues(
+                                            alpha: 0.45,
+                                          ),
+                                        ),
+                                      ),
                                       onPressed: _addVariantRow,
                                     ),
                                   ),
@@ -719,7 +738,7 @@ class _MenuItemFormPageState extends ConsumerState<MenuItemFormPage> {
                                   children: [
                                     Expanded(
                                       child: Text(
-                                        'MASTER ADD-ON TERPASANG',
+                                        'PILIHAN ADD-ON',
                                         style: textTheme.labelSmall?.copyWith(
                                           fontWeight: FontWeight.w700,
                                           letterSpacing: 0.9,
@@ -739,7 +758,7 @@ class _MenuItemFormPageState extends ConsumerState<MenuItemFormPage> {
                                 const SizedBox(height: 6),
                                 if (modifierGroups.isEmpty)
                                   Text(
-                                    'Belum ada Master Add-On nih. Ketuk "+ Grup Baru" buat bikin ya.',
+                                    'Belum ada pilihan add-on nih. Tap "+ Grup Baru" buat bikin ya.',
                                     style: textTheme.bodySmall?.copyWith(
                                       color: colorScheme.onSurfaceVariant,
                                     ),
@@ -783,7 +802,7 @@ class _MenuItemFormPageState extends ConsumerState<MenuItemFormPage> {
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
                                 Text(
-                                  'KETERSEDIAAN & STOK',
+                                  'STATUS & STOK MENU',
                                   style: textTheme.labelSmall?.copyWith(
                                     fontWeight: FontWeight.w700,
                                     letterSpacing: 0.9,
@@ -812,14 +831,14 @@ class _MenuItemFormPageState extends ConsumerState<MenuItemFormPage> {
                                       child: RSwitch(
                                         value: _trackStock,
                                         label: 'Pantau Stok Menu',
-                                        subtitle: 'Nanti bakal nyambung ke fitur stok & ledger.',
+                                        subtitle: 'Catat stok keluar-masuk otomatis pas transaksi.',
                                         onChanged: (next) =>
                                             setState(() => _trackStock = next),
                                       ),
                                     ),
                                     const SizedBox(width: 8),
                                     const RBadge(
-                                      label: 'Preview',
+                                      label: 'Segera',
                                       tone: RBadgeTone.neutral,
                                       size: RBadgeSize.small,
                                     ),
@@ -930,7 +949,8 @@ class _VariantDraftRow extends StatelessWidget {
                 child: RTextField(
                   key: ValueKey('variant_name_field_$index'),
                   controller: draft.nameController,
-                  hint: 'Nama (misal: Ice)',
+                  label: 'Nama Varian',
+                  hint: 'Misal: Ice',
                   size: RTextFieldSize.small,
                   textCapitalization: TextCapitalization.words,
                 ),
@@ -941,7 +961,8 @@ class _VariantDraftRow extends StatelessWidget {
                 child: RTextField(
                   key: ValueKey('variant_price_field_$index'),
                   controller: draft.priceController,
-                  hint: 'Harga Rp',
+                  label: 'Harga (Rp)',
+                  hint: '15000',
                   size: RTextFieldSize.small,
                   keyboardType: TextInputType.number,
                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],

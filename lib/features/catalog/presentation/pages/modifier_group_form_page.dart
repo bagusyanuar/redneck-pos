@@ -10,7 +10,6 @@ import 'package:redneck_pos/features/catalog/presentation/providers/catalog_mock
 import 'package:redneck_pos/shared/widgets/r_button.dart';
 import 'package:redneck_pos/shared/widgets/r_card.dart';
 import 'package:redneck_pos/shared/widgets/r_confirm_dialog.dart';
-import 'package:redneck_pos/shared/widgets/r_segmented_control.dart';
 import 'package:redneck_pos/shared/widgets/r_switch.dart';
 import 'package:redneck_pos/shared/widgets/r_text_field.dart';
 import 'package:redneck_pos/shared/widgets/r_toast.dart';
@@ -115,7 +114,7 @@ class _ModifierGroupFormPageState extends ConsumerState<ModifierGroupFormPage> {
     if (_options.length <= 1) {
       RToast.show(
         context,
-        message: 'Minimal harus ada 1 opsi di grup ini ya.',
+        message: 'Minimal harus ada 1 pilihan di grup ini ya.',
         tone: RToastTone.warning,
       );
       return;
@@ -149,7 +148,7 @@ class _ModifierGroupFormPageState extends ConsumerState<ModifierGroupFormPage> {
     if (parsedOptions.isEmpty) {
       RToast.show(
         context,
-        message: 'Isi minimal 1 nama opsi add-on dulu ya.',
+        message: 'Isi minimal 1 nama pilihan dulu ya.',
         tone: RToastTone.warning,
       );
       return;
@@ -252,7 +251,7 @@ class _ModifierGroupFormPageState extends ConsumerState<ModifierGroupFormPage> {
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
                                 Text(
-                                  'ATURAN PILIHAN',
+                                  'INFO & ATURAN ADD-ON',
                                   style: textTheme.labelSmall?.copyWith(
                                     fontWeight: FontWeight.w700,
                                     letterSpacing: 0.9,
@@ -278,34 +277,52 @@ class _ModifierGroupFormPageState extends ConsumerState<ModifierGroupFormPage> {
                                 ),
                                 const SizedBox(height: 14),
                                 Text(
-                                  'Mode Pilihan Kasir',
+                                  'Cara Pilih di Kasir',
                                   style: textTheme.labelLarge?.copyWith(
                                     fontWeight: FontWeight.w600,
                                   ),
                                 ),
-                                const SizedBox(height: 6),
-                                RSegmentedControl<ModifierSelectionMode>(
-                                  segments: const [
-                                    RSegment(
-                                      value: ModifierSelectionMode.single,
-                                      label: 'Pilih 1',
-                                      icon: LucideIcons.circleDot,
+                                const SizedBox(height: 8),
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: _SelectionModeCard(
+                                        key: const ValueKey(
+                                          'modifier_mode_single',
+                                        ),
+                                        icon: LucideIcons.circleDot,
+                                        title: 'Pilih 1',
+                                        subtitle: 'Misal: Level Gula',
+                                        selected: isSingle,
+                                        onTap: () => setState(
+                                          () => _selectionMode =
+                                              ModifierSelectionMode.single,
+                                        ),
+                                      ),
                                     ),
-                                    RSegment(
-                                      value: ModifierSelectionMode.multiple,
-                                      label: 'Pilih Banyak',
-                                      icon: LucideIcons.checkSquare,
+                                    const SizedBox(width: 10),
+                                    Expanded(
+                                      child: _SelectionModeCard(
+                                        key: const ValueKey(
+                                          'modifier_mode_multiple',
+                                        ),
+                                        icon: LucideIcons.checkSquare,
+                                        title: 'Pilih Banyak',
+                                        subtitle: 'Misal: Topping',
+                                        selected: !isSingle,
+                                        onTap: () => setState(
+                                          () => _selectionMode =
+                                              ModifierSelectionMode.multiple,
+                                        ),
+                                      ),
                                     ),
                                   ],
-                                  selected: _selectionMode,
-                                  onChanged: (mode) =>
-                                      setState(() => _selectionMode = mode),
                                 ),
                                 const SizedBox(height: 12),
                                 RSwitch(
                                   value: _isRequired,
-                                  label: 'Wajib Dipilih Kasir',
-                                  subtitle: 'Kasir harus pilih dulu sebelum masuk keranjang.',
+                                  label: 'Wajib dipilih?',
+                                  subtitle: 'Pembeli harus pilih dulu sebelum masuk keranjang.',
                                   onChanged: (next) =>
                                       setState(() => _isRequired = next),
                                 ),
@@ -313,8 +330,9 @@ class _ModifierGroupFormPageState extends ConsumerState<ModifierGroupFormPage> {
                                   const SizedBox(height: 12),
                                   RTextField(
                                     controller: _maxSelectionsController,
-                                    label: 'Batas Maksimal Pilihan (Opsional)',
-                                    hint: 'Kosongkan jika bebas pilih semua',
+                                    label: 'Maksimal Boleh Pilih',
+                                    hint:
+                                        'Kosongin aja kalau bebas pilih semua',
                                     keyboardType: TextInputType.number,
                                     inputFormatters: [
                                       FilteringTextInputFormatter.digitsOnly,
@@ -332,26 +350,13 @@ class _ModifierGroupFormPageState extends ConsumerState<ModifierGroupFormPage> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
-                                Row(
-                                  children: [
-                                    Expanded(
-                                      child: Text(
-                                        'DAFTAR OPSI (${_options.length})',
-                                        style: textTheme.labelSmall?.copyWith(
-                                          fontWeight: FontWeight.w700,
-                                          letterSpacing: 0.9,
-                                          color: colorScheme.onSurfaceVariant,
-                                        ),
-                                      ),
-                                    ),
-                                    RButton(
-                                      label: '+ Tambah Opsi',
-                                      variant: RButtonVariant.tonal,
-                                      size: RButtonSize.small,
-                                      isFullWidth: false,
-                                      onPressed: _addOptionRow,
-                                    ),
-                                  ],
+                                Text(
+                                  'DAFTAR PILIHAN (${_options.length})',
+                                  style: textTheme.labelSmall?.copyWith(
+                                    fontWeight: FontWeight.w700,
+                                    letterSpacing: 0.9,
+                                    color: colorScheme.onSurfaceVariant,
+                                  ),
                                 ),
                                 const SizedBox(height: 12),
                                 for (var i = 0; i < _options.length; i++) ...[
@@ -369,6 +374,28 @@ class _ModifierGroupFormPageState extends ConsumerState<ModifierGroupFormPage> {
                                   if (i < _options.length - 1)
                                     const SizedBox(height: 12),
                                 ],
+                                const SizedBox(height: 12),
+                                Align(
+                                  alignment: Alignment.centerLeft,
+                                  child: RButton(
+                                    key: const ValueKey(
+                                      'modifier_add_option_button',
+                                    ),
+                                    label: '+ Tambah Pilihan',
+                                    variant: RButtonVariant.outlined,
+                                    size: RButtonSize.small,
+                                    isFullWidth: false,
+                                    style: OutlinedButton.styleFrom(
+                                      foregroundColor: colorScheme.primary,
+                                      side: BorderSide(
+                                        color: colorScheme.primary.withValues(
+                                          alpha: 0.45,
+                                        ),
+                                      ),
+                                    ),
+                                    onPressed: _addOptionRow,
+                                  ),
+                                ),
                               ],
                             ),
                           ),
@@ -441,7 +468,7 @@ class _OptionDraftRow extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  'Opsi ${index + 1}',
+                  'Pilihan ${index + 1}',
                   style: textTheme.labelMedium?.copyWith(
                     fontWeight: FontWeight.w700,
                     color: colorScheme.onSurfaceVariant,
@@ -462,7 +489,7 @@ class _OptionDraftRow extends StatelessWidget {
               ),
               const SizedBox(width: 4),
               IconButton(
-                tooltip: 'Hapus opsi',
+                tooltip: 'Hapus pilihan',
                 onPressed: onRemove,
                 icon: Icon(
                   LucideIcons.trash2,
@@ -481,12 +508,13 @@ class _OptionDraftRow extends StatelessWidget {
                 child: RTextField(
                   key: ValueKey('option_name_field_$index'),
                   controller: draft.nameController,
-                  hint: 'Nama opsi (misal: Keju)',
+                  label: 'Nama',
+                  hint: 'Misal: Keju, Less Sugar',
                   size: RTextFieldSize.small,
                   textCapitalization: TextCapitalization.words,
                   validator: (val) {
                     if (val == null || val.trim().isEmpty) {
-                      return 'Wajib diisi';
+                      return 'Isi dulu ya';
                     }
                     return null;
                   },
@@ -498,7 +526,8 @@ class _OptionDraftRow extends StatelessWidget {
                 child: RTextField(
                   key: ValueKey('option_price_field_$index'),
                   controller: draft.priceController,
-                  hint: '+Rp 0',
+                  label: 'Tambah Harga',
+                  hint: '0 = gratis',
                   size: RTextFieldSize.small,
                   keyboardType: TextInputType.number,
                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
@@ -507,6 +536,123 @@ class _OptionDraftRow extends StatelessWidget {
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _SelectionModeCard extends StatelessWidget {
+  const _SelectionModeCard({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.selected,
+    required this.onTap,
+    super.key,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final textTheme = theme.textTheme;
+    final isDark = theme.brightness == Brightness.dark;
+
+    final bgColor = selected
+        ? colorScheme.primaryContainer
+        : (isDark
+              ? colorScheme.surfaceContainer
+              : colorScheme.surfaceContainerLow);
+    final borderColor = selected
+        ? colorScheme.primary
+        : colorScheme.outlineVariant.withValues(alpha: 0.55);
+    final titleColor = selected
+        ? colorScheme.onPrimaryContainer
+        : colorScheme.onSurface;
+    final subtitleColor = selected
+        ? colorScheme.onPrimaryContainer.withValues(alpha: 0.84)
+        : colorScheme.onSurfaceVariant;
+    final radius = BorderRadius.circular(PosTokens.controlRadiusLarge);
+
+    return Semantics(
+      button: true,
+      selected: selected,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: radius,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
+            curve: Curves.easeOutCubic,
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: bgColor,
+              borderRadius: radius,
+              border: Border.all(
+                color: borderColor,
+                width: selected ? 1.5 : 1.0,
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      width: 28,
+                      height: 28,
+                      decoration: BoxDecoration(
+                        color: selected
+                            ? colorScheme.primary
+                            : colorScheme.surfaceContainerHighest,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Icon(
+                        icon,
+                        size: 15,
+                        color: selected
+                            ? colorScheme.onPrimary
+                            : colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                    const Spacer(),
+                    Icon(
+                      selected ? LucideIcons.circleCheck : LucideIcons.circle,
+                      size: 16,
+                      color: selected
+                          ? colorScheme.primary
+                          : colorScheme.outlineVariant,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: textTheme.labelLarge?.copyWith(
+                    fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
+                    color: titleColor,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  subtitle,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: textTheme.bodySmall?.copyWith(color: subtitleColor),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
