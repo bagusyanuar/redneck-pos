@@ -98,17 +98,18 @@ Observed in `pubspec.yaml`:
 | 2026-12-12 | POS navigation locked to **Full-Focus Register + Top-Right Hub/Settings** (no Bottom Navigation) | Post-PIN landing opens directly into the Cashier / Menu catalog (no upfront analytics dashboard); `BottomNavigationBar` omitted so `RStickyCartBar` owns the bottom thumb zone; top-right AppBar hosts 1-tap Open Bill shortcut + Hub/Settings entry for Dashboard/Reports, Menu Mgmt, Stock, Printer, Store Settings, and Lock. |
 | 2026-12-12 | Menu Catalog PRD locked (`docs/PRD/catalog-prd.md`) | MVP v1 catalog uses 2-column Cashier Grid with optional local photos + monogram/icon fallback, per-item price variants, reusable Master Data modifier groups/options (`single`/`multiple`), kitchen notes, and long-press quick actions (Sold Out toggle + Add with Note). |
 | 2026-12-12 | UX Writing tone locked to **Conversational & Akrab (UMKM Partner Voice)** | Buttons/badges stay concise & scannable while empty states, helpers, toasts, and confirmations use warm everyday Indonesian (`yuk`, `nih`, `sip`, `tenang`) instead of stiff machine phrasing. |
-| 2026-12-12 | **Kelola Menu & Add-On** back-office UX & mock slice finalized | Confirmed per-item one-to-many variants (with quick presets & local suggestions, hiding base price when active) vs Master Data Add-On groups; `CatalogManagementPage` uses 3 solid-count underline tabs synced 1:1 with keep-alive `TabBarView`, `resizeToAvoidBottomInset: false`, `42dp` outlined search + `32dp` solid-brand category chips, `RSwitchSize.small`, and a `52×52dp` bottom-right `+` FAB with `116dp` list bottom padding. |
+| 2026-12-12 | **Kelola Menu & Add-On** back-office UX & mock slice finalized | Confirmed per-item one-to-many variants (with quick presets & local suggestions, hiding base price when active) vs Master Data Add-On groups; `CatalogManagementPage` uses 3 solid-count underline tabs synced 1:1 with keep-alive `TabBarView`, `resizeToAvoidBottomInset: false`, `42dp` outlined search + `32dp` solid-brand category chips, and `RSwitchSize.small`. |
+| 2026-12-12 | **Kelola Kategori** & `CatalogManagementPage` header polish locked | Replaced the bottom-right `+` FAB with a compact `32dp` solid `AppBar` pill (`+ Menu`, `+ Kategori`, `+ Add-On` in `48dp` touch target) and `32dp` list bottom padding; categories use drag-and-drop `ReorderableListView`, friendly counts (`Ada X menu` / `Belum ada menu`), a dismissible & auto-hiding soft info-tinted reorder hint (when `> 1` category), and `CategoryFormSheet` with `showCloseButton: false` + header-trailing delete icon so footer stays single-CTA. |
 
 ---
 
 ## 6. Next Session Resume Checkpoint
 
-- **Implemented & Verified (`43/43` tests):**
+- **Implemented & Verified (`50/50` tests):**
   - Phase 0 Design System & 21 `R`-prefixed UI widgets (including sliding-pill `RSegmentedControl`, `RChipSize.compact`, `RSwitchSize.small`).
   - Core `Result`/`Failure`, `MockFlags`, `AppDatabase` (`Drift` + `sqlite_async`).
   - Phase 1 Auth Lite (`lib/features/auth/`): `local_anonymous` Store Setup, 6-Digit PIN Lock (PBKDF2-HMAC-SHA256 + persisted 5-attempt/30s cooldown), Recovery Key (`RDN-XXXX-XXXX` with auto-rotation), and Splash/Onboarding routing.
-  - Phase 2 Catalog UI Slice (Mock State): `CashierAppBar` + `CashierCatalogPage` shell, `StoreHubPage` (Dark Mode + Lock), and full **Kelola Menu & Add-On** (`CatalogManagementPage`, `CategoryFormSheet`, `MenuItemFormPage`, `ModifierGroupFormPage`).
+  - Phase 2 Catalog UI Slice (Mock State): `CashierAppBar` + `CashierCatalogPage` shell, `StoreHubPage` (Dark Mode + Lock), and full **Kelola Menu & Add-On** (`CatalogManagementPage` with contextual `AppBar` add pill, drag-and-drop category reordering + dismissible info hint, `CategoryFormSheet` with header-trailing delete, `MenuItemFormPage`, `ModifierGroupFormPage`).
 - **Ready to Build Next (`docs/PRD/catalog-prd.md`):**
   - Slicing `CashierCatalogPage` 2-column Cashier Grid + `MenuOptionSheet` + Long-press `QuickActionSheet`, then wiring `CatalogLocalDataSource` (`Drift` SQLite tables + reactive `.watch()` streams + `MockFlags.catalog`).
 - **Remaining MVP v1 Brainstorming Topics (Resume Here):**
