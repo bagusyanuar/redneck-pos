@@ -5,12 +5,14 @@
 ## 1. Overview
 - **Project Name:** `redneck_pos`
 - **Target Domain:** Point of Sale (POS) for **F&B (Food & Beverage)** businesses
-- **Current Stage:** Initial ideation, requirements brainstorming, and architecture planning (fresh Flutter template)
+- **Current Stage:** Phase 0 (UI Kit & Guardrails) & Phase 1 Core/Auth Lite (`local_anonymous` Store Setup, 6-Digit PIN Lock, Recovery Key, Drift + `sqlite_async`) implemented and verified; ready for `EntitlementService` & Phase 2 MVP v1 feature scoping
 
 ## 2. Current Technical Baseline
 Observed in `pubspec.yaml`:
 - **Framework:** Flutter (Dart SDK `^3.14.0`)
-- **UI Package:** `material_ui: ^1.1.0`
+- **UI & Icons:** `material_ui: ^1.1.0`, `google_fonts: ^9.0.0`, `lucide_icons_flutter: ^4.0.5`, `widgetbook: ^3.25.0`
+- **State & Local Persistence:** `flutter_riverpod: ^3.5.0`, `drift: ^2.36.0`, `sqlite_async: ^0.14.8`, `drift_sqlite_async: ^0.3.1`, `path_provider: ^2.1.6`
+- **Identity & Security:** `uuid: ^4.7.0`, `crypto: ^3.0.8`
 - **Configured Platforms:** Android, iOS, macOS, Windows, Linux, Web (default Flutter setup)
 
 ## 3. Brainstorming & Open Decisions
@@ -90,3 +92,5 @@ Observed in `pubspec.yaml`:
 | 2026-12-11 | Global PRD baseline created at `docs/PRD/global-prd.md` | Consolidates product vision, locked technical/auth architecture, phased roadmap, and open scope items for future feature PRDs. |
 | 2026-12-11 | Initial app theme defaulted to **Light (`ThemeMode.light`)** + Splash/Onboarding visual shell built | `themeModeProvider` wires `AppTheme.light` / `AppTheme.dark` for a future theme-switcher setting; onboarding stages include `imageAsset`-ready slots. |
 | 2026-12-11 | Local database stack locked to **`Drift` + `sqlite_async` (`drift_sqlite_async`)** | Provides type-safe reactive `.watch()` streams and WAL-mode transactions in Lite while sharing PowerSync's underlying `sqlite_async` engine for Phase Pro. |
+| 2026-12-12 | Auth PRD created (`docs/PRD/auth-prd.md`) & PIN security rules locked (PRDs standardized in Indonesian) | Module placed at `lib/features/auth/`; PIN/recovery hashing uses PBKDF2-HMAC-SHA256 (15,000 iterations, `Isolate.run`, constant-time compare); 5-attempt 30s cooldown persisted in SQLite; soft weak-PIN warning; atomic commit on `RecoveryKeyPage` acknowledgment; one-time Recovery Key auto-rotation on PIN reset. |
+| 2026-12-12 | Phase 1 `auth` module implemented + Zero-Jank 60/120fps Flutter performance rules added | Implemented `lib/core/{error,config,database}` and `lib/features/auth/` (`41/41` tests passing); added keyboard/focus, lazy list, `RepaintBoundary`, `AnimatedBuilder(child:)`, curve-safety, and `Isolate.run` performance guardrails to `.agents/rules/` and `scaffold-feature` skill; standardized `global-prd.md` in Indonesian. |

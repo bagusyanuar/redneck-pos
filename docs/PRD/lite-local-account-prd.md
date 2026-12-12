@@ -1,118 +1,122 @@
-# Feature PRD: Lite Local Account, Store Setup & 6-Digit PIN Lock
+# Feature PRD: Akun Lokal Lite, Setup Toko & Kunci PIN 6-Digit
 
-> **Status:** Locked Scope (Phase Lite — Implementation Ready)  
-> **Parent PRD:** [global-prd.md](./global-prd.md) · **Auth Reference:** [Option 3 (Hybrid)](../accounts/option-3-hybrid-local-first-claim-on-upgrade.md)  
-> **Guardrails:** [offline-first-pos-guardrails.md](../../.agents/rules/offline-first-pos-guardrails.md)
-
----
-
-## 1. Objective
-
-Implement the **Phase 1 (`local_anonymous`)** account, store setup, and daily PIN lock flow for **Redneck POS Lite**. Merchants can set up their store once completely offline—with zero server calls and zero email/password friction—while persisting upgrade-ready UUIDs (`tenant_id`, `outlet_id`, `device_id`) for future Pro cloud migration.
+> **Status:** Selesai Diimplementasikan & Terverifikasi (Fase 1 Lite — 41/41 Test Pass)  
+> **PRD Induk:** [global-prd.md](./global-prd.md) · **PRD Auth:** [auth-prd.md](./auth-prd.md) · **Referensi Auth:** [Opsi 3 (Hybrid)](../accounts/option-3-hybrid-local-first-claim-on-upgrade.md)  
+> **Aturan Teknis (Guardrails):** [offline-first-pos-guardrails.md](../../.agents/rules/offline-first-pos-guardrails.md)  
+> **Lokasi Modul Fitur:** `lib/features/auth/`
 
 ---
 
-## 2. Locked Product Decisions
+## 1. Tujuan
 
-| Topic | Decision | Rationale |
+Mengimplementasikan alur **Fase 1 (`local_anonymous`)** untuk pembuatan akun lokal, setup toko, dan kunci PIN harian pada **Redneck POS Lite**. Pemilik usaha dapat menyiapkan tokonya sekali saja secara **100% offline**—tanpa panggilan server dan tanpa hambatan daftar email/password—sambil tetap menyimpan UUID siap-upgrade (`tenant_id`, `outlet_id`, `device_id`) untuk migrasi ke Pro Cloud di masa depan.
+
+---
+
+## 2. Keputusan Produk (Terkunci)
+
+| Topik | Keputusan | Alasan |
 | --- | --- | --- |
-| **Account Mode** | `local_anonymous` (Hybrid Option 3 — Phase 1) | Zero server cost (`$0`) and instant offline start; upgradeable to Pro later via `register-and-claim`. |
-| **Staff Scope in Lite v1** | **1 Owner Profile only** | Matches target UMKM / warung kecil where the owner manages sales and bookkeeping directly. Multi-staff PINs deferred. |
-| **PIN Format** | **6-digit numeric PIN** (with 1x confirmation during setup) | Strong enough for POS lock while remaining fast on `RNumpad`. |
-| **Store & Outlet Fields** | **Store Name** required; Outlet defaults to `"Outlet Utama"`; `device_code` defaults to `"K1"` | Keeps onboarding ultra-fast while supporting `<DEVICE_CODE>-YYMMDD-XXXX` offline receipt numbering. |
-| **PIN Recovery** | **One-time Local Recovery Key** (e.g., `RDN-XXXX-XXXX`) | Enables offline PIN reset when no email/cloud account exists. |
-| **Pro Login Entry** | **Hidden** on setup/onboarding during Phase Lite | Avoids dead-end "coming soon" buttons on first launch; subtle tier info will live inside Settings instead. |
-| **Logout / Lock Behavior** | Returns to **PIN Lock** without deleting local data | Protects the POS between sessions; wiping local data requires an explicit Settings reset flow. |
+| **Mode Akun** | `local_anonymous` (Hybrid Opsi 3 — Fase 1) | Biaya server `$0` dan langsung jalan offline; bisa upgrade ke Pro kapan saja lewat `register-and-claim`. |
+| **Cakupan Staff di Lite v1** | **1 Profil Owner saja** | Sesuai profil target UMKM / warung kecil di mana pemilik mengelola penjualan dan pembukuan langsung. Multi-PIN staff ditunda ke fase berikutnya. |
+| **Format PIN** | **PIN angka 6-digit** (dengan 1x konfirmasi saat setup) | Cukup kuat untuk mengunci POS namun tetap cepat diketik di `RNumpad`. |
+| **Field Toko & Outlet** | **Nama Toko** wajib; Outlet default `"Outlet Utama"`; `device_code` default `"K1"` | Membuat onboarding sangat cepat sambil mendukung format nomor struk offline `<DEVICE_CODE>-YYMMDD-XXXX`. |
+| **Pemulihan PIN** | **Kode Pemulihan Lokal sekali pakai** (misal `RDN-XXXX-XXXX`) | Memungkinkan reset PIN secara offline ketika belum ada akun email/cloud. |
+| **Tombol Login Pro** | **Disembunyikan** di halaman setup/onboarding pada Fase Lite | Menghindari tombol buntu *"segera hadir"* saat pertama kali membuka aplikasi; info paket diletakkan halus di Pengaturan nantinya. |
+| **Perilaku Kunci / Logout** | Kembali ke **Layar Kunci PIN** tanpa menghapus data lokal | Melindungi POS antar-sesi; penghapusan data lokal membutuhkan alur reset khusus di Pengaturan. |
 
 ---
 
-## 3. Navigation & State Machine
+## 3. Navigasi & State Machine
 
 ```mermaid
 flowchart TD
-    A[SplashPage: Check Local Store State] --> B{Store & Owner PIN Configured?}
-    B -->|No: First Install| C[OnboardingPage]
-    C --> D[StoreSetupPage: Store Name]
-    D --> E[CreatePinPage: 6-Digit PIN + Confirm]
-    E --> F[RecoveryKeyPage: Show & Confirm Saved]
-    F --> G[POS Home / Cashier]
+    A["SplashPage: Cek Status Toko Lokal"] --> B{"Toko & PIN Owner Sudah Ada?"}
+    B -->|"Belum: Instalasi Baru"| C["OnboardingPage"]
+    C --> D["StoreSetupPage: Nama Toko + Pengaturan Lanjutan"]
+    D --> E["CreatePinPage: PIN 6-Digit + Konfirmasi"]
+    E --> F["RecoveryKeyPage: Tampil, Konfirmasi & Simpan Atomik"]
+    F --> G["POS Home / Kasir"]
 
-    B -->|Yes: local_anonymous| H[PinLockPage: Display Store Name + 6-Digit PIN]
-    H -->|PIN Valid| G
-    H -->|Forgot PIN| I[PinRecoveryPage: Verify Recovery Key]
-    I -->|Valid Key| E2[Reset 6-Digit PIN]
-    E2 --> G
+    B -->|"Sudah: local_anonymous"| H["PinLockPage: Nama Toko + PIN 6-Digit"]
+    H -->|"PIN Benar"| G
+    H -->|"Lupa PIN"| I["PinRecoveryPage: Verifikasi Kode Pemulihan"]
+    I -->|"Kode Valid"| E2["Reset PIN 6-Digit"]
+    E2 -->|"Rotasi Kode Pemulihan"| F2["RecoveryKeyPage: Konfirmasi Kode Baru"]
+    F2 --> G
 
-    G -->|Lock / Logout| H
+    G -->|"Kunci Kasir / Logout"| H
 ```
 
-### Key Rules
-- **One-Time Setup:** `OnboardingPage` → `StoreSetupPage` → `CreatePinPage` → `RecoveryKeyPage` runs **only once** per fresh install.
-- **Subsequent Launches:** `SplashPage` skips onboarding/setup and routes directly to `PinLockPage`.
-- **PIN Lock Identity:** `PinLockPage` displays the saved **Store Name** and **Owner** label automatically—the user never re-types their store name on launch or lock.
+### Aturan Utama
+- **Setup Sekali Saja:** Alur `OnboardingPage` (`Mulai Sekarang` & `Lewati`) → `StoreSetupPage` → `CreatePinPage` → `RecoveryKeyPage` hanya berjalan **satu kali** pada instalasi baru.
+- **Simpan Atomik Setelah Konfirmasi:** Data toko/outlet/perangkat/owner disimpan ke SQLite secara atomik hanya setelah pengguna mencentang konfirmasi dan menekan `"Masuk ke Kasir"` di `RecoveryKeyPage`.
+- **Peluncuran Berikutnya:** `SplashPage` melewati onboarding/setup dan langsung mengarahkan ke `PinLockPage`.
+- **Identitas di Layar Kunci:** `PinLockPage` otomatis menampilkan **Nama Toko** tersimpan dan label **Owner**—pengguna tidak perlu mengetik ulang nama toko saat membuka atau mengunci kasir.
 
 ---
 
-## 4. Screen Specifications & `R`-Kit Mapping
+## 4. Spesifikasi Layar & Pemetaan `R`-Kit
 
 ### 4.1 `StoreSetupPage`
-- **Inputs:**
-  - `Store Name` (`RTextField`, required, trimmed, non-empty validation; e.g., *"Kedai Kopi Senja"*).
-  - Optional collapsible/secondary field or automatic default for `Outlet Name` (`"Outlet Utama"`).
-- **Action:** Primary `RButton` (`"Lanjut Buat PIN"`) → proceeds to `CreatePinPage`.
+- **Input:**
+  - `Nama Toko` (`RTextField`, wajib, di-trim, validasi tidak boleh kosong; contoh: *"Kedai Kopi Senja"*).
+  - Bagian lipat (*collapsible*) `"Pengaturan Lanjutan (Opsional)"` (tertutup secara default) berisi `Nama Outlet` (default `"Outlet Utama"`) dan `Kode Perangkat` (default `"K1"`).
+- **Aksi:** `RButton` utama (`"Lanjut Buat PIN"`) → lanjut ke `CreatePinPage`.
 
-### 4.2 `CreatePinPage` (2-Step PIN Entry)
-- **Step 1:** *"Buat PIN Pemilik (6 Digit)"* with 6-dot masked indicator + `RNumpad` in the bottom thumb-zone.
-- **Step 2:** *"Konfirmasi PIN Pemilik"* — re-enter the 6 digits.
-  - On mismatch: gentle shake/inline error + `RToast` warning, clears confirmation input to retry.
-  - On match: generates client UUIDs + Recovery Key, persists salted hashes locally, and advances to `RecoveryKeyPage`.
+### 4.2 `CreatePinPage` (Input PIN 2 Tahap)
+- **Tahap 1:** *"Buat PIN Pemilik (6 Digit)"* dengan indikator 6-titik bertopeng + `RNumpad` di zona jempol bawah. Tampilkan peringatan lunak (*non-blocking*) jika PIN berpola mudah ditebak (misal `123456`, `000000`).
+- **Tahap 2:** *"Konfirmasi PIN Pemilik"* — masukkan ulang 6 digit.
+  - Jika tidak cocok: animasi getar halus/pesan galat inline + `RToast` peringatan, lalu kosongkan input konfirmasi untuk mencoba lagi.
+  - Jika cocok: buat draft UUID klien + Kode Pemulihan (`RDN-XXXX-XXXX`) dan lanjut ke `RecoveryKeyPage`.
 
 ### 4.3 `RecoveryKeyPage`
-- Displays the generated **Local Recovery Key** (e.g., `RDN-4K9P-7M2X`, avoiding ambiguous `0/O/1/I/L` characters) inside a high-contrast `RCard`.
-- Includes a **"Salin Kode"** action (copies to clipboard + `RToast` feedback).
-- Requires checking `RCheckbox` (*"Saya sudah mencatat atau menyimpan kode pemulihan ini"*) before enabling the primary `RButton` (`"Masuk ke Kasir"`).
+- Menampilkan **Kode Pemulihan Lokal** yang digenerate (contoh `RDN-4K9P-7M2X`, menghindari karakter rancu `0/O/1/I/L`) di dalam `RCard` berkontras tinggi.
+- Menyediakan aksi **"Salin Kode"** (salin ke clipboard + umpan balik `RToast`).
+- Mewajibkan centang `RCheckbox` (*"Saya sudah mencatat atau menyimpan kode pemulihan ini"*) sebelum mengaktifkan `RButton` utama (`"Masuk ke Kasir"`), yang menyimpan hash toko/PIN/kode pemulihan secara atomik ke SQLite (atau menyelesaikan rotasi kode saat pemulihan PIN).
 
 ### 4.4 `PinLockPage`
-- **Header:** Saved **Store Name** (`Outfit` bold) + `RBadge` (`"Mode Lite • Lokal"` / `"Owner"`).
-- **Body:** 6-dot PIN indicator + `RNumpad` (`48dp+` targets).
-- **Verification:** Auto-submits on the 6th digit (or confirms immediately) against local `pin_hash`.
-- **Brute-Force Guard:** After 5 consecutive wrong PIN attempts, apply a brief local cooldown (e.g., 30 seconds) with a clear countdown message.
-- **Footer Link:** Subtle text action `"Lupa PIN?"` → navigates to `PinRecoveryPage`.
+- **Header:** **Nama Toko** tersimpan (`Outfit` tebal) + `RBadge` (`"Mode Lite • Lokal"` / `"Owner"`).
+- **Isi:** Indikator PIN 6-titik + `RNumpad` (target sentuh `>= 48dp`).
+- **Verifikasi:** Otomatis memeriksa pada digit ke-6 terhadap `pin_hash` lokal (`PBKDF2-HMAC-SHA256`, 15.000 iterasi).
+- **Proteksi Brute-Force:** Setelah 5x salah PIN berturut-turut, simpan `failed_pin_attempts` + `pin_locked_until` di SQLite dan terapkan jeda cooldown 30 detik dengan hitung mundur yang jelas.
+- **Tautan Bawah:** Tombol teks halus `"Lupa PIN?"` → menuju `PinRecoveryPage`.
 
 ### 4.5 `PinRecoveryPage`
-- Input `RTextField` for Recovery Key (case-insensitive, auto-trimmed/normalized).
-- Verifies against `recovery_key_hash`. If valid, transitions to a **"Buat PIN Baru (6 Digit)"** flow (2-step PIN + confirm), updates `pin_hash` + `updated_at`, and enters POS Home.
+- Input `RTextField` untuk Kode Pemulihan (tidak peka huruf besar/kecil, otomatis di-trim dan dinormalisasi).
+- Memverifikasi terhadap `recovery_key_hash`. Jika valid, masuk ke alur **"Buat PIN Baru (6 Digit)"** (PIN 2 tahap + konfirmasi), melakukan rotasi ke Kode Pemulihan sekali pakai yang **baru**, memperbarui `pin_hash`, `recovery_key_hash`, mereset penghitung gagal PIN, lalu menampilkan `RecoveryKeyPage` untuk konfirmasi kode baru sebelum masuk ke POS Home.
 
 ---
 
-## 5. Data & Security Requirements
+## 5. Kebutuhan Data & Keamanan
 
-### Local Persistence Entities (Upgrade-Ready UUIDs)
-- **Tenant / Store Profile:**
-  - `tenant_id` (UUID v4/v7, primary key)
-  - `store_name` (TEXT, required)
+### Entitas Penyimpanan Lokal (UUID Siap-Upgrade)
+- **Profil Tenant / Toko:**
+  - `tenant_id` (UUID v4, primary key)
+  - `store_name` (TEXT, wajib)
   - `plan_tier` (`'lite'`), `auth_state` (`'local_anonymous'`)
   - `created_at`, `updated_at` (UTC ISO-8601)
-- **Outlet & Device Profile:**
+- **Profil Outlet & Perangkat:**
   - `outlet_id` (UUID), `tenant_id` (UUID), `outlet_name` (default `'Outlet Utama'`)
   - `device_id` (UUID), `device_code` (default `'K1'`)
-- **Owner / Local Staff Profile:**
+- **Profil Owner / Staff Lokal:**
   - `id` (UUID), `tenant_id` (UUID), `outlet_id` (UUID)
   - `name` (default `'Owner'`), `role` (`'owner'`)
-  - `pin_hash` (salted cryptographic hash, **never** plain-text PIN)
-  - `pin_salt` (random per-record salt)
-  - `recovery_key_hash` (salted hash of normalized Recovery Key, **never** plain-text)
-  - `recovery_key_salt` (random per-record salt)
+  - `pin_hash` (PBKDF2-HMAC-SHA256 bersalt, 15.000 iterasi, **dilarang** plain-text)
+  - `pin_salt` (salt acak 16-byte per record)
+  - `recovery_key_hash` (PBKDF2-HMAC-SHA256 bersalt dari Kode Pemulihan yang dinormalisasi, **dilarang** plain-text)
+  - `recovery_key_salt` (salt acak 16-byte per record)
+  - `failed_pin_attempts` (INTEGER, default `0`) & `pin_locked_until` (nullable UTC ISO-8601)
 
-### Clean Architecture & Testing Notes
-- Follow `lib/features/<feature>/` (`domain` → `data` → `presentation`) with `MockFlags` switching (`MockDataSource` + `LocalDataSource`).
-- `domain/` must remain pure Dart (PIN/recovery validation, hashing abstraction, `Result<T>`/`Failure`).
-- Mirror unit tests for PIN creation/mismatch, Recovery Key verification, cooldown behavior, and widget tests for all 4 flows under `test/`.
+### Catatan Clean Architecture & Pengujian
+- Ikuti struktur `lib/features/auth/` (`domain` → `data` → `presentation`) dengan switch `MockFlags` (`MockDataSource` + `LocalDataSource`).
+- Lapis `domain/` wajib pure Dart (validasi PIN/kode pemulihan, abstraksi hashing, `Result<T>`/`Failure`).
+- Cerminkan unit test untuk pembuatan/ketidakcocokan PIN, verifikasi Kode Pemulihan, perilaku cooldown, dan widget test untuk seluruh alur layar di bawah `test/`.
 
 ---
 
-## 6. Out of Scope (Deferred)
+## 6. Di Luar Ruang Lingkup (Ditunda)
 
-- Email + password login/registration & Pro `register-and-claim` migration (Phase Pro).
-- Multi-staff accounts & Role-Based Access Control (RBAC) switcher (Phase Pro / Enterprise).
-- Settings page "Reset Local Device Data" & "Upgrade to Pro" screens (separate feature PRDs).
+- Login/registrasi email + password & migrasi Pro `register-and-claim` (Fase Pro).
+- Multi-akun staff & pengalih Role-Based Access Control / RBAC (Fase Pro / Enterprise).
+- Menu Pengaturan "Reset Data Perangkat Lokal" & layar "Upgrade ke Pro" (PRD fitur terpisah).
