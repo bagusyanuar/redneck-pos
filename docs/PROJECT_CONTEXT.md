@@ -97,17 +97,20 @@ Observed in `pubspec.yaml`:
 | 2026-12-12 | Phase 1 `auth` module implemented + Zero-Jank 60/120fps Flutter performance rules added | Implemented `lib/core/{error,config,database}` and `lib/features/auth/` (`41/41` tests passing); added keyboard/focus, lazy list, `RepaintBoundary`, `AnimatedBuilder(child:)`, curve-safety, and `Isolate.run` performance guardrails to `.agents/rules/` and `scaffold-feature` skill; standardized `global-prd.md` in Indonesian. |
 | 2026-12-12 | POS navigation locked to **Full-Focus Register + Top-Right Hub/Settings** (no Bottom Navigation) | Post-PIN landing opens directly into the Cashier / Menu catalog (no upfront analytics dashboard); `BottomNavigationBar` omitted so `RStickyCartBar` owns the bottom thumb zone; top-right AppBar hosts 1-tap Open Bill shortcut + Hub/Settings entry for Dashboard/Reports, Menu Mgmt, Stock, Printer, Store Settings, and Lock. |
 | 2026-12-12 | Menu Catalog PRD locked (`docs/PRD/catalog-prd.md`) | MVP v1 catalog uses 2-column Cashier Grid with optional local photos + monogram/icon fallback, per-item price variants, reusable Master Data modifier groups/options (`single`/`multiple`), kitchen notes, and long-press quick actions (Sold Out toggle + Add with Note). |
+| 2026-12-12 | UX Writing tone locked to **Conversational & Akrab (UMKM Partner Voice)** | Buttons/badges stay concise & scannable while empty states, helpers, toasts, and confirmations use warm everyday Indonesian (`yuk`, `nih`, `sip`, `tenang`) instead of stiff machine phrasing. |
+| 2026-12-12 | **Kelola Menu & Add-On** back-office UX & mock slice finalized | Confirmed per-item one-to-many variants (with quick presets & local suggestions, hiding base price when active) vs Master Data Add-On groups; `CatalogManagementPage` uses 3 solid-count underline tabs synced 1:1 with keep-alive `TabBarView`, `resizeToAvoidBottomInset: false`, `42dp` outlined search + `32dp` solid-brand category chips, `RSwitchSize.small`, and a `52×52dp` bottom-right `+` FAB with `116dp` list bottom padding. |
 
 ---
 
 ## 6. Next Session Resume Checkpoint
 
-- **Implemented & Verified (`41/41` tests):**
-  - Phase 0 Design System & 21 `R`-prefixed UI widgets.
+- **Implemented & Verified (`43/43` tests):**
+  - Phase 0 Design System & 21 `R`-prefixed UI widgets (including sliding-pill `RSegmentedControl`, `RChipSize.compact`, `RSwitchSize.small`).
   - Core `Result`/`Failure`, `MockFlags`, `AppDatabase` (`Drift` + `sqlite_async`).
   - Phase 1 Auth Lite (`lib/features/auth/`): `local_anonymous` Store Setup, 6-Digit PIN Lock (PBKDF2-HMAC-SHA256 + persisted 5-attempt/30s cooldown), Recovery Key (`RDN-XXXX-XXXX` with auto-rotation), and Splash/Onboarding routing.
-- **PRD Locked, Ready to Build Next:**
-  - `docs/PRD/catalog-prd.md` (`lib/features/catalog/` — `CashierCatalogPage`, `MenuOptionSheet`, `StoreHubPage`, `CatalogManagementPage`, `CategoryManagementPage`, `ModifierMasterPage`, `MenuItemFormPage`).
+  - Phase 2 Catalog UI Slice (Mock State): `CashierAppBar` + `CashierCatalogPage` shell, `StoreHubPage` (Dark Mode + Lock), and full **Kelola Menu & Add-On** (`CatalogManagementPage`, `CategoryFormSheet`, `MenuItemFormPage`, `ModifierGroupFormPage`).
+- **Ready to Build Next (`docs/PRD/catalog-prd.md`):**
+  - Slicing `CashierCatalogPage` 2-column Cashier Grid + `MenuOptionSheet` + Long-press `QuickActionSheet`, then wiring `CatalogLocalDataSource` (`Drift` SQLite tables + reactive `.watch()` streams + `MockFlags.catalog`).
 - **Remaining MVP v1 Brainstorming Topics (Resume Here):**
   1. **Cart, Open Bill, Checkout & Manual Payments** (Pay-first vs Open Bill, Discounts `Rp`/`%`, PB1 Tax %, Void/Refund, Cash/Static QRIS/EDC, `<DEVICE_CODE>-YYMMDD-XXXX` receipt numbering).
   2. **Inventory (`stock_movements` Append-Only Ledger)** (`track_stock`, restock/adjustment, zero-stock behavior).

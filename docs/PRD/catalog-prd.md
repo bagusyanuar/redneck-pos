@@ -1,6 +1,6 @@
 # Feature PRD: Katalog Menu, Varian & Master Data Add-On
 
-> **Status:** Ruang Lingkup Terkunci (Fase 2 MVP v1 — Siap Perencanaan & Implementasi)  
+> **Status:** Ruang Lingkup Terkunci · Mock Slicing Kelola Menu & Hub Selesai (`43/43` test lulus)  
 > **PRD Induk:** [global-prd.md](./global-prd.md)  
 > **Aturan Teknis:** [offline-first-pos-guardrails.md](../../.agents/rules/offline-first-pos-guardrails.md) · [mobile-pos-ui-ux.md](../../.agents/rules/mobile-pos-ui-ux.md)  
 > **Lokasi Modul Fitur:** `lib/features/catalog/`
@@ -18,8 +18,10 @@ Membangun fondasi **Katalog Menu F&B Offline-First** pada **Redneck POS Lite** y
 | Topik | Keputusan | Alasan |
 | --- | --- | --- |
 | **Layar Landing Pasca-PIN** | **Langsung ke Katalog Kasir (`Grid 2 Kolom`)**, tanpa Bottom Navigation | Kasir langsung bekerja saat jam ramai tanpa melewati dashboard omzet; `RStickyCartBar` menguasai zona jempol bawah sepenuhnya. |
-| **Varian Item** | **Per-item** (`menu_variants`, pilihan tunggal dengan harga masing-masing + preset cepat *"Hot / Ice"*, *"S / M / L"*) | Harga varian (misal Hot Rp 18.000 vs Ice Rp 20.000) umumnya berbeda di setiap menu F&B. |
+| **Varian Item** | **One-to-many per item** (`menu_variants`, input *free text* nama + harga, bukan master data) + preset cepat (*"Hot / Ice"*, *"Regular / Large"*, *"S / M / L"*, *"Biasa / Jumbo"*) & saran nama varian lokal | Harga & makna varian (misal Hot/Ice, Paha/Dada) unik per menu; tidak membebani UMKM dengan master varian terpisah. Saat mode varian aktif, input Harga Dasar disembunyikan. |
 | **Add-On / Modifier** | **Master Data terpisah** (`modifier_groups` + `modifier_options`) yang ditempelkan ke menu via join table | Pemilik usaha cukup membuat grup (*"Level Gula"*, *"Topping"*) satu kali dan menempelkannya ke puluhan menu tanpa ketik ulang. |
+| **Navigasi Kelola Menu (`Back-Office`)** | **1 layar `CatalogManagementPage` ber-3 Underline Tab** (`Menu`, `Kategori`, `Add-On`) + swipeable `TabBarView` + tombol bulat `+` (`52×52 dp`) di kanan bawah | Menghindari kotak pill bertumpuk; indikator terracotta & badge solid brand terinterpolasi 1:1 saat tap/swipe, dengan padding bawah list `116 dp` agar bebas tabrakan dengan `RSwitch` kartu terakhir. |
+| **Gaya Bahasa (*UX Writing*)** | **Conversational & Akrab** (*"partner jualan UMKM"*) | Tombol & badge tetap singkat dan lugas untuk kecepatan kerja; empty state, helper, toast, dan dialog konfirmasi memakai bahasa Indonesia hangat (*yuk, nih, sip, tenang*). |
 | **Foto Menu** | **Opsional** (path file lokal offline via `path_provider`) + **fallback monogram/ikon kategori tonal hangat** | UMKM bisa langsung jualan tanpa wajib foto; jika memakai foto, tetap aman 100% offline dan hemat memori. |
 | **Tata Letak Kasir** | **Grid 2 Kolom** di HP portrait (adaptif 3–4 kolom di tablet) | Visual seimbang, muat ~6–8 kartu menu nyaman di satu layar smartphone dengan target sentuh luas (`>= 48dp`). |
 | **Interaksi Tap vs Long-Press** | **Tap 1x** menu polos → langsung masuk keranjang; **Tap 1x** menu bervarian/add-on → buka `RBottomSheet`; **Long-press** → sheet aksi cepat | Menjaga kecepatan checkout harian sekaligus memberi akses instan untuk **Tandai Habis / Tersedia** dan **Tambah dengan Catatan** tanpa salah pencet. |
@@ -100,10 +102,12 @@ flowchart TD
     D2 -->|"Tambah dengan Catatan"| D
 
     B -->|"Pojok Kanan Atas: Hub Pengaturan"| F["StoreHubPage"]
-    F --> G["CatalogManagementPage (Menu, Kategori, Master Add-On)"]
-    G --> H["CategoryManagementPage"]
-    G --> I["ModifierMasterPage"]
-    G --> E
+    F --> G["CatalogManagementPage (Underline Tab: Menu | Kategori | Add-On)"]
+    G -->|"Tab Kategori"| H["CategoryFormSheet (RBottomSheet)"]
+    G -->|"Tab Add-On"| I["ModifierGroupFormPage"]
+    G -->|"Tab Menu / FAB +"| E["MenuItemFormPage"]
+    E -->|"Buat Kategori Inline"| H
+    E -->|"Buat Grup Add-On Inline"| I
 ```
 
 ### 4.1 `CashierCatalogPage` (Layar Utama Kasir)
@@ -125,19 +129,23 @@ flowchart TD
   - `RQuantityStepper` jumlah + `RButton` utama **Tambah • Rp XX.XXX** di bawah.
 
 ### 4.3 `StoreHubPage` & Halaman Kelola Katalog (`Back-Office`)
-- **`StoreHubPage`:** Hub terpusat dari ikon kanan atas Kasir (menampung: **Kelola Menu & Add-On**, **Ringkasan / Laporan**, **Stok**, **Printer**, **Pengaturan Toko**, dan **Kunci Kasir**).
-- **`CatalogManagementPage`:** Daftar seluruh menu per kategori dengan pencarian, status aktif/habis, dan tab/akses ke **Kategori** & **Master Data Add-On**.
-- **`CategoryManagementPage`:** Tambah/ubah/hapus-lunak kategori dan atur urutan tampil (`sort_order`).
-- **`ModifierMasterPage`:** Kelola **Master Grup Add-On** beserta daftar opsi & harga tambahannya (`+Rp`), siap dipakai ulang di menu mana saja.
-- **`MenuItemFormPage`:** Form tambah/ubah menu (`Nama`, `Kategori`, `Harga Dasar`, `Foto Opsional` dengan preview & tombol hapus foto, accordion/seksi `Varian` dengan tombol preset *"Hot / Ice"* & *"S / M / L"*, serta checklist tempel **Master Grup Add-On**).
+- **`StoreHubPage`:** Hub terpusat dari ikon kanan atas Kasir (menampung: **Kelola Menu & Add-On**, **Ringkasan / Laporan**, **Stok**, **Printer**, **Tema Gelap**, dan **Kunci Kasir**).
+- **`CatalogManagementPage`:** Layar kelola terpadu dengan 3 **Underline Tab** (`Menu`, `Kategori`, `Add-On`) beserta counter badge solid brand (`colorScheme.primary`) yang terinterpolasi 1:1 bersama garis indikator `TabController.animation`, dipasangkan dengan swipeable `TabBarView` dan tombol bulat `+` (`52×52 dp`) di kanan bawah.
+  - **Tab `Menu` (`CatalogMenuTabSection`):** Search Bar `RTextFieldSize.small` (`~42 dp`, `outlined`) + tombol filter status `42 dp` (`RBottomSheet`: *Semua Status / Yang Tersedia Aja / Yang Lagi Habis*) + strip chip kategori `RChipSize.compact` (`32 dp`, `RChipVariant.solid`, tanpa `count`) + list vertikal kartu menu dengan `RSwitchSize.small` (`38×22 dp` visual, `48×48 dp` area sentuh).
+  - **Tab `Kategori` (`CatalogCategoryTabSection` & `CategoryFormSheet`):** Daftar kategori dengan jumlah menu terhubung, tombol geser urut naik/turun (`↑`/`↓`), edit/tambah via `RBottomSheet`, serta proteksi agar kategori yang masih berisi menu tidak terhapus sebelum menunya dipindah/dihapus.
+  - **Tab `Add-On` (`CatalogModifierTabSection`):** Daftar Master Grup Add-On beserta badge mode (`Pilih 1` / `Pilih Banyak`, `Wajib` / `Opsional`, jumlah menu pemakai) dan chip opsi interaktif untuk langsung menandai opsi habis/tersedia lintas menu.
+- **`MenuItemFormPage`:** Form tambah/ubah menu (`Nama`, `Kategori` + shortcut **Buat Kategori Baru** inline, preview foto opsional & pilihan warna monogram, switch **Menu ini punya varian?** dengan preset cepat + saran nama varian toko + penanda `Default`, checklist **Master Add-On** + shortcut **Buat Grup Baru** inline, switch ketersediaan & preview `Pantau Stok Menu`, serta hapus menu aman via `RConfirmDialog`).
+- **`ModifierGroupFormPage`:** Form tambah/ubah Master Grup Add-On (`Nama Grup`, `RSegmentedControl` sliding pill `Pilih 1` / `Pilih Banyak`, switch `Wajib Dipilih Kasir`, batas maksimal pilihan, serta baris opsi dinamis `Nama`, `+Rp`, dan status `Tersedia/Habis`).
 
 ---
 
 ## 5. Aturan Arsitektur & Performa
 
 - Ikuti `lib/features/catalog/` (`domain` → `data` → `presentation`) dengan `MockFlags.catalog` (`MockDataSource` + `LocalDataSource` Drift).
-- Gunakan **reactive `.watch()` streams** dari Drift SQLite sehingga perubahan status *"Habis"* (via *long-press*) atau penambahan menu baru langsung memperbarui grid kasir secara otomatis.
+- Gunakan **reactive `.watch()` streams** dari Drift SQLite sehingga perubahan status *"Habis"* (via *long-press* atau `RSwitch`) atau penambahan menu baru langsung memperbarui grid kasir secara otomatis.
 - Terapkan aturan performa di [mobile-pos-ui-ux.md](../../.agents/rules/mobile-pos-ui-ux.md) & [dart-flutter-standards.md](../../.agents/rules/dart-flutter-standards.md):
-  - Form `MenuItemFormPage` & `ModifierMasterPage` dilarang memakai `LayoutBuilder` + `IntrinsicHeight` + `Spacer()` di dalam scroll view.
-  - Gunakan `GridView.builder` / `ListView.builder` + `RepaintBoundary` + `cacheWidth`/`cacheHeight` pada thumbnail gambar lokal + `ref.watch(...select(...))`.
-- Cerminkan unit & widget test di `test/features/catalog/` (validasi varian/modifier wajib, perhitungan harga varian + add-on, mapper ACL, CRUD + soft-delete Drift SQLite, dan widget test interaksi Grid + Long-press + Option Sheet).
+  - `CatalogManagementPage` memakai `Scaffold(resizeToAvoidBottomInset: false)` (search bar berada di atas sehingga aman dari keyboard, mencegah *re-layout* `TabBarView`, `ListView`, dan FAB di setiap frame animasi keyboard) + `ScrollViewKeyboardDismissBehavior.onDrag` pada daftar menu.
+  - Setiap tab `TabBarView` dibungkus `AutomaticKeepAliveClientMixin` + `RepaintBoundary` agar geseran tab horizontal berjalan halus tanpa membongkar-pasang kartu ulang.
+  - Form `MenuItemFormPage` & `ModifierGroupFormPage` dilarang memakai `LayoutBuilder` + `IntrinsicHeight` + `Spacer()` di dalam scroll view.
+  - Gunakan `GridView.builder` / `ListView.separated` + `RepaintBoundary` + `cacheWidth`/`cacheHeight` pada thumbnail gambar lokal + `ref.watch(...select(...))`.
+- Cerminkan unit & widget test di `test/features/catalog/` (validasi varian/modifier wajib, perhitungan harga varian + add-on, mapper ACL, CRUD + soft-delete Drift SQLite, dan widget test interaksi Kelola Menu, Grid, Long-press, & Option Sheet).
