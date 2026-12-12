@@ -163,7 +163,11 @@ class RBadge extends StatelessWidget {
                 const SizedBox(width: 6),
               ],
               if (leading != null) ...[leading!, const SizedBox(width: 4)],
-              child ?? Text(label!),
+              Flexible(
+                child:
+                    child ??
+                    Text(label!, maxLines: 1, overflow: TextOverflow.ellipsis),
+              ),
               if (trailing != null) ...[const SizedBox(width: 4), trailing!],
             ],
           ),
