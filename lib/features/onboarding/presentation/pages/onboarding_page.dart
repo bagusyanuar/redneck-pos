@@ -2,7 +2,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:redneck_pos/core/theme/pos_tokens.dart';
-import 'package:redneck_pos/features/onboarding/presentation/pages/pos_placeholder_page.dart';
+import 'package:redneck_pos/features/auth/presentation/pages/store_setup_page.dart';
 import 'package:redneck_pos/features/onboarding/presentation/widgets/onboarding_page_indicator.dart';
 import 'package:redneck_pos/features/onboarding/presentation/widgets/onboarding_slide_card.dart';
 import 'package:redneck_pos/features/onboarding/presentation/widgets/onboarding_visual_stages.dart';
@@ -83,7 +83,7 @@ class _OnboardingPageState extends State<OnboardingPage>
     Navigator.of(context).pushReplacement(
       PageRouteBuilder<void>(
         transitionDuration: const Duration(milliseconds: 360),
-        pageBuilder: (_, _, _) => const PosPlaceholderPage(),
+        pageBuilder: (_, _, _) => const StoreSetupPage(),
         transitionsBuilder: (_, animation, _, child) {
           final curved = CurvedAnimation(
             parent: animation,
@@ -172,19 +172,11 @@ class _OnboardingPageState extends State<OnboardingPage>
                   });
                 },
                 itemBuilder: (context, index) {
-                  return AnimatedBuilder(
-                    animation: _pageController,
-                    builder: (context, _) {
-                      final page =
-                          _pageController.hasClients &&
-                              _pageController.position.haveDimensions
-                          ? (_pageController.page ?? _currentIndex.toDouble())
-                          : _currentIndex.toDouble();
-                      return OnboardingSlideCard(
-                        slide: _slides[index],
-                        pageOffset: page - index,
-                      );
-                    },
+                  return OnboardingSlideCard(
+                    slide: _slides[index],
+                    pageController: _pageController,
+                    index: index,
+                    fallbackPage: _currentIndex.toDouble(),
                   );
                 },
               ),

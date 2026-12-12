@@ -22,102 +22,121 @@ class OnboardingSlideData {
   final String? imageAsset;
 }
 
-/// Editorial onboarding slide with interactive parallax depth and scroll safety.
+/// Editorial onboarding slide with GPU-cached parallax depth and zero `saveLayer`
+/// rebuild overhead during [PageView] swipes.
 class OnboardingSlideCard extends StatelessWidget {
   const OnboardingSlideCard({
     required this.slide,
-    required this.pageOffset,
+    required this.pageController,
+    required this.index,
+    this.fallbackPage = 0.0,
     super.key,
   });
 
   final OnboardingSlideData slide;
+  final PageController pageController;
+  final int index;
+  final double fallbackPage;
 
-  /// Relative page distance from the viewport center (`currentPage - index`).
-  final double pageOffset;
+  double _resolveOffset() {
+    final currentPage =
+        pageController.hasClients && pageController.position.haveDimensions
+        ? (pageController.page ?? fallbackPage)
+        : fallbackPage;
+    return currentPage - index;
+  }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final textTheme = theme.textTheme;
+    final screenHeight = MediaQuery.sizeOf(context).height;
+    final stageHeight = (screenHeight * 0.34).clamp(236.0, 280.0);
 
-    final clampedDistance = pageOffset.abs().clamp(0.0, 1.0);
-    final stageScale = 1.0 - (clampedDistance * 0.06);
-    final textOpacity = (1.0 - clampedDistance * 1.25).clamp(0.0, 1.0);
+    final cachedStage = RepaintBoundary(
+      child: OnboardingStageFrame(
+        height: stageHeight,
+        imageAsset: slide.imageAsset,
+        placeholder: slide.stageBuilder(context),
+      ),
+    );
 
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final stageHeight = (constraints.maxHeight * 0.52).clamp(240.0, 280.0);
-
-        return SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(
-            horizontal: PosTokens.screenPadding * 1.25,
-            vertical: 8,
-          ),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(
-              minHeight: (constraints.maxHeight - 16).clamp(0, double.infinity),
-            ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Transform.translate(
-                  offset: Offset(pageOffset * 28, 0),
-                  child: Transform.scale(
-                    scale: stageScale,
-                    child: OnboardingStageFrame(
-                      height: stageHeight,
-                      imageAsset: slide.imageAsset,
-                      placeholder: slide.stageBuilder(context),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 28),
-                Opacity(
-                  opacity: textOpacity,
-                  child: Transform.translate(
-                    offset: Offset(pageOffset * 14, 0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          slide.eyebrow.toUpperCase(),
-                          style: textTheme.labelMedium?.copyWith(
-                            color: colorScheme.primary,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: 1.1,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          slide.title,
-                          style: textTheme.headlineMedium?.copyWith(
-                            fontSize: 26,
-                            fontWeight: FontWeight.w800,
-                            color: colorScheme.onSurface,
-                            height: 1.16,
-                            letterSpacing: -0.5,
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        Text(
-                          slide.description,
-                          style: textTheme.bodyLarge?.copyWith(
-                            fontSize: 15,
-                            color: colorScheme.onSurfaceVariant,
-                            height: 1.5,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
+    final cachedText = RepaintBoundary(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            slide.eyebrow.toUpperCase(),
+            style: textTheme.labelMedium?.copyWith(
+              color: colorScheme.primary,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 1.1,
             ),
           ),
-        );
-      },
+          const SizedBox(height: 8),
+          Text(
+            slide.title,
+            style: textTheme.headlineMedium?.copyWith(
+              fontSize: 26,
+              fontWeight: FontWeight.w800,
+              color: colorScheme.onSurface,
+              height: 1.16,
+              letterSpacing: -0.5,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            slide.description,
+            style: textTheme.bodyLarge?.copyWith(
+              fontSize: 15,
+              color: colorScheme.onSurfaceVariant,
+              height: 1.5,
+            ),
+          ),
+        ],
+      ),
+    );
+
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(
+          horizontal: PosTokens.screenPadding * 1.25,
+          vertical: 12,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            AnimatedBuilder(
+              animation: pageController,
+              child: cachedStage,
+              builder: (context, child) {
+                final pageOffset = _resolveOffset();
+                final stageScale =
+                    1.0 - (pageOffset.abs().clamp(0.0, 1.0) * 0.05);
+                return Transform.translate(
+                  offset: Offset(pageOffset * 26, 0),
+                  child: Transform.scale(scale: stageScale, child: child),
+                );
+              },
+            ),
+            const SizedBox(height: 28),
+            AnimatedBuilder(
+              animation: pageController,
+              child: cachedText,
+              builder: (context, child) {
+                final pageOffset = _resolveOffset();
+                return Transform.translate(
+                  offset: Offset(pageOffset * 12, 0),
+                  child: child,
+                );
+              },
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

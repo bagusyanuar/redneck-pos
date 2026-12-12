@@ -1,27 +1,30 @@
 import 'dart:async';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:redneck_pos/core/theme/pos_tokens.dart';
+import 'package:redneck_pos/features/auth/presentation/pages/pin_lock_page.dart';
+import 'package:redneck_pos/features/auth/presentation/providers/auth_providers.dart';
 import 'package:redneck_pos/features/onboarding/presentation/pages/onboarding_page.dart';
 
 /// Initial brand splash screen with staggered entrance choreography and
-/// animated startup progress before transitioning to [OnboardingPage].
-class SplashPage extends StatefulWidget {
+/// local store state inspection before routing to [OnboardingPage] or [PinLockPage].
+class SplashPage extends ConsumerStatefulWidget {
   const SplashPage({
     this.splashDuration = const Duration(milliseconds: 1800),
     super.key,
   });
 
-  /// Duration before automatically navigating to onboarding.
+  /// Minimum duration before navigating away from splash.
   final Duration splashDuration;
 
   @override
-  State<SplashPage> createState() => _SplashPageState();
+  ConsumerState<SplashPage> createState() => _SplashPageState();
 }
 
-class _SplashPageState extends State<SplashPage>
+class _SplashPageState extends ConsumerState<SplashPage>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
   late final Animation<double> _emblemScale;
@@ -30,7 +33,7 @@ class _SplashPageState extends State<SplashPage>
   late final Animation<Offset> _textSlide;
   late final Animation<double> _footerFade;
   late final Animation<double> _progressValue;
-  Timer? _navigationTimer;
+  bool? _hasConfiguredAccount;
 
   @override
   void initState() {
@@ -70,15 +73,36 @@ class _SplashPageState extends State<SplashPage>
     );
 
     _controller.forward();
-    _navigationTimer = Timer(widget.splashDuration, _navigateNext);
+    unawaited(_resolveStartupDestination());
+  }
+
+  Future<void> _resolveStartupDestination() async {
+    final accountFuture = ref
+        .read(authRepositoryProvider)
+        .getActiveAccount()
+        .then((result) => result.dataOrNull != null)
+        .catchError((_) => false);
+
+    final results = await Future.wait<Object?>([
+      accountFuture,
+      Future<void>.delayed(widget.splashDuration),
+    ]);
+
+    _hasConfiguredAccount = results[0] as bool? ?? false;
+    _navigateNext();
   }
 
   void _navigateNext() {
     if (!mounted) return;
+    final hasAccount = _hasConfiguredAccount ?? false;
+    final Widget destination = hasAccount
+        ? const PinLockPage()
+        : const OnboardingPage();
+
     Navigator.of(context).pushReplacement(
       PageRouteBuilder<void>(
         transitionDuration: const Duration(milliseconds: 420),
-        pageBuilder: (_, _, _) => const OnboardingPage(),
+        pageBuilder: (_, _, _) => destination,
         transitionsBuilder: (_, animation, _, child) {
           final curved = CurvedAnimation(
             parent: animation,
@@ -101,7 +125,6 @@ class _SplashPageState extends State<SplashPage>
 
   @override
   void dispose() {
-    _navigationTimer?.cancel();
     _controller.dispose();
     super.dispose();
   }
