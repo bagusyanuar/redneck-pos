@@ -76,9 +76,9 @@ Spesifikasi lengkap: [option-3-hybrid-local-first-claim-on-upgrade.md](../accoun
 - **`[Terkunci]`** Onboarding Hybrid (`local_anonymous` & `cloud_synced`), Kode Pemulihan Lokal, Kunci PIN Dua Lapis (`PBKDF2-HMAC-SHA256`, cooldown persisten 5x salah / 30 detik). *(Fase 1 Lite sudah selesai diimplementasikan — lihat [lite-local-account-prd.md](./lite-local-account-prd.md).)*
 - **`[TBD]`** Manajemen shift kasir (buka/tutup modal kasir, kas masuk/keluar, rekonsiliasi uang tunai).
 
-### 5.2 Katalog Menu
-- **`[TBD]`** Kategori, harga item, toggle aktif/tersedia.
-- **`[TBD]`** Varian (misal Hot/Ice, S/M/L), modifier/add-on (misal extra shot, topping), dan catatan dapur per item (*less sugar*, *tanpa es*).
+### 5.2 Katalog Menu *(PRD: [catalog-prd.md](./catalog-prd.md))*
+- **`[Terkunci]`** Kategori, harga item, foto opsional lokal dengan fallback monogram/ikon, toggle *Habis/Tersedia* (termasuk *long-press* di kasir), dan grid 2 kolom di layar kasir.
+- **`[Terkunci]`** Varian harga per item, **Master Data Grup Add-On / Modifier** (*single/multiple*, wajib/opsional), dan catatan dapur per item (*less sugar*, *tanpa es*).
 
 ### 5.3 Pengambilan Pesanan, Keranjang & Checkout
 - **`[Terkunci]`** Format F&B umum mendukung **Dine-in** dan **Takeaway**.
@@ -111,6 +111,10 @@ Telah dibangun di `lib/core/theme/` dan `lib/shared/widgets/` (21 widget reusabl
 - **Aksen Semantik F&B:** Paid Emerald (`#059669`), Open Bill Amber (`#D97706`), Dine-in Cobalt (`#2563EB`), Takeaway Teal (`#0D9488`), Void/Error Crimson (`#DC2626`).
 - **Tipografi & Ikon:** `Outfit` untuk judul/display, `Inter` untuk UI/isi dengan `tabularFigures` pada seluruh angka mata uang dan kuantitas (`RMoneyText`), serta `lucide_icons_flutter` untuk ikon.
 - **Ergonomi Kasir Mobile & Performa 60/120fps:** Sticky checkout bar di bawah (`RStickyCartBar`), target sentuh besar (`RNumpad`, `RQuantityStepper`), bottom sheet (`RBottomSheet`) & dialog konfirmasi (`RConfirmDialog`), serta aturan rendering bebas patah-patah di `.agents/rules/mobile-pos-ui-ux.md`.
+- **Arsitektur Navigasi Kasir (Full-Focus Register):**
+  - Setelah PIN terbuka, aplikasi **langsung masuk ke Layar Kasir (Daftar Menu)**—tidak menggunakan dashboard omzet di halaman awal maupun `BottomNavigationBar` agar `RStickyCartBar` menguasai zona jempol bawah sepenuhnya dan menjaga privasi omzet di depan pembeli.
+  - AppBar kanan atas Kasir berisi **shortcut 1-tap `Open Bill / Pesanan Aktif`** dan **tombol Hub Menu / Pengaturan** untuk mengakses fitur pendukung (Ringkasan/Dashboard Omzet, Kelola Menu, Stok Ledger, Printer Thermal, Pengaturan Toko/Paket, dan Kunci Kasir).
+  - Saat katalog menu masih kosong pada toko baru, layar Kasir menampilkan `REmptyState` dengan CTA langsung **"Tambah Menu Pertama"**.
 
 ---
 
@@ -143,8 +147,10 @@ Telah dibangun di `lib/core/theme/` dan `lib/shared/widgets/` (21 widget reusabl
 
 ## 9. Keputusan Terbuka (Agenda Brainstorming Berikutnya)
 
-1. **Ruang Lingkup Pasti MVP v1:** Mengunci fitur apa saja yang wajib masuk Fase 2 (Lite MVP) vs ditunda ke Fase 3/4.
-2. **Matriks Kapabilitas Lite / Pro / Enterprise:** Memfinalkan flag kapabilitas (`maxDevices`, `maxOutlets`, `canCloudSync`, `canUseOpenBills`, `canUseKitchenPrint`, dll.) untuk `EntitlementService`.
-3. **Alur Pesanan & Pembayaran:** Menentukan apakah MVP v1 langsung mendukung Pay-first dan Pay-later/Open Bill, serta aturan pajak (PB1), service charge, dan diskon.
-4. **Struktur Menu:** Menentukan kedalaman varian & modifier di MVP v1.
-5. **Perangkat Keras & Pembayaran:** Mengonfirmasi cakupan printer thermal ESC/POS (Bluetooth dulu?) dan daftar metode pembayaran manual untuk MVP v1.
+> **Checkpoint Progres:** Onboarding, Auth Lite ([auth-prd.md](./auth-prd.md) & [lite-local-account-prd.md](./lite-local-account-prd.md)), Navigasi Full-Focus Register, dan Katalog Menu ([catalog-prd.md](./catalog-prd.md)) sudah **terkunci**. Sisa topik MVP v1 di bawah ini menjadi titik lanjut sesi berikutnya:
+
+1. **Keranjang, Open Bill, Checkout & Pembayaran Manual:** Alur Pay-first vs Open Bill, aturan Diskon (`Rp`/`%`), Pajak PB1 %, Void/Refund, pembayaran manual (Tunai/QRIS Statis/EDC), dan format nomor struk `<DEVICE_CODE>-YYMMDD-XXXX`.
+2. **Stok / Inventori (`stock_movements` Ledger):** Mekanisme `track_stock` per menu, restock/penyesuaian stok, dan perilaku saat stok habis (`0`).
+3. **Printer Thermal & Shift Kasir:** Cakupan Bluetooth ESC/POS (`58mm`/`80mm`) di MVP v1 dan sifat fitur Buka/Tutup Shift (opsional vs wajib).
+4. **Ringkasan / Dashboard Laporan (di Hub Pengaturan):** Metrik harian/mingguan, rincian metode bayar, dan menu terlaris di Lite.
+5. **Matriks Kapabilitas & `EntitlementService`:** Memfinalkan flag kapabilitas (`canCloudSync`, `maxOutlets`, `maxDevices`, `canUseMultiStaffPin`, dll.) untuk `Lite / Pro / Enterprise` setelah poin 1–4 terkunci.

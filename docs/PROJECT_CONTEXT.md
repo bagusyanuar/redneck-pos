@@ -34,12 +34,13 @@ Observed in `pubspec.yaml`:
     - **Enterprise:** Multi-outlet, advanced roles/permissions, and expanded operational capabilities (exact scope TBD).
 
 ### C. Core Scope (MVP vs Future Phases)
-> *Note: Detailed feature breakdown across **Lite / Pro / Enterprise** tiers and MVP v1 scoping will be brainstormed in a future session.*
-- [ ] **Menu Catalog:** Categories, variants (Hot/Ice, S/M/L), modifiers/add-ons, per-item kitchen notes (*less sugar*, *no ice*).
-- [ ] **Checkout & Billing:** Fast cart management, item/order discounts (fixed/%), tax (e.g., PB1) & service charge, hold/recall orders, role-gated void/refund.
-- [ ] **Kitchen & Floor Operations:** Kitchen Display System (KDS) or kitchen/bar ticket printing, table status management, cashier shift management (open/close register, cash reconciliation).
-- [ ] **Inventory & Recipes:** Simple menu item stock counts vs ingredient-level BOM (Bill of Materials / recipe deduction).
-- [ ] **Reporting:** Daily sales summary, payment method breakdown, top-selling items, COGS/gross margin.
+> *Note: Menu Catalog is locked in `docs/PRD/catalog-prd.md`; remaining MVP v1 modules are listed in Section 6 below so the next session can resume immediately.*
+- [x] **POS Navigation Shell:** Full-Focus Register landing directly on the Menu Catalog post-PIN (no Bottom Navigation); top-right AppBar hosts 1-tap Open Bill shortcut + Store Hub/Settings entry.
+- [x] **Menu Catalog (`docs/PRD/catalog-prd.md`):** Categories, 2-column Cashier Grid, optional local photo + monogram/icon fallback, per-item price variants, reusable Master Data modifier groups/options, per-item kitchen notes, and long-press quick actions (Sold Out toggle + Add with Note).
+- [ ] **Checkout & Billing:** Fast cart management, Pay-first & Open Bill flows, item/order discounts (`Rp`/`%`), optional PB1 tax & service charge, hold/recall orders, void/refund rules.
+- [ ] **Kitchen & Floor Operations:** Optional thermal kitchen ticket printing, simple table/customer labels for Open Bill, cashier shift management (optional vs mandatory open/close register).
+- [ ] **Inventory & Recipes:** `track_stock` per menu item backed by append-only `stock_movements` ledger (MVP) vs ingredient-level BOM (Pro/Enterprise).
+- [ ] **Reporting:** Daily sales summary, payment method breakdown, top-selling items (inside Hub), COGS/gross margin (Pro/Enterprise).
 
 ### D. Hardware & Payment Integrations
 - [ ] **Thermal Printers:** Bluetooth / USB / LAN (ESC/POS) for customer receipts and kitchen/bar tickets.
@@ -94,3 +95,22 @@ Observed in `pubspec.yaml`:
 | 2026-12-11 | Local database stack locked to **`Drift` + `sqlite_async` (`drift_sqlite_async`)** | Provides type-safe reactive `.watch()` streams and WAL-mode transactions in Lite while sharing PowerSync's underlying `sqlite_async` engine for Phase Pro. |
 | 2026-12-12 | Auth PRD created (`docs/PRD/auth-prd.md`) & PIN security rules locked (PRDs standardized in Indonesian) | Module placed at `lib/features/auth/`; PIN/recovery hashing uses PBKDF2-HMAC-SHA256 (15,000 iterations, `Isolate.run`, constant-time compare); 5-attempt 30s cooldown persisted in SQLite; soft weak-PIN warning; atomic commit on `RecoveryKeyPage` acknowledgment; one-time Recovery Key auto-rotation on PIN reset. |
 | 2026-12-12 | Phase 1 `auth` module implemented + Zero-Jank 60/120fps Flutter performance rules added | Implemented `lib/core/{error,config,database}` and `lib/features/auth/` (`41/41` tests passing); added keyboard/focus, lazy list, `RepaintBoundary`, `AnimatedBuilder(child:)`, curve-safety, and `Isolate.run` performance guardrails to `.agents/rules/` and `scaffold-feature` skill; standardized `global-prd.md` in Indonesian. |
+| 2026-12-12 | POS navigation locked to **Full-Focus Register + Top-Right Hub/Settings** (no Bottom Navigation) | Post-PIN landing opens directly into the Cashier / Menu catalog (no upfront analytics dashboard); `BottomNavigationBar` omitted so `RStickyCartBar` owns the bottom thumb zone; top-right AppBar hosts 1-tap Open Bill shortcut + Hub/Settings entry for Dashboard/Reports, Menu Mgmt, Stock, Printer, Store Settings, and Lock. |
+| 2026-12-12 | Menu Catalog PRD locked (`docs/PRD/catalog-prd.md`) | MVP v1 catalog uses 2-column Cashier Grid with optional local photos + monogram/icon fallback, per-item price variants, reusable Master Data modifier groups/options (`single`/`multiple`), kitchen notes, and long-press quick actions (Sold Out toggle + Add with Note). |
+
+---
+
+## 6. Next Session Resume Checkpoint
+
+- **Implemented & Verified (`41/41` tests):**
+  - Phase 0 Design System & 21 `R`-prefixed UI widgets.
+  - Core `Result`/`Failure`, `MockFlags`, `AppDatabase` (`Drift` + `sqlite_async`).
+  - Phase 1 Auth Lite (`lib/features/auth/`): `local_anonymous` Store Setup, 6-Digit PIN Lock (PBKDF2-HMAC-SHA256 + persisted 5-attempt/30s cooldown), Recovery Key (`RDN-XXXX-XXXX` with auto-rotation), and Splash/Onboarding routing.
+- **PRD Locked, Ready to Build Next:**
+  - `docs/PRD/catalog-prd.md` (`lib/features/catalog/` — `CashierCatalogPage`, `MenuOptionSheet`, `StoreHubPage`, `CatalogManagementPage`, `CategoryManagementPage`, `ModifierMasterPage`, `MenuItemFormPage`).
+- **Remaining MVP v1 Brainstorming Topics (Resume Here):**
+  1. **Cart, Open Bill, Checkout & Manual Payments** (Pay-first vs Open Bill, Discounts `Rp`/`%`, PB1 Tax %, Void/Refund, Cash/Static QRIS/EDC, `<DEVICE_CODE>-YYMMDD-XXXX` receipt numbering).
+  2. **Inventory (`stock_movements` Append-Only Ledger)** (`track_stock`, restock/adjustment, zero-stock behavior).
+  3. **Thermal Receipt Printing & Cashier Shift** (Bluetooth ESC/POS 58mm/80mm in v1 vs deferred, optional vs mandatory Open/Close Shift).
+  4. **Store Summary / Reporting** (Daily revenue, payment breakdown, top items, date filters inside Hub).
+  5. **Capability Matrix & `EntitlementService`** (Finalize `Lite / Pro / Enterprise` flags once topics 1–4 are locked).
