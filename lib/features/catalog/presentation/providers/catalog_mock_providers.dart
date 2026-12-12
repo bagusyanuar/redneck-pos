@@ -326,10 +326,16 @@ class CatalogMockNotifier extends Notifier<CatalogMockState> {
       return updated;
     }
 
+    final nextSortOrder = state.categories.isEmpty
+        ? 0
+        : state.categories
+                  .map((c) => c.sortOrder)
+                  .reduce((a, b) => a > b ? a : b) +
+              1;
     final created = MenuCategory(
       id: _uuid.v4(),
       name: trimmed,
-      sortOrder: state.categories.length,
+      sortOrder: nextSortOrder,
       isActive: isActive,
     );
     state = state.copyWith(categories: [...state.categories, created]);
@@ -345,16 +351,17 @@ class CatalogMockNotifier extends Notifier<CatalogMockState> {
     );
   }
 
-  void moveCategory(String categoryId, int delta) {
+  /// Reorders categories from [oldIndex] to [newIndex] (already adjusted for
+  /// removal, matching `ReorderableListView.onReorderItem`).
+  void reorderCategory(int oldIndex, int newIndex) {
     final sorted = [...state.categories]
       ..sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
-    final index = sorted.indexWhere((c) => c.id == categoryId);
-    if (index == -1) return;
-    final target = index + delta;
-    if (target < 0 || target >= sorted.length) return;
+    if (oldIndex < 0 || oldIndex >= sorted.length) return;
+    if (newIndex < 0 || newIndex >= sorted.length) return;
+    if (oldIndex == newIndex) return;
 
-    final moved = sorted.removeAt(index);
-    sorted.insert(target, moved);
+    final moved = sorted.removeAt(oldIndex);
+    sorted.insert(newIndex, moved);
 
     state = state.copyWith(
       categories: [
@@ -369,9 +376,8 @@ class CatalogMockNotifier extends Notifier<CatalogMockState> {
     if (state.itemCountForCategory(categoryId) > 0) {
       return false;
     }
-    final remaining = state.categories
-        .where((c) => c.id != categoryId)
-        .toList();
+    final remaining = state.categories.where((c) => c.id != categoryId).toList()
+      ..sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
     state = state.copyWith(
       categories: [
         for (var i = 0; i < remaining.length; i++)

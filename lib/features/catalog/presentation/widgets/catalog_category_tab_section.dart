@@ -1,3 +1,6 @@
+import 'dart:ui';
+
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -11,7 +14,8 @@ import 'package:redneck_pos/shared/widgets/r_card.dart';
 import 'package:redneck_pos/shared/widgets/r_empty_state.dart';
 
 /// Tab 2 inside [CatalogManagementPage]: Category list with item counts,
-/// active status, and simple up/down ordering without drag-gesture conflicts.
+/// active status, and dedicated drag-handle reordering so card taps and
+/// horizontal tab swipes remain conflict-free.
 class CatalogCategoryTabSection extends ConsumerWidget {
   const CatalogCategoryTabSection({required this.onAddCategory, super.key});
 
@@ -25,13 +29,15 @@ class CatalogCategoryTabSection extends ConsumerWidget {
 
     if (categories.isEmpty) {
       return REmptyState(
-        icon: LucideIcons.folderTree,
+        icon: LucideIcons.tags,
         title: 'Belum Ada Kategori Nih',
         description: 'Yuk bikin kategori kayak Kopi, Makanan, atau Snack biar menu makin rapi.',
         actionLabel: 'Tambah Kategori Pertama',
         onAction: onAddCategory,
       );
     }
+
+    final canReorder = categories.length > 1;
 
     return Column(
       children: [
@@ -48,14 +54,14 @@ class CatalogCategoryTabSection extends ConsumerWidget {
             child: Row(
               children: [
                 Icon(
-                  LucideIcons.arrowUpDown,
+                  LucideIcons.gripVertical,
                   size: 16,
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    'Atur urutan di sini biar sama kayak urutan filter di layar kasir.',
+                    'Geser ikon garis di kanan buat ngatur urutan filter di layar kasir.',
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
@@ -66,7 +72,8 @@ class CatalogCategoryTabSection extends ConsumerWidget {
           ),
         ),
         Expanded(
-          child: ListView.separated(
+          child: ReorderableListView.builder(
+            buildDefaultDragHandles: false,
             padding: const EdgeInsets.fromLTRB(
               PosTokens.screenPadding,
               4,
@@ -74,24 +81,44 @@ class CatalogCategoryTabSection extends ConsumerWidget {
               PosTokens.screenPadding + 100,
             ),
             itemCount: categories.length,
-            separatorBuilder: (_, _) => const SizedBox(height: 10),
+            onReorderStart: (_) => HapticFeedback.mediumImpact(),
+            onReorderItem: (oldIndex, newIndex) => ref
+                .read(catalogMockProvider.notifier)
+                .reorderCategory(oldIndex, newIndex),
+            proxyDecorator: (child, index, animation) {
+              return AnimatedBuilder(
+                animation: animation,
+                builder: (context, proxyChild) {
+                  final t = Curves.easeInOut.transform(animation.value);
+                  final scale = lerpDouble(1.0, 1.02, t) ?? 1.0;
+                  return Transform.scale(
+                    scale: scale,
+                    child: Material(
+                      type: MaterialType.transparency,
+                      child: proxyChild,
+                    ),
+                  );
+                },
+                child: child,
+              );
+            },
             itemBuilder: (context, index) {
               final category = categories[index];
               final itemCount = catalog.itemCountForCategory(category.id);
               return RepaintBoundary(
-                child: _CategoryManageCard(
-                  category: category,
-                  itemCount: itemCount,
-                  isFirst: index == 0,
-                  isLast: index == categories.length - 1,
-                  onTap: () =>
-                      showCategoryFormSheet(context, category: category),
-                  onMoveUp: () => ref
-                      .read(catalogMockProvider.notifier)
-                      .moveCategory(category.id, -1),
-                  onMoveDown: () => ref
-                      .read(catalogMockProvider.notifier)
-                      .moveCategory(category.id, 1),
+                key: ValueKey('category_reorder_item_${category.id}'),
+                child: Padding(
+                  padding: EdgeInsets.only(
+                    bottom: index == categories.length - 1 ? 0 : 10,
+                  ),
+                  child: _CategoryManageCard(
+                    index: index,
+                    category: category,
+                    itemCount: itemCount,
+                    canReorder: canReorder,
+                    onTap: () =>
+                        showCategoryFormSheet(context, category: category),
+                  ),
                 ),
               );
             },
@@ -104,22 +131,18 @@ class CatalogCategoryTabSection extends ConsumerWidget {
 
 class _CategoryManageCard extends StatelessWidget {
   const _CategoryManageCard({
+    required this.index,
     required this.category,
     required this.itemCount,
-    required this.isFirst,
-    required this.isLast,
+    required this.canReorder,
     required this.onTap,
-    required this.onMoveUp,
-    required this.onMoveDown,
   });
 
+  final int index;
   final MenuCategory category;
   final int itemCount;
-  final bool isFirst;
-  final bool isLast;
+  final bool canReorder;
   final VoidCallback onTap;
-  final VoidCallback onMoveUp;
-  final VoidCallback onMoveDown;
 
   @override
   Widget build(BuildContext context) {
@@ -141,7 +164,7 @@ class _CategoryManageCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(
-              LucideIcons.folder,
+              LucideIcons.tags,
               size: 18,
               color: category.isActive
                   ? colorScheme.primary
@@ -188,16 +211,28 @@ class _CategoryManageCard extends StatelessWidget {
               ],
             ),
           ),
-          IconButton(
-            tooltip: 'Geser naik',
-            onPressed: isFirst ? null : onMoveUp,
-            icon: const Icon(LucideIcons.chevronUp, size: 18),
-          ),
-          IconButton(
-            tooltip: 'Geser turun',
-            onPressed: isLast ? null : onMoveDown,
-            icon: const Icon(LucideIcons.chevronDown, size: 18),
-          ),
+          if (canReorder)
+            ReorderableDragStartListener(
+              key: ValueKey('category_drag_handle_${category.id}'),
+              index: index,
+              child: Semantics(
+                label: 'Geser untuk urutkan ${category.name}',
+                child: ColoredBox(
+                  color: Colors.transparent,
+                  child: SizedBox(
+                    width: PosTokens.minTouchTarget,
+                    height: PosTokens.minTouchTarget,
+                    child: Center(
+                      child: Icon(
+                        LucideIcons.gripVertical,
+                        size: 18,
+                        color: colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
         ],
       ),
     );
