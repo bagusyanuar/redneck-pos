@@ -166,6 +166,7 @@ void main() {
         await tester.tap(find.byKey(const ValueKey('category_save_button')));
         await tester.pumpAndSettle();
         expect(find.text('Dessert'), findsOneWidget);
+        expect(find.text('Belum ada menu'), findsOneWidget);
 
         // Switch to Add-On tab.
         await tester.tap(find.text('Add-On'));
@@ -225,6 +226,10 @@ void main() {
         // Switch to Category tab.
         await tester.tap(find.text('Kategori'));
         await tester.pumpAndSettle();
+        expect(
+          find.byKey(const ValueKey('category_reorder_hint')),
+          findsOneWidget,
+        );
 
         final coffeeHandle = find.byKey(
           const ValueKey('category_drag_handle_cat-coffee'),
@@ -252,6 +257,12 @@ void main() {
         }
         await gesture.up();
         await tester.pumpAndSettle();
+
+        // Hint auto-hides after the user successfully reorders once.
+        expect(
+          find.byKey(const ValueKey('category_reorder_hint')),
+          findsNothing,
+        );
 
         // Snack card is now positioned above Kopi card.
         final snackTop = tester
@@ -282,6 +293,99 @@ void main() {
         final snackChipX = tester.getTopLeft(find.text('Snack').first).dx;
         final coffeeChipX = tester.getTopLeft(find.text('Kopi').first).dx;
         expect(snackChipX, lessThan(coffeeChipX));
+      },
+    );
+
+    testWidgets(
+      'adapts header primary pill label cleanly on narrow screens without overflow',
+      (tester) async {
+        tester.view.physicalSize = const Size(360, 800);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        await tester.pumpWidget(_buildTestApp());
+        await tester.pumpAndSettle();
+
+        final ctaFinder = find.byKey(
+          const ValueKey('catalog_management_primary_cta'),
+        );
+        expect(
+          find.descendant(of: ctaFinder, matching: find.text('Menu')),
+          findsOneWidget,
+        );
+
+        await tester.tap(find.text('Kategori').first);
+        await tester.pumpAndSettle();
+        expect(
+          find.descendant(of: ctaFinder, matching: find.text('Kategori')),
+          findsOneWidget,
+        );
+
+        await tester.tap(find.text('Add-On').first);
+        await tester.pumpAndSettle();
+        expect(
+          find.descendant(of: ctaFinder, matching: find.text('Add-On')),
+          findsOneWidget,
+        );
+        expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets('allows manually dismissing category reorder hint banner', (
+      tester,
+    ) async {
+      await tester.pumpWidget(_buildTestApp());
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Kategori'));
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey('category_reorder_hint')),
+        findsOneWidget,
+      );
+
+      await tester.tap(
+        find.byKey(const ValueKey('category_reorder_hint_dismiss')),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('category_reorder_hint')), findsNothing);
+    });
+
+    testWidgets(
+      'places category delete action in sheet header and deletes empty category',
+      (tester) async {
+        await tester.pumpWidget(_buildTestApp());
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.text('Kategori'));
+        await tester.pumpAndSettle();
+
+        // Create an empty category so it can be deleted cleanly.
+        await tester.tap(
+          find.byKey(const ValueKey('catalog_management_primary_cta')),
+        );
+        await tester.pumpAndSettle();
+        await tester.enterText(
+          find.byKey(const ValueKey('category_name_field')),
+          'Dessert',
+        );
+        await tester.tap(find.byKey(const ValueKey('category_save_button')));
+        await tester.pumpAndSettle();
+        expect(find.text('Dessert'), findsOneWidget);
+
+        // Open edit sheet and delete via header icon action.
+        await tester.tap(find.text('Dessert'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const ValueKey('category_delete_button')));
+        await tester.pumpAndSettle();
+        expect(find.text('Hapus Kategori Ini?'), findsOneWidget);
+
+        await tester.tap(find.text('Hapus'));
+        await tester.pumpAndSettle();
+        await tester.pump(const Duration(seconds: 4));
+
+        expect(find.text('Dessert'), findsNothing);
       },
     );
   });

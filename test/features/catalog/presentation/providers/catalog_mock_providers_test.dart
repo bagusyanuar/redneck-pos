@@ -60,5 +60,33 @@ void main() {
       expect(remaining.last.id, secondAdded.id);
       expect(remaining.map((c) => c.sortOrder), [0, 1, 2, 3, 4]);
     });
+
+    test('hides category reorder hint on reorder or manual dismiss', () {
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+
+      expect(
+        container.read(catalogMockProvider).showCategoryReorderHint,
+        isTrue,
+      );
+
+      container.read(catalogMockProvider.notifier).dismissCategoryReorderHint();
+      expect(
+        container.read(catalogMockProvider).showCategoryReorderHint,
+        isFalse,
+      );
+
+      final secondContainer = ProviderContainer();
+      addTearDown(secondContainer.dispose);
+      expect(
+        secondContainer.read(catalogMockProvider).showCategoryReorderHint,
+        isTrue,
+      );
+      secondContainer.read(catalogMockProvider.notifier).reorderCategory(0, 1);
+      expect(
+        secondContainer.read(catalogMockProvider).showCategoryReorderHint,
+        isFalse,
+      );
+    });
   });
 }
