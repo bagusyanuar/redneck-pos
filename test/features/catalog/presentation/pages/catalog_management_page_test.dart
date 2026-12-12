@@ -137,80 +137,122 @@ void main() {
       },
     );
 
-    testWidgets(
-      'supports Category and Master Add-On tabs with creation flows',
-      (tester) async {
-        tester.view.physicalSize = const Size(390, 844);
-        tester.view.devicePixelRatio = 1.0;
-        addTearDown(tester.view.resetPhysicalSize);
-        addTearDown(tester.view.resetDevicePixelRatio);
+    testWidgets('supports Category and Master Add-On tabs with creation flows', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
 
-        await tester.pumpWidget(_buildTestApp());
-        await tester.pumpAndSettle();
+      await tester.pumpWidget(_buildTestApp());
+      await tester.pumpAndSettle();
 
-        // Switch to Category tab via swipe on TabBarView.
-        await tester.fling(find.byType(TabBarView), const Offset(-300, 0), 800);
-        await tester.pumpAndSettle();
-        expect(find.text('Kopi'), findsOneWidget);
-        expect(find.byTooltip('Tambah Kategori'), findsOneWidget);
+      // Switch to Category tab via swipe on TabBarView.
+      await tester.fling(find.byType(TabBarView), const Offset(-300, 0), 800);
+      await tester.pumpAndSettle();
+      expect(find.text('Kopi'), findsOneWidget);
+      expect(find.byTooltip('Tambah Kategori'), findsOneWidget);
 
-        // Add a new category via bottom sheet.
-        await tester.tap(
-          find.byKey(const ValueKey('catalog_management_primary_cta')),
-        );
-        await tester.pumpAndSettle();
-        await tester.enterText(
-          find.byKey(const ValueKey('category_name_field')),
-          'Dessert',
-        );
-        await tester.tap(find.byKey(const ValueKey('category_save_button')));
-        await tester.pumpAndSettle();
-        expect(find.text('Dessert'), findsOneWidget);
-        expect(find.text('Belum ada menu'), findsOneWidget);
+      // Add a new category via bottom sheet.
+      await tester.tap(
+        find.byKey(const ValueKey('catalog_management_primary_cta')),
+      );
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(const ValueKey('category_name_field')),
+        'Dessert',
+      );
+      await tester.tap(find.byKey(const ValueKey('category_save_button')));
+      await tester.pumpAndSettle();
+      expect(find.text('Dessert'), findsOneWidget);
+      expect(find.text('Belum ada menu'), findsOneWidget);
 
-        // Switch to Add-On tab.
-        await tester.tap(find.text('Add-On'));
-        await tester.pumpAndSettle();
-        expect(find.text('Level Gula'), findsOneWidget);
-        expect(find.text('Ekstra Topping'), findsOneWidget);
-        expect(find.byTooltip('Tambah Add-On'), findsOneWidget);
+      // Switch to Add-On tab.
+      await tester.tap(find.text('Add-On'));
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey('modifier_bulk_toggle_banner')),
+        findsOneWidget,
+      );
+      expect(find.text('Bahan lagi habis?'), findsOneWidget);
+      expect(find.text('Level Gula'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('manage_modifier_card_mod-sugar')),
+          matching: find.text('Wajib pilih 1'),
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Ekstra Topping'), findsOneWidget);
+      expect(find.byTooltip('Tambah Add-On'), findsOneWidget);
 
-        // Open ModifierGroupFormPage and create a new Master Add-On group.
-        await tester.tap(
-          find.byKey(const ValueKey('catalog_management_primary_cta')),
-        );
-        await tester.pumpAndSettle();
-        expect(find.byType(ModifierGroupFormPage), findsOneWidget);
+      // Toggle an option badge directly from the Add-On card.
+      await tester.tap(find.text('Less Sugar'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Oke, opsi "Less Sugar" ditandai habis dulu.'),
+        findsOneWidget,
+      );
+      await tester.pump(const Duration(seconds: 4));
 
-        await tester.enterText(
-          find.byKey(const ValueKey('modifier_group_name_field')),
-          'Saus Pilihan',
-        );
-        await tester.enterText(
-          find.byKey(const ValueKey('option_name_field_0')),
-          'Saus Keju',
-        );
-        await tester.enterText(
-          find.byKey(const ValueKey('option_price_field_0')),
-          '3000',
-        );
-        await tester.tap(
-          find.byKey(const ValueKey('modifier_group_save_button')),
-        );
-        await tester.pumpAndSettle();
-        await tester.pump(const Duration(seconds: 4));
+      // Open ModifierGroupFormPage and create a new Master Add-On group.
+      await tester.tap(
+        find.byKey(const ValueKey('catalog_management_primary_cta')),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(ModifierGroupFormPage), findsOneWidget);
+      expect(find.text('Maksimal Boleh Pilih'), findsOneWidget);
 
-        final verticalListScrollable = find.byWidgetPredicate(
-          (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
-        );
-        await tester.scrollUntilVisible(
-          find.text('Saus Pilihan'),
-          300,
-          scrollable: verticalListScrollable.last,
-        );
-        expect(find.text('Saus Pilihan'), findsOneWidget);
-      },
-    );
+      // Toggle selection mode cards and verify max selections hides on Pilih 1.
+      await tester.tap(find.byKey(const ValueKey('modifier_mode_single')));
+      await tester.pumpAndSettle();
+      expect(find.text('Maksimal Boleh Pilih'), findsNothing);
+      await tester.tap(find.byKey(const ValueKey('modifier_mode_multiple')));
+      await tester.pumpAndSettle();
+      expect(find.text('Maksimal Boleh Pilih'), findsOneWidget);
+
+      await tester.enterText(
+        find.byKey(const ValueKey('modifier_group_name_field')),
+        'Saus Pilihan',
+      );
+      await tester.enterText(
+        find.byKey(const ValueKey('option_name_field_0')),
+        'Saus Keju',
+      );
+      await tester.enterText(
+        find.byKey(const ValueKey('option_price_field_0')),
+        '3000',
+      );
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('modifier_add_option_button')),
+      );
+      await tester.tap(
+        find.byKey(const ValueKey('modifier_add_option_button')),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('DAFTAR PILIHAN (2)'), findsOneWidget);
+      await tester.enterText(
+        find.byKey(const ValueKey('option_name_field_1')),
+        'Saus Sambal',
+      );
+      await tester.tap(
+        find.byKey(const ValueKey('modifier_group_save_button')),
+      );
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 4));
+
+      final verticalListScrollable = find.byWidgetPredicate(
+        (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+      );
+      await tester.scrollUntilVisible(
+        find.text('Saus Pilihan'),
+        300,
+        scrollable: verticalListScrollable.last,
+      );
+      expect(find.text('Saus Pilihan'), findsOneWidget);
+      expect(find.text('Belum dipakai'), findsOneWidget);
+    });
 
     testWidgets(
       'supports drag-and-drop category reordering and syncs Menu filter chip order',
@@ -230,6 +272,7 @@ void main() {
           find.byKey(const ValueKey('category_reorder_hint')),
           findsOneWidget,
         );
+        expect(find.text('Mau atur urutan kategori?'), findsOneWidget);
 
         final coffeeHandle = find.byKey(
           const ValueKey('category_drag_handle_cat-coffee'),
