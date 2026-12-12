@@ -29,61 +29,65 @@ class OnboardingStageFrame extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    return Container(
-      width: double.infinity,
-      height: height,
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        color: isDark
-            ? colorScheme.surfaceContainerLow
-            : colorScheme.surfaceContainerLow.withValues(alpha: 0.72),
-        borderRadius: BorderRadius.circular(28),
-      ),
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          // Soft ambient organic blobs behind the visual stage.
-          Positioned(
-            top: -42,
-            right: -28,
-            child: Container(
-              width: 170,
-              height: 170,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: RadialGradient(
-                  colors: [
-                    colorScheme.primary.withValues(alpha: isDark ? 0.16 : 0.11),
-                    colorScheme.surface.withValues(alpha: 0.0),
-                  ],
+    return RepaintBoundary(
+      child: Container(
+        width: double.infinity,
+        height: height,
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(
+          color: isDark
+              ? colorScheme.surfaceContainerLow
+              : colorScheme.surfaceContainerLow.withValues(alpha: 0.72),
+          borderRadius: BorderRadius.circular(28),
+        ),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            // Soft ambient organic blobs behind the visual stage.
+            Positioned(
+              top: -42,
+              right: -28,
+              child: Container(
+                width: 170,
+                height: 170,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: RadialGradient(
+                    colors: [
+                      colorScheme.primary.withValues(
+                        alpha: isDark ? 0.16 : 0.11,
+                      ),
+                      colorScheme.surface.withValues(alpha: 0.0),
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
-          Positioned(
-            bottom: -48,
-            left: -24,
-            child: Container(
-              width: 160,
-              height: 160,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: RadialGradient(
-                  colors: [
-                    AppColors.openBillAmber.withValues(
-                      alpha: isDark ? 0.12 : 0.09,
-                    ),
-                    colorScheme.surface.withValues(alpha: 0.0),
-                  ],
+            Positioned(
+              bottom: -48,
+              left: -24,
+              child: Container(
+                width: 160,
+                height: 160,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: RadialGradient(
+                    colors: [
+                      AppColors.openBillAmber.withValues(
+                        alpha: isDark ? 0.12 : 0.09,
+                      ),
+                      colorScheme.surface.withValues(alpha: 0.0),
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
-          if (imageAsset != null)
-            Image.asset(imageAsset!, fit: BoxFit.cover)
-          else
-            Padding(padding: const EdgeInsets.all(16), child: placeholder),
-        ],
+            if (imageAsset != null)
+              Image.asset(imageAsset!, fit: BoxFit.cover)
+            else
+              Padding(padding: const EdgeInsets.all(16), child: placeholder),
+          ],
+        ),
       ),
     );
   }
@@ -102,148 +106,145 @@ class OfflineReceiptStage extends StatelessWidget {
     final textTheme = theme.textTheme;
     final isDark = theme.brightness == Brightness.dark;
 
-    return AnimatedBuilder(
-      animation: ambientAnimation,
-      builder: (context, _) {
-        final floatDy = math.sin(ambientAnimation.value * math.pi * 2) * 4.0;
-
-        return Stack(
-          alignment: Alignment.center,
-          children: [
-            Transform.rotate(
-              angle: -0.025,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 272),
-                child: Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
-                  decoration: BoxDecoration(
-                    color: colorScheme.surfaceContainerLowest,
-                    borderRadius: BorderRadius.circular(18),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.espressoCharcoal.withValues(
-                          alpha: isDark ? 0.34 : 0.08,
-                        ),
-                        blurRadius: 24,
-                        offset: const Offset(0, 10),
-                      ),
-                    ],
+    final staticReceiptCard = RepaintBoundary(
+      child: Transform.rotate(
+        angle: -0.025,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 272),
+          child: Container(
+            width: double.infinity,
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+            decoration: BoxDecoration(
+              color: colorScheme.surfaceContainerLowest,
+              borderRadius: BorderRadius.circular(18),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.espressoCharcoal.withValues(
+                    alpha: isDark ? 0.34 : 0.08,
                   ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              'KEDAI KOPI SENJA',
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: textTheme.labelSmall?.copyWith(
-                                fontWeight: FontWeight.w800,
-                                letterSpacing: 0.6,
-                                color: colorScheme.onSurface,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            '#K1-042',
-                            style: textTheme.labelSmall?.copyWith(
-                              color: colorScheme.onSurfaceVariant,
-                              fontFeatures: const [
-                                FontFeature.tabularFigures(),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 10),
-                      _DashedDivider(color: colorScheme.outlineVariant),
-                      const SizedBox(height: 10),
-                      const _ReceiptLine(
-                        item: '2x Es Kopi Susu Aren',
-                        amount: 44000,
-                      ),
-                      const SizedBox(height: 6),
-                      const _ReceiptLine(
-                        item: '1x Croissant Butter',
-                        amount: 28000,
-                      ),
-                      const SizedBox(height: 10),
-                      _DashedDivider(color: colorScheme.outlineVariant),
-                      const SizedBox(height: 10),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              'Total',
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: textTheme.labelMedium?.copyWith(
-                                fontWeight: FontWeight.w600,
-                                color: colorScheme.onSurfaceVariant,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          RMoneyText(
-                            72000,
-                            style: textTheme.titleMedium?.copyWith(
-                              fontWeight: FontWeight.w800,
-                              color: colorScheme.onSurface,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
+                  blurRadius: 24,
+                  offset: const Offset(0, 10),
                 ),
-              ),
+              ],
             ),
-            Positioned(
-              right: 6,
-              bottom: 10 + floatDy,
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 8,
-                ),
-                decoration: BoxDecoration(
-                  color: AppColors.paidEmerald,
-                  borderRadius: BorderRadius.circular(PosTokens.pillRadius),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.paidEmerald.withValues(alpha: 0.28),
-                      blurRadius: 14,
-                      offset: const Offset(0, 6),
-                    ),
-                  ],
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
                   children: [
-                    const Icon(
-                      LucideIcons.wifiOff,
-                      size: 14,
-                      color: Colors.white,
+                    Expanded(
+                      child: Text(
+                        'KEDAI KOPI SENJA',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: textTheme.labelSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 0.6,
+                          color: colorScheme.onSurface,
+                        ),
+                      ),
                     ),
-                    const SizedBox(width: 6),
+                    const SizedBox(width: 8),
                     Text(
-                      'Tersimpan Offline',
+                      '#K1-042',
                       style: textTheme.labelSmall?.copyWith(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w700,
+                        color: colorScheme.onSurfaceVariant,
+                        fontFeatures: const [FontFeature.tabularFigures()],
                       ),
                     ),
                   ],
                 ),
+                const SizedBox(height: 10),
+                _DashedDivider(color: colorScheme.outlineVariant),
+                const SizedBox(height: 10),
+                const _ReceiptLine(item: '2x Es Kopi Susu Aren', amount: 44000),
+                const SizedBox(height: 6),
+                const _ReceiptLine(item: '1x Croissant Butter', amount: 28000),
+                const SizedBox(height: 10),
+                _DashedDivider(color: colorScheme.outlineVariant),
+                const SizedBox(height: 10),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        'Total',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: textTheme.labelMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color: colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    RMoneyText(
+                      72000,
+                      style: textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w800,
+                        color: colorScheme.onSurface,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+
+    final cachedFloatingBadge = RepaintBoundary(
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: AppColors.paidEmerald,
+          borderRadius: BorderRadius.circular(PosTokens.pillRadius),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.paidEmerald.withValues(alpha: 0.28),
+              blurRadius: 14,
+              offset: const Offset(0, 6),
+            ),
+          ],
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(LucideIcons.wifiOff, size: 14, color: Colors.white),
+            const SizedBox(width: 6),
+            Text(
+              'Tersimpan Offline',
+              style: textTheme.labelSmall?.copyWith(
+                color: Colors.white,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ],
-        );
-      },
+        ),
+      ),
+    );
+
+    return Stack(
+      alignment: Alignment.center,
+      children: [
+        staticReceiptCard,
+        Positioned(
+          right: 6,
+          bottom: 10,
+          child: AnimatedBuilder(
+            animation: ambientAnimation,
+            child: cachedFloatingBadge,
+            builder: (context, child) {
+              final floatDy =
+                  math.sin(ambientAnimation.value * math.pi * 2) * 4.0;
+              return Transform.translate(
+                offset: Offset(0, floatDy),
+                child: child,
+              );
+            },
+          ),
+        ),
+      ],
     );
   }
 }
@@ -261,164 +262,167 @@ class DineInTakeawayStage extends StatelessWidget {
     final textTheme = theme.textTheme;
     final isDark = theme.brightness == Brightness.dark;
 
-    return AnimatedBuilder(
-      animation: ambientAnimation,
-      builder: (context, _) {
-        final floatDy = math.sin(ambientAnimation.value * math.pi * 2) * 3.5;
+    final staticDineInCard = RepaintBoundary(
+      child: Transform.rotate(
+        angle: -0.032,
+        child: Container(
+          width: 224,
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: isDark
+                ? colorScheme.surfaceContainer
+                : colorScheme.surfaceContainerLowest,
+            borderRadius: BorderRadius.circular(18),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.espressoCharcoal.withValues(
+                  alpha: isDark ? 0.28 : 0.06,
+                ),
+                blurRadius: 18,
+                offset: const Offset(0, 8),
+              ),
+            ],
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Wrap(
+                spacing: 6,
+                runSpacing: 4,
+                children: [
+                  RBadge(
+                    label: 'Dine-In',
+                    tone: RBadgeTone.info,
+                    size: RBadgeSize.small,
+                  ),
+                  RBadge(
+                    label: 'Open Bill',
+                    tone: RBadgeTone.warning,
+                    size: RBadgeSize.small,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Text(
+                'Meja 04 • 3 Item',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: colorScheme.onSurface,
+                ),
+              ),
+              const SizedBox(height: 2),
+              RMoneyText(
+                128000,
+                style: textTheme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: colorScheme.primary,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
 
-        return Stack(
-          alignment: Alignment.center,
-          children: [
-            Positioned(
-              top: 10,
-              left: 8,
-              child: Transform.rotate(
-                angle: -0.032,
-                child: Container(
-                  width: 224,
-                  padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                    color: isDark
-                        ? colorScheme.surfaceContainer
-                        : colorScheme.surfaceContainerLowest,
-                    borderRadius: BorderRadius.circular(18),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.espressoCharcoal.withValues(
-                          alpha: isDark ? 0.28 : 0.06,
-                        ),
-                        blurRadius: 18,
-                        offset: const Offset(0, 8),
-                      ),
-                    ],
+    final cachedTakeawayCard = RepaintBoundary(
+      child: Transform.rotate(
+        angle: 0.022,
+        child: Container(
+          width: 234,
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: colorScheme.surfaceContainerLowest,
+            borderRadius: BorderRadius.circular(18),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.espressoCharcoal.withValues(
+                  alpha: isDark ? 0.36 : 0.10,
+                ),
+                blurRadius: 24,
+                offset: const Offset(0, 12),
+              ),
+            ],
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                children: [
+                  const Flexible(
+                    child: RBadge(
+                      label: 'Takeaway',
+                      tone: RBadgeTone.teal,
+                      size: RBadgeSize.small,
+                    ),
                   ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Wrap(
-                        spacing: 6,
-                        runSpacing: 4,
-                        children: [
-                          RBadge(
-                            label: 'Dine-In',
-                            tone: RBadgeTone.info,
-                            size: RBadgeSize.small,
-                          ),
-                          RBadge(
-                            label: 'Open Bill',
-                            tone: RBadgeTone.warning,
-                            size: RBadgeSize.small,
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 10),
-                      Text(
-                        'Meja 04 • 3 Item',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: colorScheme.onSurface,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      RMoneyText(
-                        128000,
-                        style: textTheme.bodyMedium?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: colorScheme.primary,
-                        ),
-                      ),
-                    ],
+                  const SizedBox(width: 8),
+                  Text(
+                    '#19',
+                    style: textTheme.labelSmall?.copyWith(
+                      color: colorScheme.onSurfaceVariant,
+                      fontWeight: FontWeight.w600,
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'Matcha Latte (L)',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: colorScheme.onSurface,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                decoration: BoxDecoration(
+                  color: colorScheme.surfaceContainerLow,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text(
+                  'Note: Less sugar • Tanpa es',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: textTheme.labelSmall?.copyWith(
+                    color: colorScheme.onSurfaceVariant,
                   ),
                 ),
               ),
-            ),
-            Positioned(
-              bottom: 10 - floatDy,
-              right: 8,
-              child: Transform.rotate(
-                angle: 0.022,
-                child: Container(
-                  width: 234,
-                  padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                    color: colorScheme.surfaceContainerLowest,
-                    borderRadius: BorderRadius.circular(18),
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.espressoCharcoal.withValues(
-                          alpha: isDark ? 0.36 : 0.10,
-                        ),
-                        blurRadius: 24,
-                        offset: const Offset(0, 12),
-                      ),
-                    ],
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Row(
-                        children: [
-                          const Flexible(
-                            child: RBadge(
-                              label: 'Takeaway',
-                              tone: RBadgeTone.teal,
-                              size: RBadgeSize.small,
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            '#19',
-                            style: textTheme.labelSmall?.copyWith(
-                              color: colorScheme.onSurfaceVariant,
-                              fontWeight: FontWeight.w600,
-                              fontFeatures: const [
-                                FontFeature.tabularFigures(),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        'Matcha Latte (L)',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: colorScheme.onSurface,
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 4,
-                        ),
-                        decoration: BoxDecoration(
-                          color: colorScheme.surfaceContainerLow,
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Text(
-                          'Note: Less sugar • Tanpa es',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: textTheme.labelSmall?.copyWith(
-                            color: colorScheme.onSurfaceVariant,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ],
-        );
-      },
+            ],
+          ),
+        ),
+      ),
+    );
+
+    return Stack(
+      alignment: Alignment.center,
+      children: [
+        Positioned(top: 10, left: 8, child: staticDineInCard),
+        Positioned(
+          bottom: 10,
+          right: 8,
+          child: AnimatedBuilder(
+            animation: ambientAnimation,
+            child: cachedTakeawayCard,
+            builder: (context, child) {
+              final floatDy =
+                  math.sin(ambientAnimation.value * math.pi * 2) * 3.5;
+              return Transform.translate(
+                offset: Offset(0, -floatDy),
+                child: child,
+              );
+            },
+          ),
+        ),
+      ],
     );
   }
 }
@@ -436,168 +440,180 @@ class GrowthSyncStage extends StatelessWidget {
     final textTheme = theme.textTheme;
     final isDark = theme.brightness == Brightness.dark;
 
-    return AnimatedBuilder(
-      animation: ambientAnimation,
-      builder: (context, _) {
-        final floatDy = math.sin(ambientAnimation.value * math.pi * 2) * 3.5;
-
-        return Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 8,
+    final staticLiteNode = RepaintBoundary(
+      child: Align(
+        alignment: Alignment.centerLeft,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          decoration: BoxDecoration(
+            color: colorScheme.surfaceContainerLowest,
+            borderRadius: BorderRadius.circular(14),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.espressoCharcoal.withValues(
+                  alpha: isDark ? 0.28 : 0.06,
                 ),
+                blurRadius: 16,
+                offset: const Offset(0, 6),
+              ),
+            ],
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 30,
+                height: 30,
                 decoration: BoxDecoration(
-                  color: colorScheme.surfaceContainerLowest,
-                  borderRadius: BorderRadius.circular(14),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.espressoCharcoal.withValues(
-                        alpha: isDark ? 0.28 : 0.06,
-                      ),
-                      blurRadius: 16,
-                      offset: const Offset(0, 6),
-                    ),
-                  ],
+                  color: colorScheme.secondary,
+                  borderRadius: BorderRadius.circular(9),
                 ),
-                child: Row(
+                child: Icon(
+                  LucideIcons.store,
+                  size: 15,
+                  color: colorScheme.onSecondary,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Flexible(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Container(
-                      width: 30,
-                      height: 30,
-                      decoration: BoxDecoration(
-                        color: colorScheme.secondary,
-                        borderRadius: BorderRadius.circular(9),
-                      ),
-                      child: Icon(
-                        LucideIcons.store,
-                        size: 15,
-                        color: colorScheme.onSecondary,
+                    Text(
+                      'Mode Lite • Lokal',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: textTheme.labelMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        color: colorScheme.onSurface,
                       ),
                     ),
-                    const SizedBox(width: 10),
-                    Flexible(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            'Mode Lite • Lokal',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: textTheme.labelMedium?.copyWith(
-                              fontWeight: FontWeight.w700,
-                              color: colorScheme.onSurface,
-                            ),
-                          ),
-                          Text(
-                            '1 HP • Rp 0 Biaya Server',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: textTheme.labelSmall?.copyWith(
-                              color: colorScheme.onSurfaceVariant,
-                            ),
-                          ),
-                        ],
+                    Text(
+                      '1 HP • Rp 0 Biaya Server',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: textTheme.labelSmall?.copyWith(
+                        color: colorScheme.onSurfaceVariant,
                       ),
                     ),
                   ],
                 ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 2),
-              child: _SyncPulseDots(progress: ambientAnimation.value),
-            ),
-            Align(
-              alignment: Alignment.centerRight,
-              child: Transform.translate(
-                offset: Offset(0, floatDy),
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 260),
-                  child: Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(11),
-                    decoration: BoxDecoration(
-                      color: colorScheme.surfaceContainerLowest,
-                      borderRadius: BorderRadius.circular(18),
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppColors.espressoCharcoal.withValues(
-                            alpha: isDark ? 0.34 : 0.09,
-                          ),
-                          blurRadius: 22,
-                          offset: const Offset(0, 10),
-                        ),
-                      ],
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Row(
-                          children: [
-                            const Expanded(
-                              child: Align(
-                                alignment: Alignment.centerLeft,
-                                child: RBadge(
-                                  label: 'Pro • Cloud Sync',
-                                  tone: RBadgeTone.success,
-                                  size: RBadgeSize.small,
-                                  showDot: true,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            Icon(
-                              LucideIcons.cloudUpload,
-                              size: 16,
-                              color: AppColors.paidEmerald,
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          'Omzet Hari Ini',
-                          style: textTheme.labelSmall?.copyWith(
-                            color: colorScheme.onSurfaceVariant,
-                          ),
-                        ),
-                        const SizedBox(height: 2),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: RMoneyText(
-                                2450000,
-                                style: textTheme.titleMedium?.copyWith(
-                                  fontWeight: FontWeight.w800,
-                                  color: colorScheme.onSurface,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            const RBadge(
-                              label: '+18%',
-                              tone: RBadgeTone.success,
-                              size: RBadgeSize.small,
-                            ),
-                          ],
-                        ),
-                      ],
+            ],
+          ),
+        ),
+      ),
+    );
+
+    final cachedProCard = RepaintBoundary(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 260),
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(11),
+          decoration: BoxDecoration(
+            color: colorScheme.surfaceContainerLowest,
+            borderRadius: BorderRadius.circular(18),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.espressoCharcoal.withValues(
+                  alpha: isDark ? 0.34 : 0.09,
+                ),
+                blurRadius: 22,
+                offset: const Offset(0, 10),
+              ),
+            ],
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                children: [
+                  const Expanded(
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: RBadge(
+                        label: 'Pro • Cloud Sync',
+                        tone: RBadgeTone.success,
+                        size: RBadgeSize.small,
+                        showDot: true,
+                      ),
                     ),
                   ),
+                  const SizedBox(width: 8),
+                  Icon(
+                    LucideIcons.cloudUpload,
+                    size: 16,
+                    color: AppColors.paidEmerald,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'Omzet Hari Ini',
+                style: textTheme.labelSmall?.copyWith(
+                  color: colorScheme.onSurfaceVariant,
                 ),
               ),
+              const SizedBox(height: 2),
+              Row(
+                children: [
+                  Expanded(
+                    child: RMoneyText(
+                      2450000,
+                      style: textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w800,
+                        color: colorScheme.onSurface,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  const RBadge(
+                    label: '+18%',
+                    tone: RBadgeTone.success,
+                    size: RBadgeSize.small,
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        staticLiteNode,
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 2),
+          child: RepaintBoundary(
+            child: AnimatedBuilder(
+              animation: ambientAnimation,
+              builder: (context, _) =>
+                  _SyncPulseDots(progress: ambientAnimation.value),
             ),
-          ],
-        );
-      },
+          ),
+        ),
+        Align(
+          alignment: Alignment.centerRight,
+          child: AnimatedBuilder(
+            animation: ambientAnimation,
+            child: cachedProCard,
+            builder: (context, child) {
+              final floatDy =
+                  math.sin(ambientAnimation.value * math.pi * 2) * 3.5;
+              return Transform.translate(
+                offset: Offset(0, floatDy),
+                child: child,
+              );
+            },
+          ),
+        ),
+      ],
     );
   }
 }
@@ -643,28 +659,37 @@ class _DashedDivider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        const dashWidth = 5.0;
-        const dashGap = 4.0;
-        final dashCount = (constraints.maxWidth / (dashWidth + dashGap))
-            .floor()
-            .clamp(4, 60);
-
-        return Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: List.generate(
-            dashCount,
-            (_) => SizedBox(
-              width: dashWidth,
-              height: 1,
-              child: DecoratedBox(decoration: BoxDecoration(color: color)),
-            ),
-          ),
-        );
-      },
+    return SizedBox(
+      width: double.infinity,
+      height: 1,
+      child: CustomPaint(painter: _DashedLinePainter(color)),
     );
   }
+}
+
+class _DashedLinePainter extends CustomPainter {
+  const _DashedLinePainter(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = 1;
+    const dashWidth = 5.0;
+    const dashGap = 4.0;
+    var x = 0.0;
+    while (x < size.width) {
+      final end = (x + dashWidth).clamp(0.0, size.width);
+      canvas.drawLine(Offset(x, 0.5), Offset(end, 0.5), paint);
+      x += dashWidth + dashGap;
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _DashedLinePainter oldDelegate) =>
+      oldDelegate.color != color;
 }
 
 class _SyncPulseDots extends StatelessWidget {

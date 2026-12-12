@@ -100,8 +100,6 @@ class RTextField extends StatefulWidget {
 }
 
 class _RTextFieldState extends State<RTextField> {
-  bool _isFocused = false;
-
   double get _resolvedBorderRadius =>
       widget.borderRadius ??
       switch (widget.size) {
@@ -171,26 +169,32 @@ class _RTextFieldState extends State<RTextField> {
     };
   }
 
-  InputDecoration _buildDecoration(
-    BuildContext context,
-    Color animatedBorderColor,
-  ) {
+  InputDecoration _buildDecoration(BuildContext context) {
     if (widget.decoration != null) return widget.decoration!;
 
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final resolvedTextStyle = _resolveTextStyle(context);
     final radius = BorderRadius.circular(_resolvedBorderRadius);
-    final isEnabled = widget.enabled ?? true;
-    final activeSide = BorderSide(
-      color: animatedBorderColor,
+    final restingBorderColor = _resolveRestingBorderColor(colorScheme);
+    final focusedBorderColor = widget.focusedBorderColor ?? colorScheme.primary;
+    final restingSide = BorderSide(
+      color: restingBorderColor,
       width: widget.borderWidth,
     );
-    final iconColor = !isEnabled
-        ? colorScheme.onSurfaceVariant.withValues(alpha: 0.45)
-        : (_isFocused
-              ? (widget.focusedBorderColor ?? colorScheme.primary)
-              : colorScheme.onSurfaceVariant);
+    final focusedSide = BorderSide(
+      color: focusedBorderColor,
+      width: widget.borderWidth,
+    );
+    final iconColor = WidgetStateColor.resolveWith((states) {
+      if (states.contains(WidgetState.disabled)) {
+        return colorScheme.onSurfaceVariant.withValues(alpha: 0.45);
+      }
+      if (states.contains(WidgetState.focused)) {
+        return focusedBorderColor;
+      }
+      return colorScheme.onSurfaceVariant;
+    });
 
     return InputDecoration(
       hintText: widget.hint,
@@ -232,22 +236,21 @@ class _RTextFieldState extends State<RTextField> {
       suffixIconColor: colorScheme.onSurfaceVariant,
       prefixIconConstraints: const BoxConstraints(minWidth: 0, minHeight: 0),
       suffixIconConstraints: const BoxConstraints(minWidth: 0, minHeight: 0),
-      border: OutlineInputBorder(borderRadius: radius, borderSide: activeSide),
+      border: OutlineInputBorder(borderRadius: radius, borderSide: restingSide),
       enabledBorder: OutlineInputBorder(
         borderRadius: radius,
-        borderSide: activeSide,
+        borderSide: restingSide,
       ),
       disabledBorder: OutlineInputBorder(
         borderRadius: radius,
         borderSide: BorderSide(
-          color: _resolveRestingBorderColor(colorScheme)
-              .withValues(alpha: 0.45),
+          color: restingBorderColor.withValues(alpha: 0.45),
           width: widget.borderWidth,
         ),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: radius,
-        borderSide: activeSide,
+        borderSide: focusedSide,
       ),
       errorBorder: OutlineInputBorder(
         borderRadius: radius,
@@ -302,10 +305,6 @@ class _RTextFieldState extends State<RTextField> {
 
     final resolvedTextStyle = _resolveTextStyle(context);
 
-    final targetBorderColor = _isFocused
-        ? (widget.focusedBorderColor ?? colorScheme.primary)
-        : _resolveRestingBorderColor(colorScheme);
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
@@ -314,45 +313,28 @@ class _RTextFieldState extends State<RTextField> {
           resolvedLabel,
           SizedBox(height: widget.labelSpacing),
         ],
-        Focus(
-          onFocusChange: (focused) {
-            if (_isFocused != focused) {
-              setState(() => _isFocused = focused);
-            }
-          },
-          child: TweenAnimationBuilder<Color?>(
-            tween: ColorTween(end: targetBorderColor),
-            duration: widget.focusAnimationDuration,
-            curve: Curves.easeOutCubic,
-            builder: (context, animatedColor, _) {
-              return TextFormField(
-                controller: widget.controller,
-                focusNode: widget.focusNode,
-                initialValue: widget.initialValue,
-                keyboardType: widget.keyboardType,
-                textInputAction: widget.textInputAction,
-                textCapitalization: widget.textCapitalization,
-                inputFormatters: widget.inputFormatters,
-                autofillHints: widget.autofillHints,
-                validator: widget.validator,
-                autovalidateMode: widget.autovalidateMode,
-                onChanged: widget.onChanged,
-                onFieldSubmitted: widget.onFieldSubmitted,
-                onTap: widget.onTap,
-                obscureText: widget.obscureText,
-                readOnly: widget.readOnly,
-                enabled: widget.enabled,
-                maxLines: widget.obscureText ? 1 : widget.maxLines,
-                minLines: widget.minLines,
-                maxLength: widget.maxLength,
-                style: resolvedTextStyle,
-                decoration: _buildDecoration(
-                  context,
-                  animatedColor ?? targetBorderColor,
-                ),
-              );
-            },
-          ),
+        TextFormField(
+          controller: widget.controller,
+          focusNode: widget.focusNode,
+          initialValue: widget.initialValue,
+          keyboardType: widget.keyboardType,
+          textInputAction: widget.textInputAction,
+          textCapitalization: widget.textCapitalization,
+          inputFormatters: widget.inputFormatters,
+          autofillHints: widget.autofillHints,
+          validator: widget.validator,
+          autovalidateMode: widget.autovalidateMode,
+          onChanged: widget.onChanged,
+          onFieldSubmitted: widget.onFieldSubmitted,
+          onTap: widget.onTap,
+          obscureText: widget.obscureText,
+          readOnly: widget.readOnly,
+          enabled: widget.enabled,
+          maxLines: widget.obscureText ? 1 : widget.maxLines,
+          minLines: widget.minLines,
+          maxLength: widget.maxLength,
+          style: resolvedTextStyle,
+          decoration: _buildDecoration(context),
         ),
       ],
     );
