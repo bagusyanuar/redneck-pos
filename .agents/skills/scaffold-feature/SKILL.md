@@ -55,6 +55,7 @@ Do not import `package:flutter/...`, `package:material_ui/...`, `flutter_riverpo
   - Import `package:material_ui/material_ui.dart`.
   - Keep `<Feature>Page` thin as an orchestrator (`Scaffold`, `AppBar`, `SafeArea`, responsive/scrollable container) handling `AsyncValue` (`loading`, `data`, `error`, `empty`) and assembling sections.
   - Design for **portrait smartphone ergonomics** first (`>= 48x48` dp tap targets, thumb-friendly bottom actions, tabular numbers for money).
+  - Follow zero-jank performance rules from `.agents/rules/mobile-pos-ui-ux.md` and `.agents/rules/dart-flutter-standards.md`: avoid `LayoutBuilder` + `IntrinsicHeight` on keyboard-animated forms, use lazy `ListView.builder`/`Sliver*` for dynamic lists (never `shrinkWrap: true`), wrap shadow/animated cards in `RepaintBoundary`, and scope rebuilds with `ref.watch(...select(...))`.
 - `presentation/widgets/<section_name>_section.dart` & `<widget_name>.dart`:
   - Split sections and list items into dedicated `StatelessWidget` / `ConsumerWidget` classes, reusing `R`-prefixed primitives from `lib/shared/widgets/` (`RButton`, `RCard`, `RTextField`, etc.).
 

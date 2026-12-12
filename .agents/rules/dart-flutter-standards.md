@@ -73,6 +73,11 @@ lib/
 - Extract large widget trees into separate `StatelessWidget` / `StatefulWidget` (`ConsumerWidget` / `ConsumerStatefulWidget`) classes; avoid helper methods like `Widget _buildSomething()`.
 - Always accept `super.key` on new widgets.
 
+## Runtime, Rebuild & Isolate Optimization
+- **Scoped Riverpod Rebuilds**: Use `ref.watch(provider.select(...))` (and focused `Consumer` boundaries) in high-frequency POS screens (menu grid cards, cart line items, sticky totals) so updating one item never rebuilds the entire catalog or checkout page.
+- **Keep `build()` Pure & Cheap**: Never perform sorting, filtering, JSON parsing, or cryptographic hashing inside `build()`; compute derived state in providers/notifiers or memoized controllers.
+- **Offload CPU-Heavy Work**: Run expensive synchronous operations (e.g., PBKDF2 PIN hashing, large report aggregation, ESC/POS receipt rasterization) off the UI thread via `Isolate.run(...)` (with a safe synchronous fallback for Web/unsupported environments) so tap feedback and 60fps animations never drop frames.
+
 ## Lifecycle & Async Safety
 - Always dispose `TextEditingController`, `ScrollController`, `AnimationController`, `FocusNode`, and `StreamSubscription` inside `dispose()`.
 - Check `if (!mounted) return;` (or `if (!context.mounted) return;`) before using `BuildContext` or calling `setState` across `await` gaps.
