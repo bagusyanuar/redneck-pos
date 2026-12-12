@@ -210,5 +210,79 @@ void main() {
         expect(find.text('Saus Pilihan'), findsOneWidget);
       },
     );
+
+    testWidgets(
+      'supports drag-and-drop category reordering and syncs Menu filter chip order',
+      (tester) async {
+        tester.view.physicalSize = const Size(390, 844);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        await tester.pumpWidget(_buildTestApp());
+        await tester.pumpAndSettle();
+
+        // Switch to Category tab.
+        await tester.tap(find.text('Kategori'));
+        await tester.pumpAndSettle();
+
+        final coffeeHandle = find.byKey(
+          const ValueKey('category_drag_handle_cat-coffee'),
+        );
+        final snackHandle = find.byKey(
+          const ValueKey('category_drag_handle_cat-snack'),
+        );
+        expect(coffeeHandle, findsOneWidget);
+        expect(snackHandle, findsOneWidget);
+
+        // Drag Snack above Kopi using the dedicated drag handle (including a brief hold
+        // before moving to ensure no Tooltip gesture steals the drag).
+        final start = tester.getCenter(snackHandle) + const Offset(12, 0);
+        final target = tester.getCenter(coffeeHandle);
+        final totalDy = target.dy - start.dy - 24;
+        final gesture = await tester.startGesture(start);
+        await tester.pump(const Duration(milliseconds: 600));
+        expect(find.text('Geser untuk urutkan'), findsNothing);
+        const steps = 10;
+        for (var i = 1; i <= steps; i++) {
+          await gesture.moveTo(
+            Offset(start.dx, start.dy + (totalDy * i / steps)),
+          );
+          await tester.pump(const Duration(milliseconds: 20));
+        }
+        await gesture.up();
+        await tester.pumpAndSettle();
+
+        // Snack card is now positioned above Kopi card.
+        final snackTop = tester
+            .getTopLeft(
+              find.byKey(const ValueKey('manage_category_card_cat-snack')),
+            )
+            .dy;
+        final coffeeTop = tester
+            .getTopLeft(
+              find.byKey(const ValueKey('manage_category_card_cat-coffee')),
+            )
+            .dy;
+        expect(snackTop, lessThan(coffeeTop));
+
+        // Tapping a category card still opens the edit sheet cleanly.
+        await tester.tap(
+          find.byKey(const ValueKey('manage_category_card_cat-snack')),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Edit Kategori'), findsOneWidget);
+        await tester.tap(find.byKey(const ValueKey('category_save_button')));
+        await tester.pumpAndSettle();
+
+        // Switch back to Menu tab and verify filter chips match new order.
+        await tester.tap(find.text('Menu'));
+        await tester.pumpAndSettle();
+
+        final snackChipX = tester.getTopLeft(find.text('Snack').first).dx;
+        final coffeeChipX = tester.getTopLeft(find.text('Kopi').first).dx;
+        expect(snackChipX, lessThan(coffeeChipX));
+      },
+    );
   });
 }
