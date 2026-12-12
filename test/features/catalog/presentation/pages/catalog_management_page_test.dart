@@ -1,0 +1,214 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'package:redneck_pos/core/theme/app_theme.dart';
+import 'package:redneck_pos/features/catalog/presentation/pages/catalog_management_page.dart';
+import 'package:redneck_pos/features/catalog/presentation/pages/menu_item_form_page.dart';
+import 'package:redneck_pos/features/catalog/presentation/pages/modifier_group_form_page.dart';
+
+Widget _buildTestApp() {
+  return ProviderScope(
+    child: MaterialApp(
+      theme: AppTheme.light,
+      home: const CatalogManagementPage(),
+    ),
+  );
+}
+
+void main() {
+  group('CatalogManagementPage mock slice', () {
+    testWidgets(
+      'supports tab switching, search, availability toggle, and adding menu with variants',
+      (tester) async {
+        tester.view.physicalSize = const Size(390, 844);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        await tester.pumpWidget(_buildTestApp());
+        await tester.pumpAndSettle();
+
+        // Seeded mock items appear on Menu tab.
+        expect(find.text('Kopi Susu Gula Aren'), findsOneWidget);
+        expect(find.text('Nasi Goreng Kampung'), findsOneWidget);
+
+        // Filter via search.
+        await tester.enterText(
+          find.byKey(const ValueKey('catalog_menu_search_field')),
+          'Matcha',
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Matcha Latte'), findsOneWidget);
+        expect(find.text('Kopi Susu Gula Aren'), findsNothing);
+
+        // Clear search.
+        await tester.enterText(
+          find.byKey(const ValueKey('catalog_menu_search_field')),
+          '',
+        );
+        await tester.pumpAndSettle();
+
+        // Toggle availability on Matcha Latte.
+        await tester.tap(
+          find.byKey(const ValueKey('manage_menu_switch_menu-3')),
+        );
+        await tester.pumpAndSettle();
+        expect(
+          find.text('Oke, Matcha Latte ditandai habis dulu.'),
+          findsOneWidget,
+        );
+        await tester.pump(const Duration(seconds: 4));
+
+        // Open compact status filter sheet and filter "Yang Lagi Habis".
+        await tester.tap(
+          find.byKey(const ValueKey('catalog_menu_status_filter_button')),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Yang Lagi Habis'));
+        await tester.pumpAndSettle();
+        expect(find.text('Matcha Latte'), findsOneWidget);
+        expect(find.text('Kopi Susu Gula Aren'), findsNothing);
+
+        // Reset filter back to Semua Status.
+        await tester.tap(
+          find.byKey(const ValueKey('catalog_menu_status_filter_button')),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Semua Status'));
+        await tester.pumpAndSettle();
+        expect(find.text('Kopi Susu Gula Aren'), findsOneWidget);
+
+        // Open MenuItemFormPage via primary CTA.
+        await tester.tap(
+          find.byKey(const ValueKey('catalog_management_primary_cta')),
+        );
+        await tester.pumpAndSettle();
+        expect(find.byType(MenuItemFormPage), findsOneWidget);
+
+        await tester.enterText(
+          find.byKey(const ValueKey('menu_form_name_field')),
+          'Es Teh Leci',
+        );
+
+        // Toggle variants on: base price field hides and preset chips appear.
+        await tester.ensureVisible(
+          find.byKey(const ValueKey('menu_form_has_variants_switch')),
+        );
+        await tester.tap(
+          find.byKey(const ValueKey('menu_form_has_variants_switch')),
+        );
+        await tester.pumpAndSettle();
+        expect(
+          find.byKey(const ValueKey('menu_form_base_price_field')),
+          findsNothing,
+        );
+
+        await tester.ensureVisible(find.text('+ Hot / Ice'));
+        await tester.tap(find.text('+ Hot / Ice'));
+        await tester.pumpAndSettle();
+
+        await tester.ensureVisible(
+          find.byKey(const ValueKey('variant_price_field_0')),
+        );
+        await tester.enterText(
+          find.byKey(const ValueKey('variant_price_field_0')),
+          '12000',
+        );
+        await tester.enterText(
+          find.byKey(const ValueKey('variant_price_field_1')),
+          '15000',
+        );
+
+        await tester.tap(find.byKey(const ValueKey('menu_form_save_button')));
+        await tester.pumpAndSettle();
+        await tester.pump(const Duration(seconds: 4));
+
+        // Newly added menu appears in the management list.
+        final verticalListScrollable = find.byWidgetPredicate(
+          (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+        );
+        await tester.scrollUntilVisible(
+          find.text('Es Teh Leci'),
+          300,
+          scrollable: verticalListScrollable.last,
+        );
+        expect(find.text('Es Teh Leci'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'supports Category and Master Add-On tabs with creation flows',
+      (tester) async {
+        tester.view.physicalSize = const Size(390, 844);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        await tester.pumpWidget(_buildTestApp());
+        await tester.pumpAndSettle();
+
+        // Switch to Category tab via swipe on TabBarView.
+        await tester.fling(find.byType(TabBarView), const Offset(-300, 0), 800);
+        await tester.pumpAndSettle();
+        expect(find.text('Kopi'), findsOneWidget);
+        expect(find.byTooltip('Tambah Kategori'), findsOneWidget);
+
+        // Add a new category via bottom sheet.
+        await tester.tap(
+          find.byKey(const ValueKey('catalog_management_primary_cta')),
+        );
+        await tester.pumpAndSettle();
+        await tester.enterText(
+          find.byKey(const ValueKey('category_name_field')),
+          'Dessert',
+        );
+        await tester.tap(find.byKey(const ValueKey('category_save_button')));
+        await tester.pumpAndSettle();
+        expect(find.text('Dessert'), findsOneWidget);
+
+        // Switch to Add-On tab.
+        await tester.tap(find.text('Add-On'));
+        await tester.pumpAndSettle();
+        expect(find.text('Level Gula'), findsOneWidget);
+        expect(find.text('Ekstra Topping'), findsOneWidget);
+        expect(find.byTooltip('Tambah Add-On'), findsOneWidget);
+
+        // Open ModifierGroupFormPage and create a new Master Add-On group.
+        await tester.tap(
+          find.byKey(const ValueKey('catalog_management_primary_cta')),
+        );
+        await tester.pumpAndSettle();
+        expect(find.byType(ModifierGroupFormPage), findsOneWidget);
+
+        await tester.enterText(
+          find.byKey(const ValueKey('modifier_group_name_field')),
+          'Saus Pilihan',
+        );
+        await tester.enterText(
+          find.byKey(const ValueKey('option_name_field_0')),
+          'Saus Keju',
+        );
+        await tester.enterText(
+          find.byKey(const ValueKey('option_price_field_0')),
+          '3000',
+        );
+        await tester.tap(
+          find.byKey(const ValueKey('modifier_group_save_button')),
+        );
+        await tester.pumpAndSettle();
+        await tester.pump(const Duration(seconds: 4));
+
+        final verticalListScrollable = find.byWidgetPredicate(
+          (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+        );
+        await tester.scrollUntilVisible(
+          find.text('Saus Pilihan'),
+          300,
+          scrollable: verticalListScrollable.last,
+        );
+        expect(find.text('Saus Pilihan'), findsOneWidget);
+      },
+    );
+  });
+}

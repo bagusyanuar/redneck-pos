@@ -45,7 +45,7 @@ class CashierCatalogPage extends ConsumerWidget {
         onOpenBillsTap: () {
           RToast.show(
             context,
-            message: 'Daftar Open Bill sedang disiapkan.',
+            message: 'Fitur Open Bill lagi disiapin nih, bentar lagi hadir!',
             tone: RToastTone.info,
           );
         },
@@ -69,8 +69,8 @@ class CashierCatalogPage extends ConsumerWidget {
                   const SizedBox(height: 8),
                   REmptyState(
                     icon: LucideIcons.utensils,
-                    title: 'Katalog Menu Sedang Disiapkan',
-                    description: 'Top navbar kasir sudah aktif tanpa Bottom Navigation. Pada tahap berikutnya, area ini akan diisi kolom pencarian, filter kategori, dan grid menu 2 kolom.',
+                    title: 'Katalog Menu Lagi Disiapin',
+                    description: 'Top navbar kasir udah aktif tanpa Bottom Navigation. Nanti di sini bakal tampil kolom cari, filter kategori, dan grid menu 2 kolom.',
                     actionLabel: 'Buka Menu & Pengaturan',
                     onAction: () => _openSettingsHub(context),
                   ),

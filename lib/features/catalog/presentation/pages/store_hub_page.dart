@@ -7,6 +7,7 @@ import 'package:redneck_pos/core/theme/theme_mode_provider.dart';
 import 'package:redneck_pos/features/auth/presentation/pages/pin_lock_page.dart';
 import 'package:redneck_pos/features/auth/presentation/providers/auth_providers.dart';
 import 'package:redneck_pos/features/auth/presentation/providers/pin_lock_notifier.dart';
+import 'package:redneck_pos/features/catalog/presentation/pages/catalog_management_page.dart';
 import 'package:redneck_pos/shared/widgets/r_badge.dart';
 import 'package:redneck_pos/shared/widgets/r_card.dart';
 import 'package:redneck_pos/shared/widgets/r_list_tile.dart';
@@ -21,7 +22,7 @@ class StoreHubPage extends ConsumerWidget {
   void _showComingSoon(BuildContext context, String featureName) {
     RToast.show(
       context,
-      message: '$featureName akan dibangun pada tahap berikutnya.',
+      message: 'Fitur $featureName lagi disiapin nih, nantikan ya!',
       tone: RToastTone.info,
     );
   }
@@ -124,19 +125,24 @@ class StoreHubPage extends ConsumerWidget {
                       child: Column(
                         children: [
                           RListTile(
+                            key: const ValueKey('hub_catalog_management_tile'),
                             leading: const Icon(LucideIcons.utensils),
                             title: 'Kelola Menu & Add-On',
                             subtitle: 'Kategori, item menu, varian, dan master add-on',
                             trailing: const RBadge(
-                              label: 'Segera',
-                              tone: RBadgeTone.neutral,
+                              label: 'Mock',
+                              tone: RBadgeTone.warning,
                               size: RBadgeSize.small,
                             ),
+                            showChevron: true,
                             showDivider: true,
-                            onTap: () => _showComingSoon(
-                              context,
-                              'Kelola Menu & Add-On',
-                            ),
+                            onTap: () {
+                              Navigator.of(context).push(
+                                MaterialPageRoute<void>(
+                                  builder: (_) => const CatalogManagementPage(),
+                                ),
+                              );
+                            },
                           ),
                           RListTile(
                             leading: const Icon(LucideIcons.chartColumn),
@@ -233,7 +239,7 @@ class StoreHubPage extends ConsumerWidget {
                               color: colorScheme.primary,
                             ),
                             title: 'Kunci Kasir',
-                            subtitle: 'Kembali ke layar PIN tanpa menghapus data lokal',
+                            subtitle: 'Balik ke layar PIN — tenang, data tokomu tetap aman',
                             showChevron: true,
                             onTap: () {
                               ref

@@ -105,14 +105,17 @@ void main() {
           find.byKey(const ValueKey('cashier_settings_button')),
           findsOneWidget,
         );
-        expect(find.text('Katalog Menu Sedang Disiapkan'), findsOneWidget);
+        expect(find.text('Katalog Menu Lagi Disiapin'), findsOneWidget);
 
         // Tap Open Bill shortcut shows non-blocking toast.
         await tester.tap(
           find.byKey(const ValueKey('cashier_open_bills_button')),
         );
         await tester.pump();
-        expect(find.text('Daftar Open Bill sedang disiapkan.'), findsOneWidget);
+        expect(
+          find.text('Fitur Open Bill lagi disiapin nih, bentar lagi hadir!'),
+          findsOneWidget,
+        );
         await tester.pump(const Duration(seconds: 4));
 
         // Tap Settings -> navigates to StoreHubPage.
