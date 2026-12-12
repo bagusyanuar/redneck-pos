@@ -9,7 +9,7 @@ import 'package:redneck_pos/features/auth/presentation/pages/store_setup_page.da
 import 'package:redneck_pos/features/auth/presentation/providers/auth_providers.dart';
 import 'package:redneck_pos/features/auth/presentation/providers/pin_lock_notifier.dart';
 import 'package:redneck_pos/features/auth/presentation/widgets/pin_entry_section.dart';
-import 'package:redneck_pos/features/onboarding/presentation/pages/pos_placeholder_page.dart';
+import 'package:redneck_pos/features/catalog/presentation/pages/cashier_catalog_page.dart';
 import 'package:redneck_pos/shared/widgets/r_badge.dart';
 import 'package:redneck_pos/shared/widgets/r_button.dart';
 import 'package:redneck_pos/shared/widgets/r_empty_state.dart';
@@ -62,7 +62,7 @@ class _PinLockPageState extends ConsumerState<PinLockPage> {
       if (!mounted) return;
       if (unlocked) {
         Navigator.of(context).pushReplacement(
-          MaterialPageRoute<void>(builder: (_) => const PosPlaceholderPage()),
+          MaterialPageRoute<void>(builder: (_) => const CashierCatalogPage()),
         );
       } else {
         setState(() {

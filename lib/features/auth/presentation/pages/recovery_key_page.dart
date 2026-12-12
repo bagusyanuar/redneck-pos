@@ -8,7 +8,7 @@ import 'package:redneck_pos/features/auth/domain/entities/local_account_session.
 import 'package:redneck_pos/features/auth/presentation/providers/auth_providers.dart';
 import 'package:redneck_pos/features/auth/presentation/providers/pin_lock_notifier.dart';
 import 'package:redneck_pos/features/auth/presentation/widgets/auth_header_section.dart';
-import 'package:redneck_pos/features/onboarding/presentation/pages/pos_placeholder_page.dart';
+import 'package:redneck_pos/features/catalog/presentation/pages/cashier_catalog_page.dart';
 import 'package:redneck_pos/shared/widgets/r_badge.dart';
 import 'package:redneck_pos/shared/widgets/r_button.dart';
 import 'package:redneck_pos/shared/widgets/r_card.dart';
@@ -86,7 +86,7 @@ class _RecoveryKeyPageState extends ConsumerState<RecoveryKeyPage> {
 
   void _goToPosHome() {
     Navigator.of(context).pushAndRemoveUntil(
-      MaterialPageRoute<void>(builder: (_) => const PosPlaceholderPage()),
+      MaterialPageRoute<void>(builder: (_) => const CashierCatalogPage()),
       (route) => false,
     );
   }

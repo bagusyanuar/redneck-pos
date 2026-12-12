@@ -14,7 +14,6 @@ import 'package:redneck_pos/features/auth/presentation/pages/pin_lock_page.dart'
 import 'package:redneck_pos/features/auth/presentation/pages/store_setup_page.dart';
 import 'package:redneck_pos/features/auth/presentation/providers/auth_providers.dart';
 import 'package:redneck_pos/features/onboarding/presentation/pages/onboarding_page.dart';
-import 'package:redneck_pos/features/onboarding/presentation/pages/pos_placeholder_page.dart';
 import 'package:redneck_pos/features/onboarding/presentation/pages/splash_page.dart';
 
 Widget _buildTestApp({
@@ -174,30 +173,6 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(StoreSetupPage), findsOneWidget);
-    });
-  });
-
-  group('PosPlaceholderPage', () {
-    testWidgets('toggles light/dark theme and restarts onboarding', (
-      tester,
-    ) async {
-      await tester.pumpWidget(_buildTestApp(home: const PosPlaceholderPage()));
-
-      final initialContext = tester.element(find.byType(PosPlaceholderPage));
-      expect(Theme.of(initialContext).brightness, Brightness.light);
-
-      await tester.tap(find.byTooltip('Gunakan Tema Gelap'));
-      await tester.pumpAndSettle();
-
-      final darkContext = tester.element(find.byType(PosPlaceholderPage));
-      expect(Theme.of(darkContext).brightness, Brightness.dark);
-
-      await tester.ensureVisible(find.text('Ulangi Onboarding'));
-      await tester.tap(find.text('Ulangi Onboarding'));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 420));
-
-      expect(find.byType(OnboardingPage), findsOneWidget);
     });
   });
 }

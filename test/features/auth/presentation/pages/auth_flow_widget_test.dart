@@ -14,7 +14,8 @@ import 'package:redneck_pos/features/auth/presentation/pages/pin_recovery_page.d
 import 'package:redneck_pos/features/auth/presentation/pages/recovery_key_page.dart';
 import 'package:redneck_pos/features/auth/presentation/pages/store_setup_page.dart';
 import 'package:redneck_pos/features/auth/presentation/providers/auth_providers.dart';
-import 'package:redneck_pos/features/onboarding/presentation/pages/pos_placeholder_page.dart';
+import 'package:redneck_pos/features/catalog/presentation/pages/cashier_catalog_page.dart';
+import 'package:redneck_pos/features/catalog/presentation/pages/store_hub_page.dart';
 
 Widget _buildAuthTestApp({
   required AuthMockDataSourceImpl dataSource,
@@ -165,11 +166,20 @@ void main() {
           await tester.tap(find.byKey(const ValueKey('enter_pos_button')));
           await tester.pumpAndSettle();
 
-          expect(find.byType(PosPlaceholderPage), findsOneWidget);
+          expect(find.byType(CashierCatalogPage), findsOneWidget);
           expect(find.text('Kedai Kopi Senja'), findsOneWidget);
 
-          // Lock POS -> returns to PinLockPage with saved Store Name & zero data loss.
-          await tester.tap(find.byTooltip('Kunci Kasir'));
+          // Lock POS via StoreHubPage -> returns to PinLockPage with saved Store Name & zero data loss.
+          await tester.tap(
+            find.byKey(const ValueKey('cashier_settings_button')),
+          );
+          await tester.pumpAndSettle();
+          expect(find.byType(StoreHubPage), findsOneWidget);
+
+          await tester.ensureVisible(
+            find.byKey(const ValueKey('hub_lock_cashier_tile')),
+          );
+          await tester.tap(find.byKey(const ValueKey('hub_lock_cashier_tile')));
           await tester.pumpAndSettle();
           expect(find.byType(PinLockPage), findsOneWidget);
           expect(find.text('Kedai Kopi Senja'), findsOneWidget);
@@ -178,7 +188,7 @@ void main() {
           // Unlock with saved PIN.
           await _tapPin(tester, '482917');
           await tester.pumpAndSettle();
-          expect(find.byType(PosPlaceholderPage), findsOneWidget);
+          expect(find.byType(CashierCatalogPage), findsOneWidget);
         },
       );
     },
@@ -258,7 +268,7 @@ void main() {
         await tester.tap(find.byKey(const ValueKey('enter_pos_button')));
         await tester.pumpAndSettle();
 
-        expect(find.byType(PosPlaceholderPage), findsOneWidget);
+        expect(find.byType(CashierCatalogPage), findsOneWidget);
         expect(find.text('Warung Bakso Jaya'), findsOneWidget);
       },
     );
