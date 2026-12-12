@@ -78,7 +78,7 @@ class CatalogModifierTabSection extends ConsumerWidget {
               PosTokens.screenPadding,
               4,
               PosTokens.screenPadding,
-              PosTokens.screenPadding + 100,
+              PosTokens.screenPadding * 2,
             ),
             itemCount: groups.length,
             separatorBuilder: (_, _) => const SizedBox(height: 12),
@@ -189,8 +189,12 @@ class _ModifierGroupManageCard extends StatelessWidget {
                   size: RBadgeSize.small,
                 ),
               RBadge(
-                label: 'Dipakai $attachedMenuCount menu',
-                tone: RBadgeTone.teal,
+                label: attachedMenuCount == 0
+                    ? 'Belum dipakai'
+                    : 'Dipakai $attachedMenuCount menu',
+                tone: attachedMenuCount == 0
+                    ? RBadgeTone.neutral
+                    : RBadgeTone.teal,
                 size: RBadgeSize.small,
               ),
             ],

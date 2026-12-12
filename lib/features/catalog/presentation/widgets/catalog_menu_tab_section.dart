@@ -229,7 +229,7 @@ class _CatalogMenuTabSectionState extends ConsumerState<CatalogMenuTabSection> {
                     PosTokens.screenPadding,
                     4,
                     PosTokens.screenPadding,
-                    PosTokens.screenPadding + 100,
+                    PosTokens.screenPadding * 2,
                   ),
                   itemCount: filteredItems.length,
                   separatorBuilder: (_, _) => const SizedBox(height: 10),

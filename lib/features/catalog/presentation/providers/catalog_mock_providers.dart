@@ -15,11 +15,13 @@ class CatalogMockState {
     required this.categories,
     required this.items,
     required this.modifierGroups,
+    this.showCategoryReorderHint = true,
   });
 
   final List<MenuCategory> categories;
   final List<MenuItem> items;
   final List<ModifierGroup> modifierGroups;
+  final bool showCategoryReorderHint;
 
   MenuCategory? categoryById(String id) {
     for (final cat in categories) {
@@ -70,11 +72,14 @@ class CatalogMockState {
     List<MenuCategory>? categories,
     List<MenuItem>? items,
     List<ModifierGroup>? modifierGroups,
+    bool? showCategoryReorderHint,
   }) {
     return CatalogMockState(
       categories: categories ?? this.categories,
       items: items ?? this.items,
       modifierGroups: modifierGroups ?? this.modifierGroups,
+      showCategoryReorderHint:
+          showCategoryReorderHint ?? this.showCategoryReorderHint,
     );
   }
 }
@@ -368,7 +373,14 @@ class CatalogMockNotifier extends Notifier<CatalogMockState> {
         for (var i = 0; i < sorted.length; i++)
           sorted[i].copyWith(sortOrder: i),
       ],
+      showCategoryReorderHint: false,
     );
+  }
+
+  /// Hides the one-time category drag-reorder hint banner.
+  void dismissCategoryReorderHint() {
+    if (!state.showCategoryReorderHint) return;
+    state = state.copyWith(showCategoryReorderHint: false);
   }
 
   /// Returns `false` if category still contains menu items so UI can guard deletion.

@@ -2,7 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:redneck_pos/core/theme/app_colors.dart';
 import 'package:redneck_pos/core/theme/pos_tokens.dart';
 import 'package:redneck_pos/features/catalog/domain/entities/menu_item.dart';
 import 'package:redneck_pos/features/catalog/domain/entities/modifier_group.dart';
@@ -18,8 +17,8 @@ import 'package:redneck_pos/features/catalog/presentation/widgets/category_form_
 enum CatalogManagementTab { menu, category, modifier }
 
 /// Centralized back-office Catalog Management page featuring a clean underline
-/// [TabBar] synced 1:1 with a swipeable, keep-alive [TabBarView] and an
-/// isolated animated bottom CTA.
+/// [TabBar] synced 1:1 with a swipeable, keep-alive [TabBarView] and a
+/// contextual primary pill CTA in the [AppBar].
 class CatalogManagementPage extends ConsumerStatefulWidget {
   const CatalogManagementPage({
     this.initialTab = CatalogManagementTab.menu,
@@ -91,7 +90,29 @@ class _CatalogManagementPageState extends ConsumerState<CatalogManagementPage>
 
     return Scaffold(
       resizeToAvoidBottomInset: false,
-      appBar: AppBar(title: const Text('Kelola Menu & Add-On')),
+      appBar: AppBar(
+        titleSpacing: 4,
+        title: Text(
+          'Kelola Menu & Add-On',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: textTheme.titleLarge?.copyWith(
+            fontSize: 20,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: PosTokens.screenPadding),
+            child: _CatalogHeaderAddButton(
+              controller: _tabController,
+              onAddMenu: _openMenuForm,
+              onAddCategory: _openCategorySheet,
+              onAddModifierGroup: _openModifierGroupForm,
+            ),
+          ),
+        ],
+      ),
       body: Column(
         children: [
           Container(
@@ -189,12 +210,6 @@ class _CatalogManagementPageState extends ConsumerState<CatalogManagementPage>
           ),
         ],
       ),
-      floatingActionButton: _CatalogFloatingAddButton(
-        controller: _tabController,
-        onAddMenu: _openMenuForm,
-        onAddCategory: _openCategorySheet,
-        onAddModifierGroup: _openModifierGroupForm,
-      ),
     );
   }
 }
@@ -222,10 +237,10 @@ class _KeepAliveTabPageState extends State<_KeepAliveTabPage>
   }
 }
 
-/// Compact circular `+` action button at bottom-right so it stays in the
-/// thumb zone without stretching across list card rows.
-class _CatalogFloatingAddButton extends StatefulWidget {
-  const _CatalogFloatingAddButton({
+/// Compact primary pill CTA in the [AppBar] whose label adapts cleanly to
+/// the active management tab without overlapping list drag handles or switches.
+class _CatalogHeaderAddButton extends StatefulWidget {
+  const _CatalogHeaderAddButton({
     required this.controller,
     required this.onAddMenu,
     required this.onAddCategory,
@@ -238,11 +253,11 @@ class _CatalogFloatingAddButton extends StatefulWidget {
   final VoidCallback onAddModifierGroup;
 
   @override
-  State<_CatalogFloatingAddButton> createState() =>
-      _CatalogFloatingAddButtonState();
+  State<_CatalogHeaderAddButton> createState() =>
+      _CatalogHeaderAddButtonState();
 }
 
-class _CatalogFloatingAddButtonState extends State<_CatalogFloatingAddButton> {
+class _CatalogHeaderAddButtonState extends State<_CatalogHeaderAddButton> {
   late int _currentIndex;
 
   @override
@@ -253,7 +268,7 @@ class _CatalogFloatingAddButtonState extends State<_CatalogFloatingAddButton> {
   }
 
   @override
-  void didUpdateWidget(covariant _CatalogFloatingAddButton oldWidget) {
+  void didUpdateWidget(covariant _CatalogHeaderAddButton oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.controller != widget.controller) {
       oldWidget.controller.removeListener(_onTabIndexChanged);
@@ -278,56 +293,66 @@ class _CatalogFloatingAddButtonState extends State<_CatalogFloatingAddButton> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    final isDark = theme.brightness == Brightness.dark;
+    final textTheme = theme.textTheme;
     final tab = CatalogManagementTab.values[_currentIndex];
 
-    final (label, onPressed) = switch (tab) {
-      CatalogManagementTab.menu => ('Tambah Menu', widget.onAddMenu),
+    final (shortLabel, tooltipLabel, onPressed) = switch (tab) {
+      CatalogManagementTab.menu => ('Menu', 'Tambah Menu', widget.onAddMenu),
       CatalogManagementTab.category => (
+        'Kategori',
         'Tambah Kategori',
         widget.onAddCategory,
       ),
       CatalogManagementTab.modifier => (
+        'Add-On',
         'Tambah Add-On',
         widget.onAddModifierGroup,
       ),
     };
 
     return Tooltip(
-      message: label,
+      message: tooltipLabel,
       child: Semantics(
         button: true,
-        label: label,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            boxShadow: [
-              BoxShadow(
-                color: isDark
-                    ? Colors.black.withValues(alpha: 0.42)
-                    : AppColors.espressoCharcoal.withValues(alpha: 0.22),
-                blurRadius: 16,
-                offset: const Offset(0, 6),
-              ),
-            ],
-          ),
-          child: Material(
-            color: colorScheme.primary,
-            shape: const CircleBorder(),
-            clipBehavior: Clip.antiAlias,
-            child: InkWell(
-              key: const ValueKey('catalog_management_primary_cta'),
-              onTap: onPressed,
-              customBorder: const CircleBorder(),
-              child: SizedBox(
-                width: 52,
-                height: 52,
-                child: Center(
-                  child: Icon(
-                    LucideIcons.plus,
-                    size: 22,
-                    color: colorScheme.onPrimary,
-                  ),
+        label: tooltipLabel,
+        child: InkWell(
+          key: const ValueKey('catalog_management_primary_cta'),
+          onTap: onPressed,
+          borderRadius: BorderRadius.circular(PosTokens.pillRadius),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minWidth: PosTokens.minTouchTarget,
+              minHeight: PosTokens.minTouchTarget,
+            ),
+            child: Center(
+              child: Container(
+                height: 32,
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                decoration: BoxDecoration(
+                  color: colorScheme.primary,
+                  borderRadius: BorderRadius.circular(PosTokens.pillRadius),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      LucideIcons.plus,
+                      size: 14,
+                      color: colorScheme.onPrimary,
+                    ),
+                    const SizedBox(width: 4),
+                    AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 160),
+                      child: Text(
+                        shortLabel,
+                        key: ValueKey(shortLabel),
+                        style: textTheme.labelMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                          color: colorScheme.onPrimary,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),

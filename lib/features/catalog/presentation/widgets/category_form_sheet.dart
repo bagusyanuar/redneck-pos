@@ -103,29 +103,28 @@ class _CategoryFormSheetState extends ConsumerState<CategoryFormSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
     return RBottomSheet(
       title: _isEditing ? 'Edit Kategori' : 'Kategori Baru',
-      subtitle: 'Biar menu lebih gampang dicari kasir pas lagi ramai.',
-      footer: Row(
-        children: [
-          if (_isEditing) ...[
-            RButton.icon(
+      subtitle: 'Biar menu gampang dicari pas lagi ramai.',
+      showCloseButton: false,
+      headerTrailing: _isEditing
+          ? IconButton(
               key: const ValueKey('category_delete_button'),
-              icon: const Icon(LucideIcons.trash2, size: 18),
-              variant: RButtonVariant.danger,
               tooltip: 'Hapus kategori',
               onPressed: _handleDelete,
-            ),
-            const SizedBox(width: 12),
-          ],
-          Expanded(
-            child: RButton(
-              key: const ValueKey('category_save_button'),
-              label: _isEditing ? 'Simpan Perubahan' : 'Simpan Kategori',
-              onPressed: _handleSave,
-            ),
-          ),
-        ],
+              icon: Icon(
+                LucideIcons.trash2,
+                size: 20,
+                color: colorScheme.error,
+              ),
+            )
+          : null,
+      footer: RButton(
+        key: const ValueKey('category_save_button'),
+        label: _isEditing ? 'Simpan Perubahan' : 'Simpan Kategori',
+        onPressed: _handleSave,
       ),
       child: Form(
         key: _formKey,
