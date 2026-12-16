@@ -1,7 +1,7 @@
 # Opsi 3: Hybrid (Mulai Lokal Tanpa Server + Tautkan Akun / Migrasi saat Upgrade)
 
 > **Status:** Bahan Referensi / Kandidat Utama  
-> **Konteks Terkait:** [PROJECT_CONTEXT.md](../PROJECT_CONTEXT.md) · [Offline-First Guardrails](../../.agents/rules/offline-first-pos-guardrails.md)
+> **Konteks Terkait:** [ROADMAP.md](../ROADMAP.md) · [DECISIONS.md](../DECISIONS.md) · [Offline-First Guardrails](../../.agents/rules/offline-first-pos-guardrails.md)
 
 ---
 

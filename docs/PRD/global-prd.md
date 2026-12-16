@@ -2,7 +2,7 @@
 
 > **Status:** Dokumen Baseline Aktif (v0.2)  
 > **Pembaruan Terakhir:** 2026-12-12  
-> **Referensi Utama:** [PROJECT_CONTEXT.md](../PROJECT_CONTEXT.md) · [Opsi Auth](../accounts/option-3-hybrid-local-first-claim-on-upgrade.md) · [PRD Auth](./auth-prd.md) · [Offline-First Guardrails](../../.agents/rules/offline-first-pos-guardrails.md)
+> **Referensi Utama:** [ROADMAP.md](../ROADMAP.md) · [DECISIONS.md](../DECISIONS.md) · [Opsi Auth](../accounts/option-3-hybrid-local-first-claim-on-upgrade.md) · [PRD Auth](./auth-prd.md) · [Offline-First Guardrails](../../.agents/rules/offline-first-pos-guardrails.md)
 
 ---
 

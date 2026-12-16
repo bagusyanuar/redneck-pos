@@ -1,7 +1,7 @@
 # Opsi 2: Murni Lokal Tanpa Akun Email / Password untuk Lite
 
 > **Status:** Bahan Referensi / Kandidat Brainstorming  
-> **Konteks Terkait:** [PROJECT_CONTEXT.md](../PROJECT_CONTEXT.md) · [Offline-First Guardrails](../../.agents/rules/offline-first-pos-guardrails.md)
+> **Konteks Terkait:** [ROADMAP.md](../ROADMAP.md) · [DECISIONS.md](../DECISIONS.md) · [Offline-First Guardrails](../../.agents/rules/offline-first-pos-guardrails.md)
 
 ---
 

@@ -2,7 +2,7 @@
 
 Primary development guide for **redneck_pos**, a mobile-first, offline-first **F&B Point of Sale (POS)** application built with Flutter for UMKM (MSMEs).
 
-> Always read [docs/PROJECT_CONTEXT.md](./docs/PROJECT_CONTEXT.md) for product decisions, architecture baseline, and open scope items. Update its **Decision Log** whenever a new architectural or product decision is locked.
+> Always read [docs/ROADMAP.md](./docs/ROADMAP.md) at the start of a session for current progress, open scope, and the next checkpoint. Read/update [docs/DECISIONS.md](./docs/DECISIONS.md) on-demand whenever locking a new architectural/product decision or checking historical rationale, and keep [docs/ROADMAP.md](./docs/ROADMAP.md) updated as state changes.
 
 ## 1. Project Overview
 - **Package**: `redneck_pos`
