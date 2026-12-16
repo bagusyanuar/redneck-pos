@@ -4,32 +4,169 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:redneck_pos/core/theme/pos_tokens.dart';
 import 'package:redneck_pos/features/auth/presentation/providers/auth_providers.dart';
+import 'package:redneck_pos/features/catalog/domain/entities/menu_category.dart';
+import 'package:redneck_pos/features/catalog/domain/entities/menu_item.dart';
+import 'package:redneck_pos/features/catalog/domain/entities/modifier_group.dart';
+import 'package:redneck_pos/features/catalog/presentation/pages/menu_item_form_page.dart';
 import 'package:redneck_pos/features/catalog/presentation/pages/store_hub_page.dart';
+import 'package:redneck_pos/features/catalog/presentation/providers/cashier_cart_mock_provider.dart';
+import 'package:redneck_pos/features/catalog/presentation/providers/catalog_mock_providers.dart';
+import 'package:redneck_pos/features/catalog/presentation/widgets/cart_preview_sheet.dart';
 import 'package:redneck_pos/features/catalog/presentation/widgets/cashier_app_bar.dart';
-import 'package:redneck_pos/shared/widgets/r_badge.dart';
-import 'package:redneck_pos/shared/widgets/r_card.dart';
+import 'package:redneck_pos/features/catalog/presentation/widgets/cashier_menu_card.dart';
+import 'package:redneck_pos/features/catalog/presentation/widgets/cashier_quick_action_sheet.dart';
+import 'package:redneck_pos/features/catalog/presentation/widgets/menu_option_sheet.dart';
+import 'package:redneck_pos/shared/widgets/r_chip.dart';
 import 'package:redneck_pos/shared/widgets/r_empty_state.dart';
+import 'package:redneck_pos/shared/widgets/r_sticky_cart_bar.dart';
+import 'package:redneck_pos/shared/widgets/r_text_field.dart';
 import 'package:redneck_pos/shared/widgets/r_toast.dart';
 
-/// Primary post-PIN Full-Focus Register screen.
-///
-/// Currently renders the finalized top navbar ([CashierAppBar]) paired with
-/// an under-construction catalog body placeholder before populating the 2-column
-/// menu grid with mock data in the next layout step.
-class CashierCatalogPage extends ConsumerWidget {
+/// Primary post-PIN Full-Focus Register screen displaying searchable category
+/// chips, a 2-column Cashier Menu Grid (adaptive 3–4 columns on tablets),
+/// variant/modifier selection, long-press quick actions, and [RStickyCartBar].
+class CashierCatalogPage extends ConsumerStatefulWidget {
   const CashierCatalogPage({super.key});
 
-  void _openSettingsHub(BuildContext context) {
+  @override
+  ConsumerState<CashierCatalogPage> createState() => _CashierCatalogPageState();
+}
+
+class _CashierCatalogPageState extends ConsumerState<CashierCatalogPage> {
+  final TextEditingController _searchController = TextEditingController();
+  String _query = '';
+  String? _selectedCategoryId;
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  void _openSettingsHub() {
     Navigator.of(context)
         .push(MaterialPageRoute<void>(builder: (_) => const StoreHubPage()));
   }
 
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    final textTheme = theme.textTheme;
+  void _openAddFirstMenu() {
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => const MenuItemFormPage()));
+  }
 
+  void _showOpenBillPlaceholder() {
+    RToast.show(
+      context,
+      message: 'Fitur Open Bill lagi disiapin nih, bentar lagi hadir!',
+      tone: RToastTone.info,
+    );
+  }
+
+  void _showCheckoutPlaceholder() {
+    RToast.show(
+      context,
+      message: 'Fitur Checkout & Pembayaran lagi disiapin nih!',
+      tone: RToastTone.info,
+    );
+  }
+
+  List<ModifierGroup> _attachedModifiers(
+    MenuItem item,
+    Map<String, ModifierGroup> groupMap,
+  ) {
+    final result = <ModifierGroup>[
+      for (final id in item.modifierGroupIds)
+        if (groupMap[id] != null) groupMap[id]!,
+    ];
+    result.sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
+    return result;
+  }
+
+  Future<void> _openItemOptionSheet(
+    MenuItem item,
+    Map<String, ModifierGroup> groupMap,
+  ) async {
+    final attachedGroups = _attachedModifiers(item, groupMap);
+    final result = await MenuOptionSheet.show(
+      context: context,
+      item: item,
+      modifierGroups: attachedGroups,
+    );
+    if (result == null || !mounted) return;
+    ref
+        .read(cashierCartMockProvider.notifier)
+        .addItem(
+          item: item,
+          variant: result.variant,
+          modifiers: result.modifiers,
+          note: result.note,
+          quantity: result.quantity,
+        );
+  }
+
+  Future<void> _handleItemTap(
+    MenuItem item,
+    Map<String, ModifierGroup> groupMap,
+  ) async {
+    if (!item.isAvailable) {
+      RToast.show(
+        context,
+        message: '${item.name} lagi habis nih. Tahan kartu buat aktifin lagi.',
+        tone: RToastTone.warning,
+      );
+      return;
+    }
+
+    if (item.variants.isEmpty && item.modifierGroupIds.isEmpty) {
+      ref.read(cashierCartMockProvider.notifier).addItem(item: item);
+      return;
+    }
+
+    await _openItemOptionSheet(item, groupMap);
+  }
+
+  Future<void> _handleItemLongPress(
+    MenuItem item,
+    Map<String, ModifierGroup> groupMap,
+  ) async {
+    final action = await CashierQuickActionSheet.show(
+      context: context,
+      item: item,
+    );
+    if (action == null || !mounted) return;
+
+    switch (action) {
+      case CashierQuickAction.toggleAvailability:
+        final next = !item.isAvailable;
+        ref
+            .read(catalogMockProvider.notifier)
+            .toggleMenuAvailability(item.id, next);
+        RToast.show(
+          context,
+          message: next
+              ? 'Sip, ${item.name} siap dijual lagi!'
+              : 'Oke, ${item.name} ditandai habis dulu.',
+          tone: next ? RToastTone.success : RToastTone.warning,
+        );
+      case CashierQuickAction.addWithNote:
+        await _openItemOptionSheet(item, groupMap);
+      case CashierQuickAction.editMenu:
+        await Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => MenuItemFormPage(item: item)),
+        );
+    }
+  }
+
+  void _resetFilters() {
+    _searchController.clear();
+    setState(() {
+      _query = '';
+      _selectedCategoryId = null;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final session = ref.watch(
       activeLocalAccountProvider.select((async) => async.asData?.value),
     );
@@ -38,72 +175,291 @@ class CashierCatalogPage extends ConsumerWidget {
         ? '${session.outlet.name} • ${session.device.deviceCode}'
         : 'Outlet Utama • K1';
 
+    final catalog = ref.watch(
+      catalogMockProvider.select(
+        (s) => (
+          categories: s.categories,
+          items: s.items,
+          modifierGroups: s.modifierGroups,
+        ),
+      ),
+    );
+
+    final activeCategories =
+        catalog.categories.where((c) => c.isActive).toList()
+          ..sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
+    final categoryMap = <String, MenuCategory>{
+      for (final c in activeCategories) c.id: c,
+    };
+    final effectiveSelectedCategoryId =
+        categoryMap.containsKey(_selectedCategoryId)
+        ? _selectedCategoryId
+        : null;
+
+    final groupMap = <String, ModifierGroup>{
+      for (final g in catalog.modifierGroups) g.id: g,
+    };
+
+    final normalizedQuery = _query.trim().toLowerCase();
+    final filteredItems = catalog.items.where((item) {
+      if (!categoryMap.containsKey(item.categoryId)) {
+        return false;
+      }
+      if (effectiveSelectedCategoryId != null &&
+          item.categoryId != effectiveSelectedCategoryId) {
+        return false;
+      }
+      if (normalizedQuery.isNotEmpty &&
+          !item.name.toLowerCase().contains(normalizedQuery)) {
+        return false;
+      }
+      return true;
+    }).toList()..sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
+
+    final isCatalogEmpty = catalog.items.isEmpty;
+
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: CashierAppBar(
         storeName: storeName,
         outletLabel: outletLabel,
-        onOpenBillsTap: () {
-          RToast.show(
-            context,
-            message: 'Fitur Open Bill lagi disiapin nih, bentar lagi hadir!',
-            tone: RToastTone.info,
-          );
-        },
-        onSettingsTap: () => _openSettingsHub(context),
+        onOpenBillsTap: _showOpenBillPlaceholder,
+        onSettingsTap: _openSettingsHub,
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(PosTokens.screenPadding),
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 520),
-              child: Column(
-                children: [
-                  const SizedBox(height: 16),
-                  const RBadge(
-                    label: 'Under Construction',
-                    tone: RBadgeTone.warning,
-                    size: RBadgeSize.medium,
-                    showDot: true,
-                  ),
-                  const SizedBox(height: 8),
-                  REmptyState(
+        bottom: isCatalogEmpty,
+        child: isCatalogEmpty
+            ? Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(PosTokens.screenPadding),
+                  child: REmptyState(
                     icon: LucideIcons.utensils,
-                    title: 'Katalog Menu Lagi Disiapin',
-                    description: 'Top navbar kasir udah aktif tanpa Bottom Navigation. Nanti di sini bakal tampil kolom cari, filter kategori, dan grid menu 2 kolom.',
-                    actionLabel: 'Buka Menu & Pengaturan',
-                    onAction: () => _openSettingsHub(context),
+                    title: 'Belum Ada Menu Nih',
+                    description: 'Yuk, tambahin menu andalanmu dulu biar langsung bisa jualan di kasir!',
+                    actionLabel: 'Tambah Menu Pertama',
+                    onAction: _openAddFirstMenu,
                   ),
-                  const SizedBox(height: 8),
-                  RepaintBoundary(
-                    child: RCard(
-                      variant: RCardVariant.tonal,
-                      child: Row(
-                        children: [
-                          Icon(
-                            LucideIcons.info,
-                            size: 18,
-                            color: colorScheme.onSurfaceVariant,
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Text(
-                              'Gunakan tombol Bill di kanan atas untuk pratinjau shortcut Open Bill, atau ikon gerigi untuk membuka Hub Pengaturan, Tema, dan Kunci Kasir.',
-                              style: textTheme.bodySmall?.copyWith(
-                                color: colorScheme.onSurfaceVariant,
+                ),
+              )
+            : Column(
+                children: [
+                  _CashierFilterHeader(
+                    searchController: _searchController,
+                    query: _query,
+                    onQueryChanged: (value) => setState(() => _query = value),
+                    onClearSearch: () {
+                      _searchController.clear();
+                      setState(() => _query = '');
+                    },
+                    categories: activeCategories,
+                    selectedCategoryId: effectiveSelectedCategoryId,
+                    onCategorySelected: (id) =>
+                        setState(() => _selectedCategoryId = id),
+                  ),
+                  Expanded(
+                    child: filteredItems.isEmpty
+                        ? Center(
+                            child: Padding(
+                              padding: const EdgeInsets.all(
+                                PosTokens.screenPadding,
+                              ),
+                              child: REmptyState(
+                                icon: LucideIcons.searchX,
+                                title: 'Menu Nggak Ketemu Nih',
+                                description: 'Coba cek kata kunci atau pilih kategori lain ya.',
+                                actionLabel: 'Reset Filter',
+                                onAction: _resetFilters,
                               ),
                             ),
+                          )
+                        : _CashierMenuGrid(
+                            items: filteredItems,
+                            onItemTap: (item) => _handleItemTap(item, groupMap),
+                            onItemLongPress: (item) =>
+                                _handleItemLongPress(item, groupMap),
                           ),
-                        ],
-                      ),
+                  ),
+                  _CashierStickyCartSection(
+                    onSummaryTap: () => CartPreviewSheet.show(
+                      context: context,
+                      onSaveBill: _showOpenBillPlaceholder,
+                      onProceedCheckout: _showCheckoutPlaceholder,
                     ),
+                    onPayTap: _showCheckoutPlaceholder,
                   ),
                 ],
               ),
+      ),
+    );
+  }
+}
+
+class _CashierFilterHeader extends StatelessWidget {
+  const _CashierFilterHeader({
+    required this.searchController,
+    required this.query,
+    required this.onQueryChanged,
+    required this.onClearSearch,
+    required this.categories,
+    required this.selectedCategoryId,
+    required this.onCategorySelected,
+  });
+
+  final TextEditingController searchController;
+  final String query;
+  final ValueChanged<String> onQueryChanged;
+  final VoidCallback onClearSearch;
+  final List<MenuCategory> categories;
+  final String? selectedCategoryId;
+  final ValueChanged<String?> onCategorySelected;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        PosTokens.screenPadding,
+        12,
+        PosTokens.screenPadding,
+        6,
+      ),
+      child: Column(
+        children: [
+          RTextField(
+            key: const ValueKey('cashier_search_field'),
+            controller: searchController,
+            hint: 'Cari menu apa nih?',
+            size: RTextFieldSize.small,
+            variant: RTextFieldVariant.outlined,
+            prefixIcon: const Icon(LucideIcons.search),
+            suffixIcon: query.isNotEmpty
+                ? IconButton(
+                    tooltip: 'Bersihkan pencarian',
+                    onPressed: onClearSearch,
+                    icon: const Icon(LucideIcons.x, size: 16),
+                  )
+                : null,
+            onChanged: onQueryChanged,
+          ),
+          const SizedBox(height: 10),
+          SizedBox(
+            height: 32,
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              children: [
+                RChip(
+                  key: const ValueKey('cashier_category_chip_all'),
+                  label: 'Semua',
+                  size: RChipSize.compact,
+                  variant: RChipVariant.solid,
+                  selected: selectedCategoryId == null,
+                  onTap: () => onCategorySelected(null),
+                ),
+                const SizedBox(width: 8),
+                for (final category in categories) ...[
+                  RChip(
+                    key: ValueKey('cashier_category_chip_${category.id}'),
+                    label: category.name,
+                    size: RChipSize.compact,
+                    variant: RChipVariant.solid,
+                    selected: selectedCategoryId == category.id,
+                    onTap: () => onCategorySelected(category.id),
+                  ),
+                  const SizedBox(width: 8),
+                ],
+              ],
             ),
           ),
-        ),
+        ],
       ),
+    );
+  }
+}
+
+class _CashierMenuGrid extends StatelessWidget {
+  const _CashierMenuGrid({
+    required this.items,
+    required this.onItemTap,
+    required this.onItemLongPress,
+  });
+
+  final List<MenuItem> items;
+  final ValueChanged<MenuItem> onItemTap;
+  final ValueChanged<MenuItem> onItemLongPress;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final crossAxisCount = constraints.maxWidth >= 900
+            ? 4
+            : (constraints.maxWidth >= 600 ? 3 : 2);
+
+        return GridView.builder(
+          key: const ValueKey('cashier_menu_grid'),
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          padding: const EdgeInsets.fromLTRB(
+            PosTokens.screenPadding,
+            8,
+            PosTokens.screenPadding,
+            20,
+          ),
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: crossAxisCount,
+            mainAxisSpacing: 12,
+            crossAxisSpacing: 12,
+            mainAxisExtent: 214,
+          ),
+          itemCount: items.length,
+          itemBuilder: (context, index) {
+            final item = items[index];
+            return RepaintBoundary(
+              child: Consumer(
+                builder: (context, ref, _) {
+                  final cartQty = ref.watch(
+                    cashierCartMockProvider.select(
+                      (cart) => cart.quantityForMenuItem(item.id),
+                    ),
+                  );
+                  return CashierMenuCard(
+                    item: item,
+                    cartQuantity: cartQty,
+                    onTap: () => onItemTap(item),
+                    onLongPress: () => onItemLongPress(item),
+                  );
+                },
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+}
+
+class _CashierStickyCartSection extends ConsumerWidget {
+  const _CashierStickyCartSection({
+    required this.onSummaryTap,
+    required this.onPayTap,
+  });
+
+  final VoidCallback onSummaryTap;
+  final VoidCallback onPayTap;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final summary = ref.watch(
+      cashierCartMockProvider.select(
+        (cart) =>
+            (itemCount: cart.totalItemCount, totalAmount: cart.subtotalAmount),
+      ),
+    );
+
+    return RStickyCartBar(
+      key: const ValueKey('cashier_sticky_cart_bar'),
+      itemCount: summary.itemCount,
+      totalAmount: summary.totalAmount,
+      onSummaryTap: onSummaryTap,
+      onPrimaryPressed: onPayTap,
     );
   }
 }

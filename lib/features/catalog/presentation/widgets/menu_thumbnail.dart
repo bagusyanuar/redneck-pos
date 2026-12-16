@@ -24,7 +24,8 @@ class MenuThumbnail extends StatelessWidget {
   final double size;
   final double borderRadius;
 
-  String get _initials {
+  /// Extracts 1–2 uppercase initials from a menu [name] for monogram fallback.
+  static String initialsFor(String name) {
     final parts = name
         .trim()
         .split(RegExp(r'\s+'))
@@ -39,7 +40,8 @@ class MenuThumbnail extends StatelessWidget {
     return '${parts[0][0]}${parts[1][0]}'.toUpperCase();
   }
 
-  (Color bg, Color fg) _resolveColors(ColorScheme colorScheme, bool isDark) {
+  /// Resolves warm `(background, foreground)` surface colors for a [MenuMonogramTone].
+  static (Color bg, Color fg) colorsFor(MenuMonogramTone tone, bool isDark) {
     final accent = switch (tone) {
       MenuMonogramTone.terracotta =>
         isDark ? AppColors.brandPrimaryDark : AppColors.brandPrimary,
@@ -64,7 +66,7 @@ class MenuThumbnail extends StatelessWidget {
     final colorScheme = theme.colorScheme;
     final textTheme = theme.textTheme;
     final isDark = theme.brightness == Brightness.dark;
-    final (bg, fg) = _resolveColors(colorScheme, isDark);
+    final (bg, fg) = colorsFor(tone, isDark);
 
     return Opacity(
       opacity: isAvailable ? 1.0 : 0.55,
@@ -82,7 +84,7 @@ class MenuThumbnail extends StatelessWidget {
           alignment: Alignment.center,
           children: [
             Text(
-              _initials,
+              initialsFor(name),
               style: textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.w800,
                 letterSpacing: -0.4,
