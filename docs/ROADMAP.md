@@ -7,14 +7,14 @@
 
 ## 1. Current Stage
 - **Project:** `redneck_pos` — Mobile-first, offline-first **F&B POS** (Dine-in & Takeaway) for UMKM (`Lite / Pro / Enterprise`).
-- **Stage:** Phase 0 (Design System & UI Kit) & Phase 1 (Core + Auth Lite) verified; Phase 2 **Catalog Management** mock slice verified (`50/50` tests). Ready to complete Catalog Cashier Grid + Drift persistence and lock remaining MVP v1 PRDs.
+- **Stage:** Phase 0 (Design System & UI Kit) & Phase 1 (Core + Auth Lite) verified; Phase 2 **Catalog UI Mock Slice** (Cashier Grid, Option/Quick-Action/Cart Preview sheets & Back-Office Management) verified (`53/53` tests). Ready to wire Drift SQLite `CatalogLocalDataSource` and author Checkout/Inventory PRDs.
 
 ---
 
 ## 2. Implemented & Verified Baseline
 - **Phase 0 — UI Kit & Core:** `21` `R`-prefixed shared widgets (`lib/shared/widgets/` + `widgetbook/`), `Result`/`Failure`, `MockFlags`, `AppDatabase` (`Drift` + `sqlite_async`).
 - **Phase 1 — Auth Lite (`lib/features/auth/`, `lib/features/onboarding/`):** Splash/Onboarding routing, `local_anonymous` Store Setup, 6-Digit PIN Lock (PBKDF2-HMAC-SHA256 + persisted 5-attempt/30s cooldown), Recovery Key (`RDN-XXXX-XXXX` with auto-rotation).
-- **Phase 2 — Catalog Back-Office Mock Slice (`lib/features/catalog/`):** `CashierAppBar`, `CashierCatalogPage` shell, `StoreHubPage`, `CatalogManagementPage` (`Menu`, `Kategori` drag-and-drop, `Add-On`), `CategoryFormSheet`, `MenuItemFormPage`, `ModifierGroupFormPage`.
+- **Phase 2 — Catalog UI Mock Slice (`lib/features/catalog/`):** `CashierAppBar`, `CashierCatalogPage` (2-col grid, search/category chips, `MenuOptionSheet`, `CashierQuickActionSheet`, `CartPreviewSheet`, `RStickyCartBar`), `StoreHubPage`, `CatalogManagementPage` (`Menu`, `Kategori` drag-and-drop, `Add-On`), `CategoryFormSheet`, `MenuItemFormPage`, `ModifierGroupFormPage`.
 
 ---
 
@@ -36,5 +36,5 @@
 ---
 
 ## 4. Next Action Checkpoint
-- **Next Code Build ([catalog-prd.md](./PRD/catalog-prd.md)):** Implement `CashierCatalogPage` 2-column Cashier Grid + `MenuOptionSheet` + Long-press `QuickActionSheet`, then wire `CatalogLocalDataSource` (`Drift` tables + reactive `.watch()` streams + `MockFlags.catalog`).
+- **Next Code Build ([catalog-prd.md](./PRD/catalog-prd.md)):** Wire `CatalogLocalDataSource` (`Drift` SQLite tables + reactive `.watch()` streams + `MockFlags.catalog`) and migrate `CashierCatalogPage` / `CatalogManagementPage` off mock-only state.
 - **Next Brainstorming:** Start with Topic 1 (**Inventory (`stock_movements` Ledger)**) and record locked choices in [DECISIONS.md](./DECISIONS.md).
