@@ -23,8 +23,9 @@ import 'package:redneck_pos/shared/widgets/r_text_field.dart';
 import 'package:redneck_pos/shared/widgets/r_toast.dart';
 
 /// Primary post-PIN Full-Focus Register screen displaying searchable category
-/// chips, a 2-column Cashier Menu Grid (adaptive 3–4 columns on tablets),
-/// variant/modifier selection, long-press quick actions, and [RStickyCartBar].
+/// chips, a responsive horizontal Cashier Menu list/grid (1 column on mobile,
+/// adaptive 2–3 columns on tablets), variant/modifier selection, long-press
+/// quick actions, and [RStickyCartBar].
 class CashierCatalogPage extends ConsumerStatefulWidget {
   const CashierCatalogPage({super.key});
 
@@ -241,51 +242,62 @@ class _CashierCatalogPageState extends ConsumerState<CashierCatalogPage> {
                   ),
                 ),
               )
-            : Column(
+            : Stack(
                 children: [
-                  _CashierFilterHeader(
-                    searchController: _searchController,
-                    query: _query,
-                    onQueryChanged: (value) => setState(() => _query = value),
-                    onClearSearch: () {
-                      _searchController.clear();
-                      setState(() => _query = '');
-                    },
-                    categories: activeCategories,
-                    selectedCategoryId: effectiveSelectedCategoryId,
-                    onCategorySelected: (id) =>
-                        setState(() => _selectedCategoryId = id),
-                  ),
-                  Expanded(
-                    child: filteredItems.isEmpty
-                        ? Center(
-                            child: Padding(
-                              padding: const EdgeInsets.all(
-                                PosTokens.screenPadding,
+                  Column(
+                    children: [
+                      _CashierFilterHeader(
+                        searchController: _searchController,
+                        query: _query,
+                        onQueryChanged: (value) =>
+                            setState(() => _query = value),
+                        onClearSearch: () {
+                          _searchController.clear();
+                          setState(() => _query = '');
+                        },
+                        categories: activeCategories,
+                        selectedCategoryId: effectiveSelectedCategoryId,
+                        onCategorySelected: (id) =>
+                            setState(() => _selectedCategoryId = id),
+                      ),
+                      Expanded(
+                        child: filteredItems.isEmpty
+                            ? Center(
+                                child: Padding(
+                                  padding: const EdgeInsets.all(
+                                    PosTokens.screenPadding,
+                                  ),
+                                  child: REmptyState(
+                                    icon: LucideIcons.searchX,
+                                    title: 'Menu Nggak Ketemu Nih',
+                                    description: 'Coba cek kata kunci atau pilih kategori lain ya.',
+                                    actionLabel: 'Reset Filter',
+                                    onAction: _resetFilters,
+                                  ),
+                                ),
+                              )
+                            : _CashierMenuGrid(
+                                items: filteredItems,
+                                onItemTap: (item) =>
+                                    _handleItemTap(item, groupMap),
+                                onItemLongPress: (item) =>
+                                    _handleItemLongPress(item, groupMap),
                               ),
-                              child: REmptyState(
-                                icon: LucideIcons.searchX,
-                                title: 'Menu Nggak Ketemu Nih',
-                                description: 'Coba cek kata kunci atau pilih kategori lain ya.',
-                                actionLabel: 'Reset Filter',
-                                onAction: _resetFilters,
-                              ),
-                            ),
-                          )
-                        : _CashierMenuGrid(
-                            items: filteredItems,
-                            onItemTap: (item) => _handleItemTap(item, groupMap),
-                            onItemLongPress: (item) =>
-                                _handleItemLongPress(item, groupMap),
-                          ),
+                      ),
+                    ],
                   ),
-                  _CashierStickyCartSection(
-                    onSummaryTap: () => CartPreviewSheet.show(
-                      context: context,
-                      onSaveBill: _showOpenBillPlaceholder,
-                      onProceedCheckout: _showCheckoutPlaceholder,
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    child: _CashierStickyCartSection(
+                      onSummaryTap: () => CartPreviewSheet.show(
+                        context: context,
+                        onSaveBill: _showOpenBillPlaceholder,
+                        onProceedCheckout: _showCheckoutPlaceholder,
+                      ),
+                      onPayTap: _showCheckoutPlaceholder,
                     ),
-                    onPayTap: _showCheckoutPlaceholder,
                   ),
                 ],
               ),
@@ -375,7 +387,7 @@ class _CashierFilterHeader extends StatelessWidget {
   }
 }
 
-class _CashierMenuGrid extends StatelessWidget {
+class _CashierMenuGrid extends ConsumerWidget {
   const _CashierMenuGrid({
     required this.items,
     required this.onItemTap,
@@ -387,27 +399,37 @@ class _CashierMenuGrid extends StatelessWidget {
   final ValueChanged<MenuItem> onItemLongPress;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final textScale = MediaQuery.textScalerOf(context)
+        .scale(1.0)
+        .clamp(1.0, 1.4);
+    final cardExtent = 108.0 + ((textScale - 1.0) * 44.0);
+    final hasCartItems = ref.watch(
+      cashierCartMockProvider.select((cart) => cart.totalItemCount > 0),
+    );
+    final bottomSafe = MediaQuery.paddingOf(context).bottom;
+    final bottomPadding = bottomSafe + (hasCartItems ? 96.0 : 20.0);
+
     return LayoutBuilder(
       builder: (context, constraints) {
-        final crossAxisCount = constraints.maxWidth >= 900
-            ? 4
-            : (constraints.maxWidth >= 600 ? 3 : 2);
+        final crossAxisCount = constraints.maxWidth >= 960
+            ? 3
+            : (constraints.maxWidth >= 600 ? 2 : 1);
 
         return GridView.builder(
           key: const ValueKey('cashier_menu_grid'),
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-          padding: const EdgeInsets.fromLTRB(
+          padding: EdgeInsets.fromLTRB(
             PosTokens.screenPadding,
             8,
             PosTokens.screenPadding,
-            20,
+            bottomPadding,
           ),
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: crossAxisCount,
-            mainAxisSpacing: 12,
+            mainAxisSpacing: 10,
             crossAxisSpacing: 12,
-            mainAxisExtent: 214,
+            mainAxisExtent: cardExtent,
           ),
           itemCount: items.length,
           itemBuilder: (context, index) {
@@ -454,12 +476,29 @@ class _CashierStickyCartSection extends ConsumerWidget {
       ),
     );
 
-    return RStickyCartBar(
-      key: const ValueKey('cashier_sticky_cart_bar'),
-      itemCount: summary.itemCount,
-      totalAmount: summary.totalAmount,
-      onSummaryTap: onSummaryTap,
-      onPrimaryPressed: onPayTap,
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 220),
+      switchInCurve: Curves.easeOutCubic,
+      switchOutCurve: Curves.easeInCubic,
+      transitionBuilder: (child, animation) => FadeTransition(
+        opacity: animation,
+        child: SlideTransition(
+          position: Tween<Offset>(
+            begin: const Offset(0, 0.35),
+            end: Offset.zero,
+          ).animate(animation),
+          child: child,
+        ),
+      ),
+      child: summary.itemCount == 0
+          ? const SizedBox.shrink()
+          : RStickyCartBar(
+              key: const ValueKey('cashier_sticky_cart_bar'),
+              itemCount: summary.itemCount,
+              totalAmount: summary.totalAmount,
+              onSummaryTap: onSummaryTap,
+              onPrimaryPressed: onPayTap,
+            ),
     );
   }
 }

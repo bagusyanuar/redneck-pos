@@ -6,10 +6,11 @@ import 'package:redneck_pos/core/theme/pos_tokens.dart';
 import 'package:redneck_pos/shared/widgets/r_button.dart';
 import 'package:redneck_pos/shared/widgets/r_money_text.dart';
 
-/// Mobile-first sticky bottom cart bar for one-handed smartphone checkout.
+/// Mobile-first floating pill cart bar for one-handed smartphone checkout.
 ///
 /// Displays total item count, [RMoneyText] grand total, an optional secondary
-/// action (e.g. "Simpan Bill"), and a primary CTA (e.g. "Bayar").
+/// action (e.g. "Simpan Bill"), and a primary CTA (e.g. "Bayar") inside a
+/// high-contrast Espresso Charcoal capsule.
 class RStickyCartBar extends StatelessWidget {
   const RStickyCartBar({
     required this.itemCount,
@@ -39,137 +40,160 @@ class RStickyCartBar extends StatelessWidget {
     final textTheme = theme.textTheme;
     final isDark = theme.brightness == Brightness.dark;
     final hasItems = itemCount > 0;
-    const topRadius = BorderRadius.vertical(
-      top: Radius.circular(PosTokens.cardRadius),
-    );
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: topRadius,
-        boxShadow: isDark
-            ? [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.32),
-                  blurRadius: 16,
-                  offset: const Offset(0, -4),
-                ),
-              ]
-            : [
-                BoxShadow(
-                  color: AppColors.espressoCharcoal.withValues(alpha: 0.08),
-                  blurRadius: 16,
-                  offset: const Offset(0, -4),
-                ),
-                BoxShadow(
-                  color: AppColors.espressoCharcoal.withValues(alpha: 0.03),
-                  blurRadius: 4,
-                  offset: const Offset(0, -1),
-                ),
-              ],
+    final pillBg = isDark
+        ? colorScheme.surfaceContainerHighest
+        : AppColors.espressoCharcoal;
+    final pillFg = isDark ? colorScheme.onSurface : Colors.white;
+    final pillSubtleFg = isDark
+        ? colorScheme.onSurfaceVariant
+        : Colors.white.withValues(alpha: 0.72);
+    final pillBadgeBg = isDark
+        ? colorScheme.surfaceContainerLow
+        : Colors.white.withValues(alpha: 0.12);
+    final pillBorder = isDark
+        ? BorderSide(color: colorScheme.outlineVariant.withValues(alpha: 0.45))
+        : BorderSide.none;
+    final pillRadius = BorderRadius.circular(PosTokens.pillRadius);
+
+    return SafeArea(
+      top: false,
+      minimum: const EdgeInsets.fromLTRB(
+        PosTokens.screenPadding,
+        0,
+        PosTokens.screenPadding,
+        12,
       ),
-      child: Material(
-        color: isDark
-            ? colorScheme.surfaceContainerLow
-            : colorScheme.surfaceContainerLowest,
-        elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: topRadius,
-          side: isDark
-              ? BorderSide(
-                  color: colorScheme.outlineVariant.withValues(alpha: 0.18),
-                )
-              : BorderSide.none,
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: SafeArea(
-          top: false,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(
-              PosTokens.screenPadding,
-              12,
-              PosTokens.screenPadding,
-              12,
+      child: Center(
+        heightFactor: 1,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 480),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              borderRadius: pillRadius,
+              boxShadow: isDark
+                  ? [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.42),
+                        blurRadius: 22,
+                        offset: const Offset(0, 8),
+                      ),
+                    ]
+                  : [
+                      BoxShadow(
+                        color: AppColors.espressoCharcoal.withValues(
+                          alpha: 0.22,
+                        ),
+                        blurRadius: 24,
+                        offset: const Offset(0, 8),
+                      ),
+                      BoxShadow(
+                        color: AppColors.espressoCharcoal.withValues(
+                          alpha: 0.08,
+                        ),
+                        blurRadius: 6,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
             ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: InkWell(
-                    onTap: hasItems ? onSummaryTap : null,
-                    borderRadius: BorderRadius.circular(
-                      PosTokens.controlRadiusMedium,
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 4),
-                      child: Row(
-                        children: [
-                          Container(
-                            width: 40,
-                            height: 40,
-                            decoration: BoxDecoration(
-                              color: hasItems
-                                  ? colorScheme.primaryContainer
-                                  : colorScheme.surfaceContainerLow,
-                              borderRadius: BorderRadius.circular(
-                                PosTokens.controlRadiusMedium,
+            child: Material(
+              color: pillBg,
+              elevation: 0,
+              shape: RoundedRectangleBorder(
+                borderRadius: pillRadius,
+                side: pillBorder,
+              ),
+              clipBehavior: Clip.antiAlias,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(10, 6, 6, 6),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: InkWell(
+                        onTap: hasItems ? onSummaryTap : null,
+                        borderRadius: pillRadius,
+                        child: Padding(
+                          padding: const EdgeInsets.only(right: 6),
+                          child: Row(
+                            children: [
+                              Container(
+                                width: 40,
+                                height: 40,
+                                decoration: BoxDecoration(
+                                  color: pillBadgeBg,
+                                  shape: BoxShape.circle,
+                                ),
+                                child: Icon(
+                                  LucideIcons.shoppingBag,
+                                  size: 18,
+                                  color: hasItems
+                                      ? pillFg
+                                      : pillFg.withValues(alpha: 0.45),
+                                ),
                               ),
-                            ),
-                            child: Icon(
-                              LucideIcons.shoppingBag,
-                              size: 18,
-                              color: hasItems
-                                  ? colorScheme.onPrimaryContainer
-                                  : colorScheme.onSurfaceVariant,
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  '$itemCount item',
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: textTheme.labelMedium?.copyWith(
-                                    color: colorScheme.onSurfaceVariant,
-                                  ),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      '$itemCount item',
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: textTheme.labelSmall?.copyWith(
+                                        color: pillSubtleFg,
+                                        fontWeight: FontWeight.w500,
+                                        height: 1.15,
+                                      ),
+                                    ),
+                                    RMoneyText(
+                                      totalAmount,
+                                      style: textTheme.titleSmall?.copyWith(
+                                        fontWeight: FontWeight.w800,
+                                        color: pillFg,
+                                        height: 1.2,
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                                RMoneyText(
-                                  totalAmount,
-                                  style: textTheme.titleMedium?.copyWith(
-                                    fontWeight: FontWeight.w700,
-                                    color: colorScheme.onSurface,
-                                  ),
-                                ),
-                              ],
-                            ),
+                              ),
+                            ],
                           ),
-                        ],
+                        ),
                       ),
                     ),
-                  ),
+                    if (secondaryLabel != null &&
+                        onSecondaryPressed != null) ...[
+                      const SizedBox(width: 6),
+                      RButton(
+                        label: secondaryLabel,
+                        variant: RButtonVariant.outlined,
+                        isFullWidth: false,
+                        borderRadius: PosTokens.pillRadius,
+                        disabled: !hasItems,
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: pillFg,
+                          side: BorderSide(
+                            color: pillFg.withValues(alpha: 0.28),
+                          ),
+                        ),
+                        onPressed: onSecondaryPressed,
+                      ),
+                    ],
+                    const SizedBox(width: 6),
+                    RButton(
+                      label: primaryLabel,
+                      variant: RButtonVariant.primary,
+                      isFullWidth: false,
+                      borderRadius: PosTokens.pillRadius,
+                      isLoading: isLoading,
+                      disabled: !hasItems,
+                      onPressed: onPrimaryPressed,
+                    ),
+                  ],
                 ),
-                if (secondaryLabel != null && onSecondaryPressed != null) ...[
-                  const SizedBox(width: 8),
-                  RButton(
-                    label: secondaryLabel,
-                    variant: RButtonVariant.outlined,
-                    isFullWidth: false,
-                    disabled: !hasItems,
-                    onPressed: onSecondaryPressed,
-                  ),
-                ],
-                const SizedBox(width: 8),
-                RButton(
-                  label: primaryLabel,
-                  variant: RButtonVariant.primary,
-                  isFullWidth: false,
-                  isLoading: isLoading,
-                  disabled: !hasItems,
-                  onPressed: onPrimaryPressed,
-                ),
-              ],
+              ),
             ),
           ),
         ),

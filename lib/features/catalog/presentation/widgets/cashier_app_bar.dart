@@ -39,113 +39,108 @@ class CashierAppBar extends StatelessWidget implements PreferredSizeWidget {
       color: colorScheme.surface,
       child: SafeArea(
         bottom: false,
-        child: Container(
+        child: SizedBox(
           height: preferredSize.height,
-          padding: const EdgeInsets.fromLTRB(
-            PosTokens.screenPadding,
-            6,
-            PosTokens.screenPadding * 0.75,
-            6,
-          ),
-          decoration: BoxDecoration(
-            border: Border(
-              bottom: BorderSide(
-                color: colorScheme.outlineVariant.withValues(alpha: 0.45),
-              ),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(
+              PosTokens.screenPadding,
+              6,
+              PosTokens.screenPadding * 0.75,
+              6,
             ),
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: colorScheme.secondary,
-                  borderRadius: BorderRadius.circular(12),
+            child: Row(
+              children: [
+                Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: colorScheme.secondary,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Icon(
+                    LucideIcons.utensils,
+                    size: 18,
+                    color: colorScheme.onSecondary,
+                  ),
                 ),
-                child: Icon(
-                  LucideIcons.utensils,
-                  size: 18,
-                  color: colorScheme.onSecondary,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      storeName,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: -0.3,
-                        color: colorScheme.onSurface,
-                      ),
-                    ),
-                    const SizedBox(height: 1),
-                    Row(
-                      children: [
-                        Container(
-                          width: 7,
-                          height: 7,
-                          decoration: BoxDecoration(
-                            color: localAccent,
-                            shape: BoxShape.circle,
-                          ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        storeName,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: -0.3,
+                          color: colorScheme.onSurface,
                         ),
-                        const SizedBox(width: 6),
-                        Flexible(
-                          child: Text(
-                            outletLabel,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: textTheme.labelSmall?.copyWith(
-                              color: colorScheme.onSurfaceVariant,
-                              fontWeight: FontWeight.w600,
+                      ),
+                      const SizedBox(height: 1),
+                      Row(
+                        children: [
+                          Container(
+                            width: 7,
+                            height: 7,
+                            decoration: BoxDecoration(
+                              color: localAccent,
+                              shape: BoxShape.circle,
                             ),
                           ),
-                        ),
-                      ],
-                    ),
-                  ],
+                          const SizedBox(width: 6),
+                          Flexible(
+                            child: Text(
+                              outletLabel,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: textTheme.labelSmall?.copyWith(
+                                color: colorScheme.onSurfaceVariant,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(width: 8),
-              _OpenBillAction(count: openBillCount, onTap: onOpenBillsTap),
-              const SizedBox(width: 4),
-              Tooltip(
-                message: 'Menu & Pengaturan',
-                child: InkWell(
-                  key: const ValueKey('cashier_settings_button'),
-                  onTap: onSettingsTap,
-                  borderRadius: BorderRadius.circular(12),
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(
-                      minWidth: PosTokens.minTouchTarget,
-                      minHeight: PosTokens.minTouchTarget,
-                    ),
-                    child: Center(
-                      child: Container(
-                        width: 40,
-                        height: 40,
-                        decoration: BoxDecoration(
-                          color: colorScheme.surfaceContainerLow,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Icon(
-                          LucideIcons.settings,
-                          size: 20,
-                          color: colorScheme.onSurface,
+                const SizedBox(width: 8),
+                _OpenBillAction(count: openBillCount, onTap: onOpenBillsTap),
+                const SizedBox(width: 4),
+                Tooltip(
+                  message: 'Menu & Pengaturan',
+                  child: InkWell(
+                    key: const ValueKey('cashier_settings_button'),
+                    onTap: onSettingsTap,
+                    borderRadius: BorderRadius.circular(12),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        minWidth: PosTokens.minTouchTarget,
+                        minHeight: PosTokens.minTouchTarget,
+                      ),
+                      child: Center(
+                        child: Container(
+                          width: 40,
+                          height: 40,
+                          decoration: BoxDecoration(
+                            color: colorScheme.surfaceContainerLow,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Icon(
+                            LucideIcons.settings,
+                            size: 20,
+                            color: colorScheme.onSurface,
+                          ),
                         ),
                       ),
                     ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

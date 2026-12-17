@@ -1,16 +1,16 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:redneck_pos/core/constants/app_assets.dart';
 import 'package:redneck_pos/core/theme/pos_tokens.dart';
 import 'package:redneck_pos/features/catalog/domain/entities/menu_item.dart';
-import 'package:redneck_pos/features/catalog/presentation/widgets/menu_thumbnail.dart';
 import 'package:redneck_pos/shared/widgets/r_badge.dart';
 import 'package:redneck_pos/shared/widgets/r_card.dart';
 import 'package:redneck_pos/shared/widgets/r_money_text.dart';
 
-/// 2-column Cashier Grid card with a prominent top visual banner (photo slot
-/// or warm centered monogram fallback), cart/sold-out overlay badge, and
-/// tabular price footer.
+/// Compact horizontal cashier menu card with a left square photo/placeholder
+/// slot, concise item metadata, tabular price, and high-contrast circular
+/// quick-add / cart-quantity indicator on the bottom-right.
 class CashierMenuCard extends StatelessWidget {
   const CashierMenuCard({
     required this.item,
@@ -25,13 +25,35 @@ class CashierMenuCard extends StatelessWidget {
   final VoidCallback onTap;
   final VoidCallback onLongPress;
 
+  String? _resolveSubtitle() {
+    if (item.variants.isNotEmpty && item.modifierGroupIds.isNotEmpty) {
+      return '${item.variants.length} varian • Add-on';
+    }
+    if (item.variants.isNotEmpty) {
+      return item.variants.map((v) => v.name).join(' / ');
+    }
+    if (item.modifierGroupIds.isNotEmpty) {
+      return 'Pilihan add-on';
+    }
+    final description = item.description?.trim();
+    if (description != null && description.isNotEmpty) {
+      return description;
+    }
+    return null;
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final textTheme = theme.textTheme;
+    final textScale = MediaQuery.textScalerOf(context)
+        .scale(1.0)
+        .clamp(1.0, 1.4);
+    final contentHeight = 88.0 + ((textScale - 1.0) * 44.0);
     final isInCart = cartQuantity > 0 && item.isAvailable;
     final hasPriceRange = item.hasVariants && item.minPrice != item.maxPrice;
+    final subtitle = _resolveSubtitle();
 
     return RCard(
       variant: isInCart ? RCardVariant.outlined : RCardVariant.elevated,
@@ -44,66 +66,98 @@ class CashierMenuCard extends StatelessWidget {
         onTap: onTap,
         onLongPress: onLongPress,
         borderRadius: BorderRadius.circular(PosTokens.cardRadius),
-        child: SizedBox(
-          height: 210,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              _CardHeroBanner(
-                item: item,
-                isInCart: isInCart,
-                cartQuantity: cartQuantity,
-              ),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 9, 12, 10),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(10, 10, 12, 10),
+          child: SizedBox(
+            height: contentHeight,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: _CardThumbnail(isAvailable: item.isAvailable),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        item.name,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          height: 1.18,
-                          color: item.isAvailable
-                              ? colorScheme.onSurface
-                              : colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                      const Spacer(),
-                      Row(
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
                         children: [
-                          if (hasPriceRange)
-                            Padding(
-                              padding: const EdgeInsets.only(right: 4),
-                              child: Text(
-                                'Mulai',
-                                style: textTheme.labelSmall?.copyWith(
-                                  color: colorScheme.onSurfaceVariant,
+                          Text(
+                            item.name,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: textTheme.titleSmall?.copyWith(
+                              fontWeight: FontWeight.w700,
+                              height: 1.18,
+                              color: item.isAvailable
+                                  ? colorScheme.onSurface
+                                  : colorScheme.onSurfaceVariant,
+                            ),
+                          ),
+                          if (subtitle != null) ...[
+                            const SizedBox(height: 3),
+                            Text(
+                              subtitle,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: textTheme.labelSmall?.copyWith(
+                                color: colorScheme.onSurfaceVariant,
+                                height: 1.2,
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Expanded(
+                            child: Row(
+                              children: [
+                                if (hasPriceRange)
+                                  Padding(
+                                    padding: const EdgeInsets.only(right: 4),
+                                    child: Text(
+                                      'Mulai',
+                                      style: textTheme.labelSmall?.copyWith(
+                                        color: colorScheme.onSurfaceVariant,
+                                      ),
+                                    ),
+                                  ),
+                                Flexible(
+                                  child: RMoneyText(
+                                    item.minPrice,
+                                    style: textTheme.titleSmall?.copyWith(
+                                      height: 1.15,
+                                      fontWeight: FontWeight.w800,
+                                      color: item.isAvailable
+                                          ? colorScheme.primary
+                                          : colorScheme.onSurfaceVariant,
+                                    ),
+                                  ),
                                 ),
-                              ),
+                              ],
                             ),
-                          Flexible(
-                            child: RMoneyText(
-                              item.minPrice,
-                              style: textTheme.titleSmall?.copyWith(
-                                height: 1.15,
-                                fontWeight: FontWeight.w800,
-                                color: item.isAvailable
-                                    ? colorScheme.primary
-                                    : colorScheme.onSurfaceVariant,
-                              ),
-                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          _CardActionBadge(
+                            key: ValueKey('cashier_card_action_${item.id}'),
+                            isAvailable: item.isAvailable,
+                            isInCart: isInCart,
+                            cartQuantity: cartQuantity,
                           ),
                         ],
                       ),
                     ],
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -111,14 +165,55 @@ class CashierMenuCard extends StatelessWidget {
   }
 }
 
-class _CardHeroBanner extends StatelessWidget {
-  const _CardHeroBanner({
-    required this.item,
+class _CardThumbnail extends StatelessWidget {
+  const _CardThumbnail({required this.isAvailable});
+
+  final bool isAvailable;
+
+  static const double _size = 88;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return Opacity(
+      opacity: isAvailable ? 1.0 : 0.48,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(PosTokens.controlRadiusLarge),
+        child: Container(
+          width: _size,
+          height: _size,
+          color: colorScheme.surfaceContainerLow,
+          child: Image.asset(
+            AppAssets.menuPlaceholder,
+            width: _size,
+            height: _size,
+            fit: BoxFit.cover,
+            cacheWidth: 176,
+            cacheHeight: 176,
+            errorBuilder: (_, _, _) => Center(
+              child: Icon(
+                LucideIcons.utensilsCrossed,
+                size: 24,
+                color: colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CardActionBadge extends StatelessWidget {
+  const _CardActionBadge({
+    required this.isAvailable,
     required this.isInCart,
     required this.cartQuantity,
+    super.key,
   });
 
-  final MenuItem item;
+  final bool isAvailable;
   final bool isInCart;
   final int cartQuantity;
 
@@ -127,98 +222,49 @@ class _CardHeroBanner extends StatelessWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final textTheme = theme.textTheme;
-    final isDark = theme.brightness == Brightness.dark;
-    final (bg, fg) = MenuThumbnail.colorsFor(item.monogramTone, isDark);
 
-    return SizedBox(
-      height: 136,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          Opacity(
-            opacity: item.isAvailable ? 1.0 : 0.55,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    bg,
-                    fg.withValues(alpha: isDark ? 0.28 : 0.20),
-                  ],
-                ),
-                border: Border(
-                  bottom: BorderSide(
-                    color: colorScheme.outlineVariant.withValues(
-                      alpha: isDark ? 0.20 : 0.30,
-                    ),
-                  ),
-                ),
-              ),
-              child: Center(
-                child: item.hasMockPhoto
-                    ? Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Container(
-                            width: 40,
-                            height: 40,
-                            decoration: BoxDecoration(
-                              color:
-                                  (isDark
-                                          ? colorScheme.surfaceContainerHighest
-                                          : colorScheme.surfaceContainerLowest)
-                                      .withValues(alpha: 0.85),
-                              shape: BoxShape.circle,
-                            ),
-                            child: Icon(
-                              LucideIcons.camera,
-                              size: 18,
-                              color: fg,
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            MenuThumbnail.initialsFor(item.name),
-                            style: textTheme.labelSmall?.copyWith(
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: 0.8,
-                              color: fg,
-                            ),
-                          ),
-                        ],
-                      )
-                    : Text(
-                        MenuThumbnail.initialsFor(item.name),
-                        style: textTheme.headlineSmall?.copyWith(
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: -0.5,
-                          color: fg,
-                        ),
-                      ),
-              ),
+    if (!isAvailable) {
+      return const RBadge(
+        label: 'Habis',
+        tone: RBadgeTone.error,
+        variant: RBadgeVariant.tonal,
+        size: RBadgeSize.small,
+      );
+    }
+
+    if (isInCart) {
+      return Container(
+        width: 36,
+        height: 36,
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        decoration: BoxDecoration(
+          color: colorScheme.primary,
+          shape: BoxShape.circle,
+        ),
+        alignment: Alignment.center,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            '${cartQuantity}x',
+            style: textTheme.labelMedium?.copyWith(
+              color: colorScheme.onPrimary,
+              fontWeight: FontWeight.w800,
+              fontFeatures: const [FontFeature.tabularFigures()],
             ),
           ),
-          if (!item.isAvailable || isInCart)
-            Positioned(
-              top: 8,
-              right: 8,
-              child: !item.isAvailable
-                  ? const RBadge(
-                      label: 'Habis',
-                      tone: RBadgeTone.error,
-                      variant: RBadgeVariant.solid,
-                      size: RBadgeSize.small,
-                    )
-                  : RBadge(
-                      label: '${cartQuantity}x',
-                      tone: RBadgeTone.primary,
-                      variant: RBadgeVariant.solid,
-                      size: RBadgeSize.small,
-                    ),
-            ),
-        ],
+        ),
+      );
+    }
+
+    return Container(
+      width: 36,
+      height: 36,
+      decoration: BoxDecoration(
+        color: colorScheme.onSurface,
+        shape: BoxShape.circle,
       ),
+      alignment: Alignment.center,
+      child: Icon(LucideIcons.plus, size: 18, color: colorScheme.surface),
     );
   }
 }

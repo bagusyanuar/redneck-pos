@@ -225,11 +225,12 @@ class _CatalogMenuTabSectionState extends ConsumerState<CatalogMenuTabSection> {
               : ListView.separated(
                   keyboardDismissBehavior:
                       ScrollViewKeyboardDismissBehavior.onDrag,
-                  padding: const EdgeInsets.fromLTRB(
+                  padding: EdgeInsets.fromLTRB(
                     PosTokens.screenPadding,
                     4,
                     PosTokens.screenPadding,
-                    PosTokens.screenPadding * 2,
+                    PosTokens.screenPadding * 2 +
+                        MediaQuery.paddingOf(context).bottom,
                   ),
                   itemCount: filteredItems.length,
                   separatorBuilder: (_, _) => const SizedBox(height: 10),

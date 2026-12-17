@@ -198,6 +198,12 @@ void main() {
         await tester.pumpWidget(_buildTestApp(source));
         await tester.pumpAndSettle();
 
+        // Floating cart bar stays hidden while cart is empty.
+        expect(
+          find.byKey(const ValueKey('cashier_sticky_cart_bar')),
+          findsNothing,
+        );
+
         // Plain item (Croissant Butter, Rp 18.000) adds directly in 1 tap.
         final gridScrollable = find.descendant(
           of: find.byKey(const ValueKey('cashier_menu_grid')),
@@ -211,12 +217,22 @@ void main() {
           120,
           scrollable: gridScrollable,
         );
+        await tester.ensureVisible(plainCard);
+        await tester.pumpAndSettle();
         await tester.tap(plainCard);
         await tester.pumpAndSettle();
 
         expect(find.text('1x'), findsOneWidget);
         expect(find.text('1 item'), findsOneWidget);
         expect(find.text('Rp 18.000'), findsWidgets);
+
+        final pillMaterial = find.descendant(
+          of: find.byKey(const ValueKey('cashier_sticky_cart_bar')),
+          matching: find.byType(Material),
+        );
+        final pillRect = tester.getRect(pillMaterial.first);
+        expect(pillRect.left, greaterThan(0));
+        expect(pillRect.right, lessThan(390));
 
         // Item with variants + add-ons (Kopi Susu Gula Aren) opens MenuOptionSheet.
         final coffeeCard = find.byKey(
@@ -227,6 +243,8 @@ void main() {
           -120,
           scrollable: gridScrollable,
         );
+        await tester.ensureVisible(coffeeCard);
+        await tester.pumpAndSettle();
         await tester.tap(coffeeCard);
         await tester.pumpAndSettle();
 
@@ -267,8 +285,10 @@ void main() {
         await tester.tap(find.text('Kosongkan').last);
         await tester.pumpAndSettle();
 
-        expect(find.text('0 item'), findsOneWidget);
-        expect(find.text('Rp 0'), findsOneWidget);
+        expect(
+          find.byKey(const ValueKey('cashier_sticky_cart_bar')),
+          findsNothing,
+        );
         await tester.pump(const Duration(seconds: 4));
       },
     );
@@ -300,6 +320,8 @@ void main() {
           120,
           scrollable: gridScrollable,
         );
+        await tester.ensureVisible(dimsumCard);
+        await tester.pumpAndSettle();
         await tester.tap(dimsumCard);
         await tester.pump();
         expect(
@@ -365,6 +387,57 @@ void main() {
         await tester.tap(find.text('Tambah Menu Pertama'));
         await tester.pumpAndSettle();
         expect(find.byType(MenuItemFormPage), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'renders 1-column horizontal cards on mobile and adaptive 2-column cards on tablet',
+      (tester) async {
+        final source = _seededSource();
+        addTearDown(source.dispose);
+
+        // Mobile portrait (390x844) -> 1 column stacked vertically.
+        tester.view.physicalSize = const Size(390, 844);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        await tester.pumpWidget(_buildTestApp(source));
+        await tester.pumpAndSettle();
+
+        final mobileCard1 = tester.getRect(
+          find.byKey(const ValueKey('cashier_menu_card_menu-1')),
+        );
+        final mobileCard2 = tester.getRect(
+          find.byKey(const ValueKey('cashier_menu_card_menu-2')),
+        );
+        expect(mobileCard1.left, equals(mobileCard2.left));
+        expect(mobileCard2.top, greaterThan(mobileCard1.bottom));
+        expect(find.byType(Image), findsWidgets);
+
+        final thumbRect = tester.getRect(
+          find.descendant(
+            of: find.byKey(const ValueKey('cashier_menu_card_menu-1')),
+            matching: find.byType(Image),
+          ),
+        );
+        final actionRect = tester.getRect(
+          find.byKey(const ValueKey('cashier_card_action_menu-1')),
+        );
+        expect(actionRect.bottom, equals(thumbRect.bottom));
+
+        // Tablet (800x1024) -> 2 columns side-by-side.
+        tester.view.physicalSize = const Size(800, 1024);
+        await tester.pumpAndSettle();
+
+        final tabletCard1 = tester.getRect(
+          find.byKey(const ValueKey('cashier_menu_card_menu-1')),
+        );
+        final tabletCard2 = tester.getRect(
+          find.byKey(const ValueKey('cashier_menu_card_menu-2')),
+        );
+        expect(tabletCard1.top, equals(tabletCard2.top));
+        expect(tabletCard2.left, greaterThan(tabletCard1.right));
       },
     );
   });

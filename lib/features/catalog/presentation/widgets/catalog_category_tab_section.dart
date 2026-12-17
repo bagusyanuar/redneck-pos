@@ -73,7 +73,8 @@ class CatalogCategoryTabSection extends ConsumerWidget {
               PosTokens.screenPadding,
               showHint ? 8 : 12,
               PosTokens.screenPadding,
-              PosTokens.screenPadding * 2,
+              PosTokens.screenPadding * 2 +
+                  MediaQuery.paddingOf(context).bottom,
             ),
             itemCount: categories.length,
             onReorderStart: (_) => HapticFeedback.mediumImpact(),
