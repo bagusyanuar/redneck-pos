@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -6,6 +7,24 @@ import 'package:redneck_pos/core/theme/app_colors.dart';
 /// Material 3 theme configuration for Light and Dark modes using
 /// **Outfit** (headings) + **Inter** (UI & tabular numeric figures).
 abstract final class AppTheme {
+  /// Returns an edge-to-edge [SystemUiOverlayStyle] whose status and
+  /// navigation bars blend seamlessly into Light (`#F8F9FA`) or Dark (`#141210`)
+  /// canvas surfaces with matching icon contrast.
+  static SystemUiOverlayStyle systemOverlayStyleFor(Brightness brightness) {
+    final isDark = brightness == Brightness.dark;
+    return SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
+      statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
+      systemNavigationBarColor: Colors.transparent,
+      systemNavigationBarDividerColor: Colors.transparent,
+      systemNavigationBarContrastEnforced: false,
+      systemNavigationBarIconBrightness: isDark
+          ? Brightness.light
+          : Brightness.dark,
+    );
+  }
+
   static ThemeData get light {
     final colorScheme =
         ColorScheme.fromSeed(
@@ -84,6 +103,7 @@ abstract final class AppTheme {
         foregroundColor: colorScheme.onSurface,
         elevation: 0,
         scrolledUnderElevation: 0,
+        systemOverlayStyle: systemOverlayStyleFor(colorScheme.brightness),
       ),
     );
   }

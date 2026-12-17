@@ -15,15 +15,15 @@ abstract final class AppColors {
   static const Color brandOnPrimaryContainerDark = Color(0xFFFFDBD0);
 
   static const Color espressoCharcoal = Color(0xFF1C1917);
-  static const Color warmStone = Color(0xFF57534E);
+  static const Color warmStone = Color(0xFF5A6068);
 
-  // Light surfaces (Warm Alabaster canvas)
-  static const Color surfaceLight = Color(0xFFFAF8F5);
+  // Light surfaces (Crisp Off-White canvas for clean contrast against #FFFFFF cards)
+  static const Color surfaceLight = Color(0xFFF8F9FA);
   static const Color surfaceContainerLowestLight = Color(0xFFFFFFFF);
-  static const Color surfaceContainerLowLight = Color(0xFFF2EFE9);
-  static const Color surfaceContainerLight = Color(0xFFEBE6DD);
-  static const Color surfaceContainerHighestLight = Color(0xFFE2DCD1);
-  static const Color outlineVariantLight = Color(0xFFD6CFC4);
+  static const Color surfaceContainerLowLight = Color(0xFFF1F3F5);
+  static const Color surfaceContainerLight = Color(0xFFE9ECEF);
+  static const Color surfaceContainerHighestLight = Color(0xFFDEE2E6);
+  static const Color outlineVariantLight = Color(0xFFD5D9DF);
 
   // Dark surfaces (Deep Espresso)
   static const Color surfaceDark = Color(0xFF141210);

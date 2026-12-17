@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -5,7 +6,12 @@ import 'package:redneck_pos/core/theme/app_theme.dart';
 import 'package:redneck_pos/core/theme/theme_mode_provider.dart';
 import 'package:redneck_pos/features/onboarding/presentation/pages/splash_page.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+  SystemChrome.setSystemUIOverlayStyle(
+    AppTheme.systemOverlayStyleFor(Brightness.light),
+  );
   runApp(const ProviderScope(child: RedneckPosApp()));
 }
 
@@ -23,6 +29,13 @@ class RedneckPosApp extends ConsumerWidget {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: themeMode,
+      builder: (context, child) {
+        final brightness = Theme.of(context).brightness;
+        return AnnotatedRegion<SystemUiOverlayStyle>(
+          value: AppTheme.systemOverlayStyleFor(brightness),
+          child: child ?? const SizedBox.shrink(),
+        );
+      },
       home: const SplashPage(),
     );
   }

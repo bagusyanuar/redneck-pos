@@ -221,7 +221,7 @@ class StoreHubPage extends ConsumerWidget {
                               label: 'Tema Gelap',
                               subtitle: isDark
                                   ? 'Tampilan Deep Espresso aktif'
-                                  : 'Tampilan Warm Alabaster aktif',
+                                  : 'Tampilan Terang aktif',
                               onChanged: (_) =>
                                   ref.read(themeModeProvider.notifier).toggle(),
                             ),
