@@ -49,3 +49,12 @@ app.*.map.json
 
 # Graphify knowledge graph outputs
 graphify-out/
+
+# Environment defines & Android signing secrets
+.env.*.json
+.env
+.env.*
+!.env.example*
+*.jks
+*.keystore
+**/key.properties
