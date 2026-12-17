@@ -37,21 +37,27 @@ class MenuOptionSheet extends StatefulWidget {
   const MenuOptionSheet({
     required this.item,
     required this.modifierGroups,
+    this.bundleComponents = const [],
     super.key,
   });
 
   final MenuItem item;
   final List<ModifierGroup> modifierGroups;
+  final List<CartBundleComponent> bundleComponents;
 
   static Future<MenuOptionSheetResult?> show({
     required BuildContext context,
     required MenuItem item,
     required List<ModifierGroup> modifierGroups,
+    List<CartBundleComponent> bundleComponents = const [],
   }) {
     return RBottomSheet.show<MenuOptionSheetResult>(
       context: context,
-      builder: (_) =>
-          MenuOptionSheet(item: item, modifierGroups: modifierGroups),
+      builder: (_) => MenuOptionSheet(
+        item: item,
+        modifierGroups: modifierGroups,
+        bundleComponents: bundleComponents,
+      ),
     );
   }
 
@@ -251,7 +257,9 @@ class _MenuOptionSheetState extends State<MenuOptionSheet> {
                       Text(
                         _selectedVariant != null
                             ? 'Varian ${_selectedVariant!.name}'
-                            : 'Harga per porsi',
+                            : (widget.bundleComponents.isNotEmpty
+                                  ? 'Harga paket'
+                                  : 'Harga per porsi'),
                         style: textTheme.labelMedium?.copyWith(
                           color: colorScheme.onSurfaceVariant,
                         ),
@@ -269,6 +277,33 @@ class _MenuOptionSheetState extends State<MenuOptionSheet> {
               ],
             ),
           ),
+          if (widget.bundleComponents.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            RCard(
+              variant: RCardVariant.tonal,
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Isi Paket',
+                    style: textTheme.labelMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: colorScheme.onSurface,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  for (final comp in widget.bundleComponents)
+                    Text(
+                      '• ${comp.displayLabel}',
+                      style: textTheme.bodySmall?.copyWith(
+                        color: colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ],
           if (widget.item.variants.isNotEmpty) ...[
             const SizedBox(height: 16),
             Row(

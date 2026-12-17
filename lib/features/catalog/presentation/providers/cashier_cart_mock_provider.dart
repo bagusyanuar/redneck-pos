@@ -21,6 +21,26 @@ class CartModifierSelection {
   final int priceDelta;
 }
 
+/// Immutable snapshot of a component included inside a bundle [CartLineItem].
+class CartBundleComponent {
+  const CartBundleComponent({
+    required this.menuItemId,
+    required this.menuName,
+    this.variantName,
+    this.qty = 1,
+  });
+
+  final String menuItemId;
+  final String menuName;
+  final String? variantName;
+  final int qty;
+
+  String get displayLabel {
+    final base = variantName != null ? '$menuName ($variantName)' : menuName;
+    return qty > 1 ? '${qty}x $base' : base;
+  }
+}
+
 /// Single line entry inside the ephemeral cashier cart mock state.
 class CartLineItem {
   const CartLineItem({
@@ -32,6 +52,7 @@ class CartLineItem {
     this.variantId,
     this.variantName,
     this.modifiers = const [],
+    this.bundleComponents = const [],
     this.note,
   });
 
@@ -43,7 +64,10 @@ class CartLineItem {
   final String? variantId;
   final String? variantName;
   final List<CartModifierSelection> modifiers;
+  final List<CartBundleComponent> bundleComponents;
   final String? note;
+
+  bool get isBundle => bundleComponents.isNotEmpty;
 
   int get modifierTotalDelta {
     var sum = 0;
@@ -66,6 +90,7 @@ class CartLineItem {
       variantId: variantId,
       variantName: variantName,
       modifiers: modifiers,
+      bundleComponents: bundleComponents,
       note: note,
     );
   }
@@ -129,6 +154,7 @@ class CashierCartMockNotifier extends Notifier<CashierCartMockState> {
     required MenuItem item,
     MenuVariant? variant,
     List<CartModifierSelection> modifiers = const [],
+    List<CartBundleComponent> bundleComponents = const [],
     String? note,
     int quantity = 1,
   }) {
@@ -169,6 +195,7 @@ class CashierCartMockNotifier extends Notifier<CashierCartMockState> {
           variantId: variant?.id,
           variantName: variant?.name,
           modifiers: modifiers,
+          bundleComponents: bundleComponents,
           note: cleanNote,
         ),
       ],

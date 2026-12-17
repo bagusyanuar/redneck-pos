@@ -55,19 +55,22 @@ class _CatalogMenuTabSectionState extends ConsumerState<CatalogMenuTabSection> {
     super.dispose();
   }
 
-  List<MenuItem> _filterItems(List<MenuItem> items) {
+  List<MenuItem> _filterItems(CatalogMockState catalog) {
     final normalizedQuery = _query.trim().toLowerCase();
-    return items.where((item) {
-      if (_selectedCategoryId != null &&
+    return catalog.items.where((item) {
+      if (_selectedCategoryId == CatalogMockState.bundleFilterId) {
+        if (!item.isBundle) return false;
+      } else if (_selectedCategoryId != null &&
           item.categoryId != _selectedCategoryId) {
         return false;
       }
+      final effectiveAvailable = catalog.isEffectivelyAvailable(item);
       if (_availabilityFilter == _AvailabilityFilter.available &&
-          !item.isAvailable) {
+          !effectiveAvailable) {
         return false;
       }
       if (_availabilityFilter == _AvailabilityFilter.soldOut &&
-          item.isAvailable) {
+          effectiveAvailable) {
         return false;
       }
       if (normalizedQuery.isNotEmpty &&
@@ -118,6 +121,21 @@ class _CatalogMenuTabSectionState extends ConsumerState<CatalogMenuTabSection> {
   }
 
   void _toggleAvailability(MenuItem item, bool next) {
+    if (next && item.isBundle) {
+      final catalog = ref.read(catalogMockProvider);
+      final blockedBy = catalog.unavailabilityReason(
+        item.copyWith(isAvailable: true),
+      );
+      if (blockedBy != null) {
+        RToast.show(
+          context,
+          message:
+              'Aktifin $blockedBy dulu ya biar paket ini bisa dijual lagi.',
+          tone: RToastTone.warning,
+        );
+        return;
+      }
+    }
     ref
         .read(catalogMockProvider.notifier)
         .toggleMenuAvailability(item.id, next);
@@ -146,6 +164,18 @@ class _CatalogMenuTabSectionState extends ConsumerState<CatalogMenuTabSection> {
       case MenuManageQuickAction.edit:
         widget.onEditItem(item);
       case MenuManageQuickAction.delete:
+        final blockingBundles = ref
+            .read(catalogMockProvider)
+            .bundlesUsingMenuItem(item.id);
+        if (blockingBundles.isNotEmpty) {
+          RToast.show(
+            context,
+            message:
+                'Menu ini masih dipakai di ${blockingBundles.first.name}. Ubah paketnya dulu ya.',
+            tone: RToastTone.warning,
+          );
+          return;
+        }
         final confirmed = await RConfirmDialog.show(
           context,
           title: 'Hapus Menu Ini?',
@@ -166,17 +196,19 @@ class _CatalogMenuTabSectionState extends ConsumerState<CatalogMenuTabSection> {
 
   @override
   Widget build(BuildContext context) {
-    final data = ref.watch(
-      catalogMockProvider.select(
-        (s) => (items: s.items, categories: s.categories),
-      ),
-    );
-    final categories = [...data.categories]
+    final catalog = ref.watch(catalogMockProvider);
+    final categories = [...catalog.categories]
       ..sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
     final categoryMap = <String, MenuCategory>{
       for (final c in categories) c.id: c,
     };
-    final filteredItems = _filterItems(data.items);
+    final effectiveSelectedCategoryId =
+        (_selectedCategoryId == CatalogMockState.bundleFilterId &&
+                catalog.hasBundles) ||
+            categoryMap.containsKey(_selectedCategoryId)
+        ? _selectedCategoryId
+        : null;
+    final filteredItems = _filterItems(catalog);
 
     return Column(
       children: [
@@ -232,16 +264,32 @@ class _CatalogMenuTabSectionState extends ConsumerState<CatalogMenuTabSection> {
                       label: 'Semua',
                       size: RChipSize.compact,
                       variant: RChipVariant.solid,
-                      selected: _selectedCategoryId == null,
+                      selected: effectiveSelectedCategoryId == null,
                       onTap: () => setState(() => _selectedCategoryId = null),
                     ),
                     const SizedBox(width: 8),
+                    if (catalog.hasBundles) ...[
+                      RChip(
+                        key: const ValueKey('catalog_menu_chip_bundle'),
+                        label: 'Paket',
+                        size: RChipSize.compact,
+                        variant: RChipVariant.solid,
+                        selected:
+                            effectiveSelectedCategoryId ==
+                            CatalogMockState.bundleFilterId,
+                        onTap: () => setState(
+                          () => _selectedCategoryId =
+                              CatalogMockState.bundleFilterId,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                    ],
                     for (final category in categories) ...[
                       RChip(
                         label: category.name,
                         size: RChipSize.compact,
                         variant: RChipVariant.solid,
-                        selected: _selectedCategoryId == category.id,
+                        selected: effectiveSelectedCategoryId == category.id,
                         onTap: () =>
                             setState(() => _selectedCategoryId = category.id),
                       ),
@@ -257,16 +305,16 @@ class _CatalogMenuTabSectionState extends ConsumerState<CatalogMenuTabSection> {
           child: filteredItems.isEmpty
               ? REmptyState(
                   icon: LucideIcons.utensils,
-                  title: data.items.isEmpty
+                  title: catalog.items.isEmpty
                       ? 'Belum Ada Menu Nih'
                       : 'Menu Nggak Ketemu Nih',
-                  description: data.items.isEmpty
+                  description: catalog.items.isEmpty
                       ? 'Yuk, masukin menu andalanmu biar siap jualan di kasir!'
                       : 'Coba cek ejaan atau ubah filter kategorinya ya.',
-                  actionLabel: data.items.isEmpty
+                  actionLabel: catalog.items.isEmpty
                       ? 'Tambah Menu Pertama'
                       : 'Reset Filter',
-                  onAction: data.items.isEmpty
+                  onAction: catalog.items.isEmpty
                       ? widget.onAddItem
                       : () {
                           _searchController.clear();
@@ -291,11 +339,21 @@ class _CatalogMenuTabSectionState extends ConsumerState<CatalogMenuTabSection> {
                   separatorBuilder: (_, _) => const SizedBox(height: 10),
                   itemBuilder: (context, index) {
                     final item = filteredItems[index];
-                    final category = categoryMap[item.categoryId];
+                    final category = item.categoryId != null
+                        ? categoryMap[item.categoryId!]
+                        : null;
+                    final effectiveAvailable = catalog.isEffectivelyAvailable(
+                      item,
+                    );
+                    final bundleSummary = item.isBundle
+                        ? catalog.formatBundleSummary(item)
+                        : null;
                     return RepaintBoundary(
                       child: _MenuItemManageCard(
                         item: item,
                         category: category,
+                        effectiveAvailable: effectiveAvailable,
+                        bundleSummary: bundleSummary,
                         onTap: () => widget.onEditItem(item),
                         onLongPress: () => _handleLongPress(item),
                         onToggleAvailability: (next) =>
@@ -414,6 +472,8 @@ class _MenuItemManageCard extends StatelessWidget {
   const _MenuItemManageCard({
     required this.item,
     required this.category,
+    required this.effectiveAvailable,
+    required this.bundleSummary,
     required this.onTap,
     required this.onLongPress,
     required this.onToggleAvailability,
@@ -421,11 +481,23 @@ class _MenuItemManageCard extends StatelessWidget {
 
   final MenuItem item;
   final MenuCategory? category;
+  final bool effectiveAvailable;
+  final String? bundleSummary;
   final VoidCallback onTap;
   final VoidCallback onLongPress;
   final ValueChanged<bool> onToggleAvailability;
 
   String? _resolveSubtitle() {
+    if (item.isBundle) {
+      final parts = <String>[
+        bundleSummary ?? 'Paket',
+        if (category != null && category!.name.trim().isNotEmpty)
+          category!.name.trim(),
+        if (item.modifierGroupIds.isNotEmpty)
+          '${item.modifierGroupIds.length} add-on',
+      ];
+      return parts.join(' • ');
+    }
     final parts = <String>[
       if (category != null && category!.name.trim().isNotEmpty)
         category!.name.trim(),
@@ -454,7 +526,7 @@ class _MenuItemManageCard extends StatelessWidget {
     final contentMinHeight = 88.0 + ((textScale - 1.0) * 44.0);
     final hasPriceRange = item.hasVariants && item.minPrice != item.maxPrice;
     final subtitle = _resolveSubtitle();
-    final priceColor = item.isAvailable
+    final priceColor = effectiveAvailable
         ? colorScheme.primary
         : colorScheme.onSurfaceVariant;
     final priceStyle = textTheme.titleSmall?.copyWith(
@@ -477,7 +549,7 @@ class _MenuItemManageCard extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              MenuCardThumbnail(isAvailable: item.isAvailable),
+              MenuCardThumbnail(isAvailable: effectiveAvailable),
               const SizedBox(width: 12),
               Expanded(
                 child: ConstrainedBox(
@@ -501,13 +573,13 @@ class _MenuItemManageCard extends StatelessWidget {
                                   style: textTheme.titleSmall?.copyWith(
                                     fontWeight: FontWeight.w700,
                                     height: 1.18,
-                                    color: item.isAvailable
+                                    color: effectiveAvailable
                                         ? colorScheme.onSurface
                                         : colorScheme.onSurfaceVariant,
                                   ),
                                 ),
                               ),
-                              if (!item.isAvailable) ...[
+                              if (!effectiveAvailable) ...[
                                 const SizedBox(width: 8),
                                 const RBadge(
                                   label: 'Habis',

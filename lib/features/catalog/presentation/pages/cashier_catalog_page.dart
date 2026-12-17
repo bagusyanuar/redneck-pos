@@ -83,15 +83,35 @@ class _CashierCatalogPageState extends ConsumerState<CashierCatalogPage> {
     return result;
   }
 
+  List<CartBundleComponent> _bundleComponentsFor(
+    MenuItem item,
+    CatalogMockState catalog,
+  ) {
+    if (!item.isBundle) return const [];
+    return [
+      for (final comp in catalog.resolveBundleComponents(item))
+        if (comp.componentItem != null)
+          CartBundleComponent(
+            menuItemId: comp.componentItem!.id,
+            menuName: comp.componentItem!.name,
+            variantName: comp.componentVariant?.name,
+            qty: comp.groupItem.qty,
+          ),
+    ];
+  }
+
   Future<void> _openItemOptionSheet(
     MenuItem item,
     Map<String, ModifierGroup> groupMap,
+    CatalogMockState catalog,
   ) async {
     final attachedGroups = _attachedModifiers(item, groupMap);
+    final bundleComponents = _bundleComponentsFor(item, catalog);
     final result = await MenuOptionSheet.show(
       context: context,
       item: item,
       modifierGroups: attachedGroups,
+      bundleComponents: bundleComponents,
     );
     if (result == null || !mounted) return;
     ref
@@ -100,6 +120,7 @@ class _CashierCatalogPageState extends ConsumerState<CashierCatalogPage> {
           item: item,
           variant: result.variant,
           modifiers: result.modifiers,
+          bundleComponents: bundleComponents,
           note: result.note,
           quantity: result.quantity,
         );
@@ -108,27 +129,38 @@ class _CashierCatalogPageState extends ConsumerState<CashierCatalogPage> {
   Future<void> _handleItemTap(
     MenuItem item,
     Map<String, ModifierGroup> groupMap,
+    CatalogMockState catalog,
   ) async {
-    if (!item.isAvailable) {
+    final effectiveAvailable = catalog.isEffectivelyAvailable(item);
+    if (!effectiveAvailable) {
+      final blockedBy = catalog.unavailabilityReason(item);
       RToast.show(
         context,
-        message: '${item.name} lagi habis nih. Tahan kartu buat aktifin lagi.',
+        message: blockedBy != null
+            ? '${item.name} lagi habis karena $blockedBy kosong.'
+            : '${item.name} lagi habis nih. Tahan kartu buat aktifin lagi.',
         tone: RToastTone.warning,
       );
       return;
     }
 
-    if (item.variants.isEmpty && item.modifierGroupIds.isEmpty) {
-      ref.read(cashierCartMockProvider.notifier).addItem(item: item);
+    if (!item.hasVariants && item.modifierGroupIds.isEmpty) {
+      ref
+          .read(cashierCartMockProvider.notifier)
+          .addItem(
+            item: item,
+            bundleComponents: _bundleComponentsFor(item, catalog),
+          );
       return;
     }
 
-    await _openItemOptionSheet(item, groupMap);
+    await _openItemOptionSheet(item, groupMap, catalog);
   }
 
   Future<void> _handleItemLongPress(
     MenuItem item,
     Map<String, ModifierGroup> groupMap,
+    CatalogMockState catalog,
   ) async {
     final action = await CashierQuickActionSheet.show(
       context: context,
@@ -139,6 +171,19 @@ class _CashierCatalogPageState extends ConsumerState<CashierCatalogPage> {
     switch (action) {
       case CashierQuickAction.toggleAvailability:
         final next = !item.isAvailable;
+        if (next && item.isBundle) {
+          final simulated = item.copyWith(isAvailable: true);
+          final blockedBy = catalog.unavailabilityReason(simulated);
+          if (blockedBy != null) {
+            RToast.show(
+              context,
+              message:
+                  'Aktifin $blockedBy dulu ya biar paket ini bisa dijual lagi.',
+              tone: RToastTone.warning,
+            );
+            return;
+          }
+        }
         ref
             .read(catalogMockProvider.notifier)
             .toggleMenuAvailability(item.id, next);
@@ -150,7 +195,7 @@ class _CashierCatalogPageState extends ConsumerState<CashierCatalogPage> {
           tone: next ? RToastTone.success : RToastTone.warning,
         );
       case CashierQuickAction.addWithNote:
-        await _openItemOptionSheet(item, groupMap);
+        await _openItemOptionSheet(item, groupMap, catalog);
       case CashierQuickAction.editMenu:
         await Navigator.of(context).push(
           MaterialPageRoute<void>(builder: (_) => MenuItemFormPage(item: item)),
@@ -176,15 +221,7 @@ class _CashierCatalogPageState extends ConsumerState<CashierCatalogPage> {
         ? '${session.outlet.name} • ${session.device.deviceCode}'
         : 'Outlet Utama • K1';
 
-    final catalog = ref.watch(
-      catalogMockProvider.select(
-        (s) => (
-          categories: s.categories,
-          items: s.items,
-          modifierGroups: s.modifierGroups,
-        ),
-      ),
-    );
+    final catalog = ref.watch(catalogMockProvider);
 
     final activeCategories =
         catalog.categories.where((c) => c.isActive).toList()
@@ -193,7 +230,9 @@ class _CashierCatalogPageState extends ConsumerState<CashierCatalogPage> {
       for (final c in activeCategories) c.id: c,
     };
     final effectiveSelectedCategoryId =
-        categoryMap.containsKey(_selectedCategoryId)
+        (_selectedCategoryId == CatalogMockState.bundleFilterId &&
+                catalog.hasBundles) ||
+            categoryMap.containsKey(_selectedCategoryId)
         ? _selectedCategoryId
         : null;
 
@@ -203,10 +242,13 @@ class _CashierCatalogPageState extends ConsumerState<CashierCatalogPage> {
 
     final normalizedQuery = _query.trim().toLowerCase();
     final filteredItems = catalog.items.where((item) {
-      if (!categoryMap.containsKey(item.categoryId)) {
+      if (item.categoryId != null &&
+          !categoryMap.containsKey(item.categoryId)) {
         return false;
       }
-      if (effectiveSelectedCategoryId != null &&
+      if (effectiveSelectedCategoryId == CatalogMockState.bundleFilterId) {
+        if (!item.isBundle) return false;
+      } else if (effectiveSelectedCategoryId != null &&
           item.categoryId != effectiveSelectedCategoryId) {
         return false;
       }
@@ -256,6 +298,7 @@ class _CashierCatalogPageState extends ConsumerState<CashierCatalogPage> {
                           setState(() => _query = '');
                         },
                         categories: activeCategories,
+                        showBundleChip: catalog.hasBundles,
                         selectedCategoryId: effectiveSelectedCategoryId,
                         onCategorySelected: (id) =>
                             setState(() => _selectedCategoryId = id),
@@ -278,10 +321,14 @@ class _CashierCatalogPageState extends ConsumerState<CashierCatalogPage> {
                               )
                             : _CashierMenuGrid(
                                 items: filteredItems,
+                                catalog: catalog,
                                 onItemTap: (item) =>
-                                    _handleItemTap(item, groupMap),
-                                onItemLongPress: (item) =>
-                                    _handleItemLongPress(item, groupMap),
+                                    _handleItemTap(item, groupMap, catalog),
+                                onItemLongPress: (item) => _handleItemLongPress(
+                                  item,
+                                  groupMap,
+                                  catalog,
+                                ),
                               ),
                       ),
                     ],
@@ -313,6 +360,7 @@ class _CashierFilterHeader extends StatelessWidget {
     required this.onQueryChanged,
     required this.onClearSearch,
     required this.categories,
+    required this.showBundleChip,
     required this.selectedCategoryId,
     required this.onCategorySelected,
   });
@@ -322,6 +370,7 @@ class _CashierFilterHeader extends StatelessWidget {
   final ValueChanged<String> onQueryChanged;
   final VoidCallback onClearSearch;
   final List<MenuCategory> categories;
+  final bool showBundleChip;
   final String? selectedCategoryId;
   final ValueChanged<String?> onCategorySelected;
 
@@ -367,6 +416,19 @@ class _CashierFilterHeader extends StatelessWidget {
                   onTap: () => onCategorySelected(null),
                 ),
                 const SizedBox(width: 8),
+                if (showBundleChip) ...[
+                  RChip(
+                    key: const ValueKey('cashier_category_chip_bundle'),
+                    label: 'Paket',
+                    size: RChipSize.compact,
+                    variant: RChipVariant.solid,
+                    selected:
+                        selectedCategoryId == CatalogMockState.bundleFilterId,
+                    onTap: () =>
+                        onCategorySelected(CatalogMockState.bundleFilterId),
+                  ),
+                  const SizedBox(width: 8),
+                ],
                 for (final category in categories) ...[
                   RChip(
                     key: ValueKey('cashier_category_chip_${category.id}'),
@@ -390,11 +452,13 @@ class _CashierFilterHeader extends StatelessWidget {
 class _CashierMenuGrid extends ConsumerWidget {
   const _CashierMenuGrid({
     required this.items,
+    required this.catalog,
     required this.onItemTap,
     required this.onItemLongPress,
   });
 
   final List<MenuItem> items;
+  final CatalogMockState catalog;
   final ValueChanged<MenuItem> onItemTap;
   final ValueChanged<MenuItem> onItemLongPress;
 
@@ -442,9 +506,18 @@ class _CashierMenuGrid extends ConsumerWidget {
                       (cart) => cart.quantityForMenuItem(item.id),
                     ),
                   );
+                  String? bundleSubtitle;
+                  if (item.isBundle) {
+                    final summary = catalog.formatBundleSummary(item);
+                    bundleSubtitle = item.modifierGroupIds.isNotEmpty
+                        ? '$summary • Add-on'
+                        : summary;
+                  }
                   return CashierMenuCard(
                     item: item,
                     cartQuantity: cartQty,
+                    isAvailableOverride: catalog.isEffectivelyAvailable(item),
+                    subtitleOverride: bundleSubtitle,
                     onTap: () => onItemTap(item),
                     onLongPress: () => onItemLongPress(item),
                   );

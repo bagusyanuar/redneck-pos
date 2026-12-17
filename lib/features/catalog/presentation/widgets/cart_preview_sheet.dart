@@ -159,6 +159,11 @@ class _CartPreviewLineCard extends ConsumerWidget {
 
   String? get _detailsText {
     final parts = <String>[];
+    if (line.bundleComponents.isNotEmpty) {
+      parts.add(
+        'Isi: ${line.bundleComponents.map((c) => c.displayLabel).join(', ')}',
+      );
+    }
     if (line.variantName != null) {
       parts.add(line.variantName!);
     }

@@ -17,6 +17,8 @@ class CashierMenuCard extends StatelessWidget {
     required this.cartQuantity,
     required this.onTap,
     required this.onLongPress,
+    this.isAvailableOverride,
+    this.subtitleOverride,
     super.key,
   });
 
@@ -24,12 +26,15 @@ class CashierMenuCard extends StatelessWidget {
   final int cartQuantity;
   final VoidCallback onTap;
   final VoidCallback onLongPress;
+  final bool? isAvailableOverride;
+  final String? subtitleOverride;
 
   String? _resolveSubtitle() {
-    if (item.variants.isNotEmpty && item.modifierGroupIds.isNotEmpty) {
+    if (subtitleOverride != null) return subtitleOverride;
+    if (item.hasVariants && item.modifierGroupIds.isNotEmpty) {
       return '${item.variants.length} varian • Add-on';
     }
-    if (item.variants.isNotEmpty) {
+    if (item.hasVariants) {
       return item.variants.map((v) => v.name).join(' / ');
     }
     if (item.modifierGroupIds.isNotEmpty) {
@@ -51,7 +56,8 @@ class CashierMenuCard extends StatelessWidget {
         .scale(1.0)
         .clamp(1.0, 1.4);
     final contentHeight = 88.0 + ((textScale - 1.0) * 44.0);
-    final isInCart = cartQuantity > 0 && item.isAvailable;
+    final effectiveAvailable = isAvailableOverride ?? item.isAvailable;
+    final isInCart = cartQuantity > 0 && effectiveAvailable;
     final hasPriceRange = item.hasVariants && item.minPrice != item.maxPrice;
     final subtitle = _resolveSubtitle();
 
@@ -75,7 +81,7 @@ class CashierMenuCard extends StatelessWidget {
               children: [
                 Align(
                   alignment: Alignment.centerLeft,
-                  child: MenuCardThumbnail(isAvailable: item.isAvailable),
+                  child: MenuCardThumbnail(isAvailable: effectiveAvailable),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -94,7 +100,7 @@ class CashierMenuCard extends StatelessWidget {
                             style: textTheme.titleSmall?.copyWith(
                               fontWeight: FontWeight.w700,
                               height: 1.18,
-                              color: item.isAvailable
+                              color: effectiveAvailable
                                   ? colorScheme.onSurface
                                   : colorScheme.onSurfaceVariant,
                             ),
@@ -135,7 +141,7 @@ class CashierMenuCard extends StatelessWidget {
                                     style: textTheme.titleSmall?.copyWith(
                                       height: 1.15,
                                       fontWeight: FontWeight.w800,
-                                      color: item.isAvailable
+                                      color: effectiveAvailable
                                           ? colorScheme.primary
                                           : colorScheme.onSurfaceVariant,
                                     ),
@@ -147,7 +153,7 @@ class CashierMenuCard extends StatelessWidget {
                           const SizedBox(width: 8),
                           _CardActionBadge(
                             key: ValueKey('cashier_card_action_${item.id}'),
-                            isAvailable: item.isAvailable,
+                            isAvailable: effectiveAvailable,
                             isInCart: isInCart,
                             cartQuantity: cartQuantity,
                           ),

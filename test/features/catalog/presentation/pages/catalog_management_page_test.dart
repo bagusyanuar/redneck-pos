@@ -148,6 +148,17 @@ void main() {
         await tester.ensureVisible(find.text('+ Hot / Ice'));
         await tester.tap(find.text('+ Hot / Ice'));
         await tester.pumpAndSettle();
+        expect(find.text('Sip, varian Hot & Ice ditambahin!'), findsOneWidget);
+        await tester.pump(const Duration(seconds: 4));
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.text('+ Hot / Ice'));
+        await tester.pumpAndSettle();
+        expect(
+          find.text('Varian Hot & Ice udah ada di daftar kok.'),
+          findsOneWidget,
+        );
+        await tester.pump(const Duration(seconds: 4));
 
         await tester.ensureVisible(
           find.byKey(const ValueKey('variant_price_field_0')),
@@ -601,6 +612,227 @@ void main() {
         await tester.pump(const Duration(seconds: 4));
 
         expect(find.text('Americano'), findsNothing);
+      },
+    );
+
+    testWidgets(
+      'supports creating a Menu Paket via segmented toggle, component variant picker, and margin helper',
+      (tester) async {
+        tester.view.physicalSize = const Size(390, 844);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        await tester.pumpWidget(_buildTestApp());
+        await tester.pumpAndSettle();
+
+        // Virtual Paket chip is visible and filters to seeded Paket Ngopi Santai.
+        final bundleChip = find.byKey(
+          const ValueKey('catalog_menu_chip_bundle'),
+        );
+        expect(bundleChip, findsOneWidget);
+        await tester.tap(bundleChip);
+        await tester.pumpAndSettle();
+        expect(find.text('Paket Ngopi Santai'), findsOneWidget);
+
+        // Open MenuItemFormPage and switch to Menu Paket.
+        await tester.tap(
+          find.byKey(const ValueKey('catalog_management_primary_cta')),
+        );
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.text('Menu Paket'));
+        await tester.pumpAndSettle();
+
+        expect(
+          find.byKey(const ValueKey('menu_form_category_field')),
+          findsNothing,
+        );
+
+        await tester.enterText(
+          find.byKey(const ValueKey('menu_form_name_field')),
+          'Paket Pagi Mantap',
+        );
+
+        // Add component with variants (Kopi Susu Gula Aren -> Large 23.000).
+        await tester.ensureVisible(
+          find.byKey(const ValueKey('bundle_add_component_button')),
+        );
+        await tester.tap(
+          find.byKey(const ValueKey('bundle_add_component_button')),
+        );
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.byKey(const ValueKey('bundle_pick_item_menu-1')));
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.byKey(const ValueKey('bundle_pick_variant_var-1b')),
+        );
+        await tester.pumpAndSettle();
+
+        // Add plain component (Croissant Butter 18.000).
+        await tester.ensureVisible(
+          find.byKey(const ValueKey('bundle_add_component_button')),
+        );
+        await tester.tap(
+          find.byKey(const ValueKey('bundle_add_component_button')),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const ValueKey('bundle_pick_item_menu-6')));
+        await tester.pumpAndSettle();
+
+        // Enter bundle price 30.000 and verify margin helper (normal 41.000, hemat 11.000 / 27%).
+        await tester.ensureVisible(
+          find.byKey(const ValueKey('menu_form_bundle_price_field')),
+        );
+        await tester.enterText(
+          find.byKey(const ValueKey('menu_form_bundle_price_field')),
+          '30000',
+        );
+        await tester.pumpAndSettle();
+        expect(
+          find.text('Total harga satuan: Rp 41.000 • Hemat Rp 11.000 (27%)'),
+          findsOneWidget,
+        );
+
+        await tester.tap(find.byKey(const ValueKey('menu_form_save_button')));
+        await tester.pumpAndSettle();
+        await tester.pump(const Duration(seconds: 4));
+
+        // Filter via virtual Paket chip and confirm new bundle appears.
+        await tester.tap(
+          find.byKey(const ValueKey('catalog_menu_chip_bundle')),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Paket Ngopi Santai'), findsOneWidget);
+        expect(find.text('Paket Pagi Mantap'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'generates 2D variant combinations preserving existing dimension prices',
+      (tester) async {
+        tester.view.physicalSize = const Size(390, 844);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        await tester.pumpWidget(_buildTestApp());
+        await tester.pumpAndSettle();
+
+        await tester.tap(
+          find.byKey(const ValueKey('catalog_management_primary_cta')),
+        );
+        await tester.pumpAndSettle();
+
+        await tester.enterText(
+          find.byKey(const ValueKey('menu_form_name_field')),
+          'Coklat Klasik',
+        );
+
+        await tester.ensureVisible(
+          find.byKey(const ValueKey('menu_form_has_variants_switch')),
+        );
+        await tester.tap(
+          find.byKey(const ValueKey('menu_form_has_variants_switch')),
+        );
+        await tester.pumpAndSettle();
+
+        await tester.ensureVisible(find.text('+ Regular / Large'));
+        await tester.tap(find.text('+ Regular / Large'));
+        await tester.pumpAndSettle();
+
+        await tester.ensureVisible(
+          find.byKey(const ValueKey('variant_price_field_0')),
+        );
+        await tester.enterText(
+          find.byKey(const ValueKey('variant_price_field_0')),
+          '15000',
+        );
+        await tester.enterText(
+          find.byKey(const ValueKey('variant_price_field_1')),
+          '20000',
+        );
+
+        // Open Kombinasi 2D sheet: Dimension 1 pre-fills 'Regular, Large'.
+        await tester.ensureVisible(
+          find.byKey(const ValueKey('variant_combination_button')),
+        );
+        await tester.tap(
+          find.byKey(const ValueKey('variant_combination_button')),
+        );
+        await tester.pumpAndSettle();
+
+        final dim1Editable = tester.widget<EditableText>(
+          find.descendant(
+            of: find.byKey(const ValueKey('combo_dim1_field')),
+            matching: find.byType(EditableText),
+          ),
+        );
+        expect(dim1Editable.controller.text, 'Regular, Large');
+
+        await tester.tap(find.text('Hot, Ice'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Preview (4 kombinasi)'), findsOneWidget);
+        expect(find.text('Regular • Hot'), findsOneWidget);
+        expect(find.text('Large • Ice'), findsOneWidget);
+
+        // Add a 3rd dynamic choice group (2 x 2 x 2 = 8), then remove it back to 4.
+        await tester.ensureVisible(
+          find.byKey(const ValueKey('combo_add_group_button')),
+        );
+        await tester.tap(find.byKey(const ValueKey('combo_add_group_button')));
+        await tester.pumpAndSettle();
+
+        await tester.enterText(
+          find.byKey(const ValueKey('combo_dim3_field')),
+          'Original, Oat',
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Preview (8 kombinasi)'), findsOneWidget);
+        expect(find.text('Regular • Hot • Oat'), findsOneWidget);
+
+        await tester.tap(find.byKey(const ValueKey('combo_remove_group_2')));
+        await tester.pumpAndSettle();
+        expect(find.text('Preview (4 kombinasi)'), findsOneWidget);
+
+        await tester.tap(find.byKey(const ValueKey('combo_apply_button')));
+        await tester.pumpAndSettle();
+        await tester.pump(const Duration(seconds: 4));
+
+        // Seeded prices preserved per dimension 1 and all 4 rows saved cleanly.
+        final combo0Price = tester.widget<EditableText>(
+          find.descendant(
+            of: find.byKey(const ValueKey('variant_price_field_0')),
+            matching: find.byType(EditableText),
+          ),
+        );
+        final combo2Price = tester.widget<EditableText>(
+          find.descendant(
+            of: find.byKey(const ValueKey('variant_price_field_2')),
+            matching: find.byType(EditableText),
+          ),
+        );
+        expect(combo0Price.controller.text, '15.000');
+        expect(combo2Price.controller.text, '20.000');
+        expect(find.text('Pilihan Awal'), findsOneWidget);
+        expect(find.text('Pilih Duluan'), findsWidgets);
+
+        await tester.tap(find.byKey(const ValueKey('menu_form_save_button')));
+        await tester.pumpAndSettle();
+        await tester.pump(const Duration(seconds: 4));
+
+        final verticalListScrollable = find.byWidgetPredicate(
+          (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+        );
+        await tester.scrollUntilVisible(
+          find.text('Coklat Klasik'),
+          300,
+          scrollable: verticalListScrollable.last,
+        );
+        expect(find.text('Coklat Klasik'), findsOneWidget);
+        expect(find.text('Kopi • 4 varian'), findsOneWidget);
       },
     );
   });

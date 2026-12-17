@@ -4,10 +4,12 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:uuid/uuid.dart';
 
+import 'package:redneck_pos/core/theme/app_colors.dart';
 import 'package:redneck_pos/core/theme/pos_tokens.dart';
 import 'package:redneck_pos/core/utils/rupiah_input_formatter.dart';
 import 'package:redneck_pos/features/catalog/domain/entities/modifier_group.dart';
 import 'package:redneck_pos/features/catalog/presentation/providers/catalog_mock_providers.dart';
+import 'package:redneck_pos/shared/widgets/r_badge.dart';
 import 'package:redneck_pos/shared/widgets/r_button.dart';
 import 'package:redneck_pos/shared/widgets/r_card.dart';
 import 'package:redneck_pos/shared/widgets/r_confirm_dialog.dart';
@@ -461,25 +463,46 @@ class _OptionDraftRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final textTheme = theme.textTheme;
+    final isDark = theme.brightness == Brightness.dark;
+    final cardSurface = isDark
+        ? colorScheme.surfaceContainer
+        : colorScheme.surfaceContainerLowest;
+    final cardShadows = [
+      BoxShadow(
+        color: (isDark ? Colors.black : AppColors.espressoCharcoal).withValues(
+          alpha: isDark ? 0.22 : 0.05,
+        ),
+        blurRadius: 10,
+        offset: const Offset(0, 2),
+      ),
+    ];
 
     return RCard(
-      variant: RCardVariant.tonal,
-      padding: const EdgeInsets.all(12),
+      variant: RCardVariant.elevated,
+      backgroundColor: cardSurface,
+      borderRadius: PosTokens.controlRadiusLarge,
+      borderSide: BorderSide(
+        color: colorScheme.outlineVariant.withValues(
+          alpha: isDark ? 0.28 : 0.35,
+        ),
+      ),
+      shadows: cardShadows,
+      padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
       child: Column(
         children: [
           Row(
             children: [
-              Expanded(
-                child: Text(
-                  'Pilihan ${index + 1}',
-                  style: textTheme.labelMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: colorScheme.onSurfaceVariant,
-                  ),
-                ),
+              RBadge(
+                label: '#${index + 1}',
+                tone: RBadgeTone.primary,
+                variant: RBadgeVariant.solid,
+                size: RBadgeSize.small,
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
               ),
+              const Spacer(),
               Text(
                 draft.isAvailable ? 'Tersedia' : 'Habis',
                 style: textTheme.labelSmall?.copyWith(
@@ -492,19 +515,22 @@ class _OptionDraftRow extends StatelessWidget {
                 size: RSwitchSize.small,
                 onChanged: onToggleAvailable,
               ),
-              const SizedBox(width: 4),
+              const SizedBox(width: 2),
               IconButton(
                 tooltip: 'Hapus pilihan',
                 onPressed: onRemove,
+                visualDensity: VisualDensity.compact,
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
                 icon: Icon(
                   LucideIcons.trash2,
-                  size: 18,
+                  size: 16,
                   color: colorScheme.onSurfaceVariant,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 6),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

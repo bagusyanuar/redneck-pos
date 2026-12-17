@@ -122,10 +122,20 @@ void main() {
         expect(find.byKey(const ValueKey('cashier_menu_grid')), findsOneWidget);
         expect(find.text('Kopi Susu Gula Aren'), findsOneWidget);
 
-        // Filter by category chip.
-        await tester.tap(
-          find.byKey(const ValueKey('cashier_category_chip_cat-food')),
+        // Filter by category chip (scroll horizontal chip strip if needed).
+        final foodChip = find.byKey(
+          const ValueKey('cashier_category_chip_cat-food'),
         );
+        final chipScrollable = find.descendant(
+          of: find.byType(ListView),
+          matching: find.byType(Scrollable),
+        );
+        await tester.scrollUntilVisible(
+          foodChip,
+          120,
+          scrollable: chipScrollable.first,
+        );
+        await tester.tap(foodChip);
         await tester.pumpAndSettle();
         expect(find.text('Nasi Goreng Kampung'), findsOneWidget);
         expect(find.text('Kopi Susu Gula Aren'), findsNothing);
@@ -438,6 +448,57 @@ void main() {
         );
         expect(tabletCard1.top, equals(tabletCard2.top));
         expect(tabletCard2.left, greaterThan(tabletCard1.right));
+      },
+    );
+
+    testWidgets(
+      'displays virtual Paket chip when bundles exist, opens MenuOptionSheet with Isi Paket + Level Gula, and shows component snapshot in cart',
+      (tester) async {
+        tester.view.physicalSize = const Size(390, 844);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        final source = _seededSource();
+        addTearDown(source.dispose);
+
+        await tester.pumpWidget(_buildTestApp(source));
+        await tester.pumpAndSettle();
+
+        final bundleChip = find.byKey(
+          const ValueKey('cashier_category_chip_bundle'),
+        );
+        expect(bundleChip, findsOneWidget);
+
+        await tester.tap(bundleChip);
+        await tester.pumpAndSettle();
+
+        expect(find.text('Paket Ngopi Santai'), findsOneWidget);
+        expect(find.text('Kopi Susu Gula Aren'), findsNothing);
+
+        await tester.tap(
+          find.byKey(const ValueKey('cashier_menu_card_menu-7')),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text('Isi Paket'), findsOneWidget);
+        expect(find.text('• Kopi Susu Gula Aren (Regular)'), findsOneWidget);
+        expect(find.text('• Croissant Butter'), findsOneWidget);
+        expect(find.text('Tambah • Rp 29.000'), findsOneWidget);
+
+        await tester.tap(find.byKey(const ValueKey('menu_option_add_button')));
+        await tester.pumpAndSettle();
+
+        expect(find.text('1 item'), findsOneWidget);
+        await tester.tap(find.text('1 item'));
+        await tester.pumpAndSettle();
+
+        expect(
+          find.text(
+            'Isi: Kopi Susu Gula Aren (Regular), Croissant Butter • Normal',
+          ),
+          findsOneWidget,
+        );
       },
     );
   });

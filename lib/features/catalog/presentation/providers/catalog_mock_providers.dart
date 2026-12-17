@@ -1,12 +1,39 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
+import 'package:redneck_pos/features/catalog/domain/entities/bundle_group.dart';
 import 'package:redneck_pos/features/catalog/domain/entities/menu_category.dart';
 import 'package:redneck_pos/features/catalog/domain/entities/menu_item.dart';
 import 'package:redneck_pos/features/catalog/domain/entities/menu_variant.dart';
 import 'package:redneck_pos/features/catalog/domain/entities/modifier_group.dart';
 
 const _uuid = Uuid();
+
+/// Resolved view of a [BundleGroupItem] paired with its live catalog [MenuItem]
+/// and optional locked [MenuVariant].
+class ResolvedBundleComponent {
+  const ResolvedBundleComponent({
+    required this.groupItem,
+    required this.componentItem,
+    required this.componentVariant,
+    required this.unitNormalPrice,
+    required this.isAvailable,
+  });
+
+  final BundleGroupItem groupItem;
+  final MenuItem? componentItem;
+  final MenuVariant? componentVariant;
+  final int unitNormalPrice;
+  final bool isAvailable;
+
+  String get displayName {
+    final item = componentItem;
+    if (item == null) return 'Menu terhapus';
+    final variant = componentVariant;
+    if (variant != null) return '${item.name} (${variant.name})';
+    return item.name;
+  }
+}
 
 /// Ephemeral in-memory catalog state for UI slicing before Drift persistence
 /// is wired in the next implementation step.
@@ -18,14 +45,26 @@ class CatalogMockState {
     this.showCategoryReorderHint = true,
   });
 
+  /// Sentinel filter token representing the virtual `Paket` chip.
+  static const String bundleFilterId = '__bundle__';
+
   final List<MenuCategory> categories;
   final List<MenuItem> items;
   final List<ModifierGroup> modifierGroups;
   final bool showCategoryReorderHint;
 
+  bool get hasBundles => items.any((item) => item.isBundle);
+
   MenuCategory? categoryById(String id) {
     for (final cat in categories) {
       if (cat.id == id) return cat;
+    }
+    return null;
+  }
+
+  MenuItem? itemById(String id) {
+    for (final item in items) {
+      if (item.id == id) return item;
     }
     return null;
   }
@@ -51,6 +90,112 @@ class CatalogMockState {
       if (item.modifierGroupIds.contains(groupId)) count++;
     }
     return count;
+  }
+
+  /// Resolves every component inside [bundle] against live catalog items/variants.
+  List<ResolvedBundleComponent> resolveBundleComponents(MenuItem bundle) {
+    if (!bundle.isBundle) return const [];
+    final result = <ResolvedBundleComponent>[];
+    for (final groupItem in bundle.bundleItems) {
+      final comp = itemById(groupItem.componentMenuId);
+      if (comp == null || comp.isBundle) {
+        result.add(
+          ResolvedBundleComponent(
+            groupItem: groupItem,
+            componentItem: null,
+            componentVariant: null,
+            unitNormalPrice: 0,
+            isAvailable: false,
+          ),
+        );
+        continue;
+      }
+      MenuVariant? lockedVariant;
+      if (groupItem.componentVariantId != null) {
+        for (final v in comp.variants) {
+          if (v.id == groupItem.componentVariantId) {
+            lockedVariant = v;
+            break;
+          }
+        }
+      }
+      final variantValid =
+          groupItem.componentVariantId == null || lockedVariant != null;
+      final available =
+          comp.isAvailable &&
+          variantValid &&
+          (lockedVariant?.isAvailable ?? true);
+      final unitNormalPrice = lockedVariant?.price ?? comp.basePrice;
+      result.add(
+        ResolvedBundleComponent(
+          groupItem: groupItem,
+          componentItem: comp,
+          componentVariant: lockedVariant,
+          unitNormalPrice: unitNormalPrice,
+          isAvailable: available,
+        ),
+      );
+    }
+    return result;
+  }
+
+  /// Effective availability considering bundle component & variant status.
+  bool isEffectivelyAvailable(MenuItem item) {
+    if (!item.isAvailable) return false;
+    if (!item.isBundle) return true;
+    final components = resolveBundleComponents(item);
+    if (components.isEmpty) return false;
+    return components.every((c) => c.isAvailable);
+  }
+
+  /// Returns the first unavailable component name when a bundle is blocked by
+  /// an unavailable component (even though the bundle toggle itself is true).
+  String? unavailabilityReason(MenuItem item) {
+    if (!item.isBundle || !item.isAvailable) return null;
+    for (final comp in resolveBundleComponents(item)) {
+      if (!comp.isAvailable) return comp.displayName;
+    }
+    return null;
+  }
+
+  int normalPriceForBundle(MenuItem bundle) {
+    var total = 0;
+    for (final comp in resolveBundleComponents(bundle)) {
+      total += comp.unitNormalPrice * comp.groupItem.qty;
+    }
+    return total;
+  }
+
+  /// Concise 1-line summary of a bundle's components for list cards.
+  String formatBundleSummary(MenuItem bundle) {
+    final resolved = resolveBundleComponents(bundle);
+    if (resolved.isEmpty) return 'Paket';
+    if (resolved.length <= 2) {
+      final labels = resolved.map((c) {
+        final name = c.componentItem?.name ?? 'Menu';
+        return c.groupItem.qty > 1 ? '${c.groupItem.qty}x $name' : name;
+      });
+      return 'Paket • ${labels.join(' + ')}';
+    }
+    return 'Paket • ${resolved.length} item';
+  }
+
+  List<MenuItem> bundlesUsingMenuItem(String menuItemId) {
+    return [
+      for (final item in items)
+        if (item.isBundle &&
+            item.bundleItems.any((b) => b.componentMenuId == menuItemId))
+          item,
+    ];
+  }
+
+  List<MenuItem> bundlesUsingVariant(String variantId) {
+    return [
+      for (final item in items)
+        if (item.isBundle &&
+            item.bundleItems.any((b) => b.componentVariantId == variantId))
+          item,
+    ];
   }
 
   /// Distinct variant names already used in this store for fast one-tap suggestions.
@@ -258,6 +403,38 @@ class CatalogMockNotifier extends Notifier<CatalogMockState> {
         monogramTone: MenuMonogramTone.cobalt,
         sortOrder: 5,
       ),
+      MenuItem(
+        id: 'menu-7',
+        itemType: MenuItemType.bundle,
+        name: 'Paket Ngopi Santai',
+        description: 'Kopi Susu Gula Aren (Regular) + Croissant Butter.',
+        basePrice: 29000,
+        monogramTone: MenuMonogramTone.terracotta,
+        sortOrder: 6,
+        modifierGroupIds: ['mod-sugar'],
+        bundleGroups: [
+          BundleGroup(
+            id: 'bg-1',
+            name: 'Isi Paket',
+            selectionMode: BundleSelectionMode.fixed,
+            items: [
+              BundleGroupItem(
+                id: 'bgi-1',
+                componentMenuId: 'menu-1',
+                componentVariantId: 'var-1a',
+                qty: 1,
+                sortOrder: 0,
+              ),
+              BundleGroupItem(
+                id: 'bgi-2',
+                componentMenuId: 'menu-6',
+                qty: 1,
+                sortOrder: 1,
+              ),
+            ],
+          ),
+        ],
+      ),
     ];
 
     return const CatalogMockState(
@@ -301,10 +478,14 @@ class CatalogMockNotifier extends Notifier<CatalogMockState> {
     }
   }
 
-  void deleteMenuItem(String itemId) {
+  bool deleteMenuItem(String itemId) {
+    if (state.bundlesUsingMenuItem(itemId).isNotEmpty) {
+      return false;
+    }
     state = state.copyWith(
       items: state.items.where((item) => item.id != itemId).toList(),
     );
+    return true;
   }
 
   // ---------------------------------------------------------------------------

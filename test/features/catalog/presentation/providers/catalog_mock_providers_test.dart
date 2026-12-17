@@ -89,4 +89,51 @@ void main() {
       );
     });
   });
+
+  group('CatalogMockNotifier bundle domain rules', () {
+    test('resolves seeded bundle price, auto-disables when component is sold out, and guards component deletion', () {
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+
+      final state = container.read(catalogMockProvider);
+      final bundle = state.itemById('menu-7')!;
+
+      expect(state.hasBundles, isTrue);
+      expect(bundle.isBundle, isTrue);
+      expect(bundle.basePrice, 29000);
+      expect(state.normalPriceForBundle(bundle), 36000);
+      expect(state.isEffectivelyAvailable(bundle), isTrue);
+      expect(
+        state.formatBundleSummary(bundle),
+        'Paket • Kopi Susu Gula Aren + Croissant Butter',
+      );
+
+      // Delete guard protects both component item and locked variant.
+      expect(state.bundlesUsingMenuItem('menu-1').map((b) => b.id), ['menu-7']);
+      expect(state.bundlesUsingVariant('var-1a').map((b) => b.id), ['menu-7']);
+      expect(
+        container.read(catalogMockProvider.notifier).deleteMenuItem('menu-1'),
+        isFalse,
+      );
+
+      // Marking Croissant Butter unavailable automatically disables bundle.
+      container
+          .read(catalogMockProvider.notifier)
+          .toggleMenuAvailability('menu-6', false);
+      final updated = container.read(catalogMockProvider);
+      final updatedBundle = updated.itemById('menu-7')!;
+      expect(updated.isEffectivelyAvailable(updatedBundle), isFalse);
+      expect(updated.unavailabilityReason(updatedBundle), 'Croissant Butter');
+
+      // Restoring component brings bundle back online.
+      container
+          .read(catalogMockProvider.notifier)
+          .toggleMenuAvailability('menu-6', true);
+      final restored = container.read(catalogMockProvider);
+      expect(
+        restored.isEffectivelyAvailable(restored.itemById('menu-7')!),
+        isTrue,
+      );
+    });
+  });
 }
