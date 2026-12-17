@@ -17,13 +17,13 @@ Membangun fondasi **Katalog Menu F&B Offline-First** pada **Redneck POS Lite** y
 
 | Topik | Keputusan | Alasan |
 | --- | --- | --- |
-| **Layar Landing Pasca-PIN** | **Langsung ke Katalog Kasir (`Grid 2 Kolom`)**, tanpa Bottom Navigation | Kasir langsung bekerja saat jam ramai tanpa melewati dashboard omzet; `RStickyCartBar` menguasai zona jempol bawah sepenuhnya. |
+| **Layar Landing Pasca-PIN** | **Langsung ke Katalog Kasir (`1 Kolom Kartu Horizontal` di HP)**, tanpa Bottom Navigation | Kasir langsung bekerja saat jam ramai tanpa melewati dashboard omzet; `RStickyCartBar` menguasai zona jempol bawah sepenuhnya. |
 | **Varian Item** | **One-to-many per item** (`menu_variants`, input *free text* nama + harga, bukan master data) + preset cepat (*"Hot / Ice"*, *"Regular / Large"*, *"S / M / L"*, *"Biasa / Jumbo"*) & saran nama varian lokal | Harga & makna varian (misal Hot/Ice, Paha/Dada) unik per menu; tidak membebani UMKM dengan master varian terpisah. Saat mode varian aktif, input Harga Dasar disembunyikan. |
 | **Add-On / Modifier** | **Master Data terpisah** (`modifier_groups` + `modifier_options`) yang ditempelkan ke menu via join table | Pemilik usaha cukup membuat grup (*"Level Gula"*, *"Topping"*) satu kali dan menempelkannya ke puluhan menu tanpa ketik ulang. |
 | **Navigasi Kelola Menu (`Back-Office`)** | **1 layar `CatalogManagementPage` ber-3 Underline Tab** (`Menu`, `Kategori`, `Add-On`) + swipeable `TabBarView` + contextual solid primary pill (`32 dp`, touch target `48 dp`) di kanan `AppBar` | Menghindari kotak pill bertumpuk; indikator terracotta & badge solid brand terinterpolasi 1:1 saat tap/swipe, sementara pill `+ Menu` / `+ Kategori` / `+ Add-On` di header menjaga area list bebas dari FAB mengambang dan tidak menabrak drag handle/`RSwitch` kartu terakhir. |
 | **Gaya Bahasa (*UX Writing*)** | **Conversational & Akrab** (*"partner jualan UMKM"*) | Tombol & badge tetap singkat dan lugas untuk kecepatan kerja; empty state, helper, toast, dan dialog konfirmasi memakai bahasa Indonesia hangat (*yuk, nih, sip, tenang*). |
-| **Foto Menu** | **Opsional** (path file lokal offline via `path_provider`) + **fallback monogram/ikon kategori tonal hangat** | UMKM bisa langsung jualan tanpa wajib foto; jika memakai foto, tetap aman 100% offline dan hemat memori. |
-| **Tata Letak Kasir** | **Grid 2 Kolom** di HP portrait (adaptif 3–4 kolom di tablet) | Visual seimbang, muat ~6–8 kartu menu nyaman di satu layar smartphone dengan target sentuh luas (`>= 48dp`). |
+| **Foto Menu** | **Opsional** (path file lokal offline via `path_provider`) + **fallback asset gambar placeholder** (`assets/images/menu_placeholder.png`) di layar kasir | UMKM bisa langsung jualan tanpa wajib foto; menghindari banner gradien monogram besar di kasir sekaligus tetap aman 100% offline. |
+| **Tata Letak Kasir** | **1 Kolom Kartu Horizontal** di HP portrait (adaptif 2–3 kolom di tablet/desktop) | Nama menu 1–2 baris terbaca lega tanpa terpotong, muat ~6 item per layar smartphone, dan tombol bulat `+` / `${qty}x` di kanan bawah nyaman dijangkau jempol. |
 | **Interaksi Tap vs Long-Press** | **Tap 1x** menu polos → langsung masuk keranjang; **Tap 1x** menu bervarian/add-on → buka `RBottomSheet`; **Long-press** → sheet aksi cepat | Menjaga kecepatan checkout harian sekaligus memberi akses instan untuk **Tandai Habis / Tersedia** dan **Tambah dengan Catatan** tanpa salah pencet. |
 | **Toko Baru (Katalog Kosong)** | `REmptyState` di Kasir dengan CTA **"Tambah Menu Pertama"** | Merchant baru pasca-setup langsung diarahkan mengisi menu pertama tanpa bingung mencari menu pengaturan. |
 
@@ -89,7 +89,7 @@ Seluruh tabel katalog memakai **client-generated UUID primary key (`TEXT`)**, ko
 
 ```mermaid
 flowchart TD
-    A["PinLockPage (PIN Valid)"] --> B["CashierCatalogPage (Grid 2 Kolom)"]
+    A["PinLockPage (PIN Valid)"] --> B["CashierCatalogPage (1 Kolom Horizontal / Adaptif Tablet)"]
     B -->|"Katalog Kosong"| B1["REmptyState: Tambah Menu Pertama"]
     B1 --> E["MenuItemFormPage"]
 
@@ -113,11 +113,11 @@ flowchart TD
 ### 4.1 `CashierCatalogPage` (Layar Utama Kasir)
 - **AppBar:** Nama Toko dari sesi aktif (`Outfit` bold), shortcut **Open Bill** *(saat modul order aktif)*, dan tombol **Hub Menu / Pengaturan** (`LucideIcons.settings`) di pojok kanan atas.
 - **Area Filter:** `RTextField` pencarian cepat (*"Cari menu..."*) + strip horizontal `RChip` kategori (*Semua* + kategori aktif berurutan).
-- **Grid 2 Kolom (`SliverGrid` / `GridView.builder`):**
-  - Setiap kartu dibungkus `RepaintBoundary` dengan `RCard`.
-  - Thumbnail gambar lokal memakai `Image.file(..., cacheWidth: ..., cacheHeight: ...)` atau fallback **monogram/ikon kategori** berlatar tonal hangat (`surfaceContainerLow` / `primaryContainer`).
-  - Nama menu maksimal 2 baris (`TextOverflow.ellipsis`), harga memakai `RMoneyText` (`tabularFigures`), dan badge ringkas jika memiliki varian (`"Varian"`) atau sedang habis (`RBadge("Habis", tone: RBadgeTone.error)`).
-- **Zona Bawah:** `RStickyCartBar` (muncul/aktif saat ada item di keranjang; tanpa `BottomNavigationBar`).
+- **Daftar / Grid Menu Adaptif (`GridView.builder` — 1 Kolom HP, 2–3 Kolom Tablet):**
+  - Setiap kartu horizontal (`~108 dp`) dibungkus `RepaintBoundary` dengan `RCard` (`elevated` default, `outlined` aksen Terracotta saat `cartQty > 0`).
+  - Thumbnail kiri (`88×88 dp`, rounded `12 dp`) memakai foto lokal `Image.file(..., cacheWidth: ..., cacheHeight: ...)` atau fallback gambar placeholder `assets/images/menu_placeholder.png`.
+  - Konten kanan menampilkan nama menu maks 2 baris (`TextOverflow.ellipsis`), metadata ringkas opsional (varian/add-on/deskripsi), harga `RMoneyText` (`tabularFigures`) di kiri bawah, serta tombol bulat kanan bawah (`+` gelap saat `qty == 0`, lingkaran Terracotta `${qty}x` saat ada di keranjang, atau `RBadge("Habis")` saat tidak tersedia).
+- **Zona Bawah:** `RStickyCartBar` berbentuk **floating Espresso pill** (`#1C1917` + tombol `Bayar` Terracotta) yang tersembunyi saat keranjang kosong dan muncul halus di atas list begitu ada item di keranjang; tanpa `BottomNavigationBar`.
 
 ### 4.2 `MenuOptionSheet` (`RBottomSheet`)
 - Ditampilkan saat kasir tap menu bervarian/add-on atau memilih *"Tambah dengan Catatan"* dari menu *long-press*.

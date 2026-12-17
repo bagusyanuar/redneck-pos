@@ -17,7 +17,7 @@ Design and UI standards for **redneck_pos**, prioritizing fast one-handed smartp
 - **Brand Palette ("Espresso Charcoal & Burnt Terracotta")**:
   - Primary / Brand CTA: Burnt Terracotta (`#D94E28`)
   - Ink / Structural Dark: Espresso Charcoal (`#1C1917`)
-  - Light Canvas & Card Surfaces: Warm Alabaster (`#FAF8F5`), Tonal Container (`#F2EFE9`)
+  - Light Canvas & Card Surfaces: Crisp Off-White (`#F8F9FA`), Pure White Cards (`#FFFFFF`), Tonal Container (`#F1F3F5`)
   - Semantic F&B Status Accents: Paid/Synced Emerald (`#059669`), Open Bill/Pending Amber (`#D97706`), Dine-in Cobalt (`#2563EB`), Takeaway Teal (`#0D9488`), Void/Error Crimson (`#DC2626`)
 - **Typography**: `Outfit` (`display*`, `headline*`, `title*`) for headings/categories and `Inter` (`body*`, `label*`) for menu items, forms, and `tabularFigures` currency amounts.
 - **Consistent `R` Prefix**: Name general-purpose shared UI primitives with the `R` prefix (`RButton`, `RTextField`, `RPasswordField`, `RSelectField`, `RCard`, `RListTile`, `RBadge`, `RChip`, `RSegmentedControl`, `RSwitch`, `RRadio`, `RCheckbox`, `RQuantityStepper`, `RNumpad`, `RMoneyText`, `RStickyCartBar`, `RBottomSheet`, `RConfirmDialog`, `RToast`, `RSkeleton`, `REmptyState`) in `lib/shared/widgets/r_<name>.dart`. Prefer them over ad-hoc styled Material widgets inside feature pages.

@@ -7,14 +7,14 @@
 
 ## 1. Current Stage
 - **Project:** `redneck_pos` — Mobile-first, offline-first **F&B POS** (Dine-in & Takeaway) for UMKM (`Lite / Pro / Enterprise`).
-- **Stage:** Phase 0 (Design System & UI Kit) & Phase 1 (Core + Auth Lite) verified; Phase 2 **Catalog UI Mock Slice** (Cashier Grid, Option/Quick-Action/Cart Preview sheets & Back-Office Management) verified (`53/53` tests). Ready to wire Drift SQLite `CatalogLocalDataSource` and author Checkout/Inventory PRDs.
+- **Stage:** Phase 0 (Design System & UI Kit) & Phase 1 (Core + Auth Lite) verified; Phase 2 **Catalog UI Mock Slice** (1-col Horizontal Cashier Catalog, Option/Quick-Action/Cart Preview sheets & Back-Office Management) verified (`54/54` tests). Ready to wire Drift SQLite `CatalogLocalDataSource` and author Checkout/Inventory PRDs.
 
 ---
 
 ## 2. Implemented & Verified Baseline
 - **Phase 0 — UI Kit & Core:** `21` `R`-prefixed shared widgets (`lib/shared/widgets/` + `widgetbook/`), `Result`/`Failure`, `MockFlags`, `AppDatabase` (`Drift` + `sqlite_async`).
 - **Phase 1 — Auth Lite (`lib/features/auth/`, `lib/features/onboarding/`):** Splash/Onboarding routing, `local_anonymous` Store Setup, 6-Digit PIN Lock (PBKDF2-HMAC-SHA256 + persisted 5-attempt/30s cooldown), Recovery Key (`RDN-XXXX-XXXX` with auto-rotation).
-- **Phase 2 — Catalog UI Mock Slice (`lib/features/catalog/`):** `CashierAppBar`, `CashierCatalogPage` (2-col grid, search/category chips, `MenuOptionSheet`, `CashierQuickActionSheet`, `CartPreviewSheet`, `RStickyCartBar`), `StoreHubPage`, `CatalogManagementPage` (`Menu`, `Kategori` drag-and-drop, `Add-On`), `CategoryFormSheet`, `MenuItemFormPage`, `ModifierGroupFormPage`.
+- **Phase 2 — Catalog UI Mock Slice (`lib/features/catalog/`):** `CashierAppBar`, `CashierCatalogPage` (1-col horizontal mobile / adaptive 2–3 col tablet, search/category chips, `MenuOptionSheet`, `CashierQuickActionSheet`, `CartPreviewSheet`, `RStickyCartBar`), `StoreHubPage`, `CatalogManagementPage` (`Menu`, `Kategori` drag-and-drop, `Add-On`), `CategoryFormSheet`, `MenuItemFormPage`, `ModifierGroupFormPage`.
 
 ---
 
