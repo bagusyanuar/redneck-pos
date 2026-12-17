@@ -67,8 +67,8 @@ final WidgetbookComponent rButtonComponent = WidgetbookComponent(
             ),
             const SizedBox(height: 10),
             RButton(
-              label: 'Simpan Open Bill (Tonal)',
-              variant: RButtonVariant.tonal,
+              label: 'Simpan Open Bill (Accent)',
+              variant: RButtonVariant.accent,
               onPressed: () {},
             ),
             const SizedBox(height: 10),

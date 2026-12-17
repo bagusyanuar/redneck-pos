@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:redneck_pos/core/theme/pos_tokens.dart';
 
 /// Visual hierarchy variants for [RButton].
-enum RButtonVariant { primary, tonal, outlined, text, danger }
+enum RButtonVariant { primary, accent, outlined, text, danger }
 
 /// Size presets for [RButton].
 enum RButtonSize { small, medium, large }
@@ -111,11 +111,15 @@ class RButton extends StatelessWidget {
         disabledBackgroundColor: colorScheme.primary.withValues(alpha: 0.32),
         disabledForegroundColor: colorScheme.onPrimary.withValues(alpha: 0.85),
       ),
-      RButtonVariant.tonal => FilledButton.styleFrom(
+      RButtonVariant.accent => FilledButton.styleFrom(
+        backgroundColor: colorScheme.tertiary,
+        foregroundColor: colorScheme.onTertiary,
         minimumSize: minimumSize,
         fixedSize: fixedSize,
         padding: _padding,
         shape: shape,
+        disabledBackgroundColor: colorScheme.tertiary.withValues(alpha: 0.32),
+        disabledForegroundColor: colorScheme.onTertiary.withValues(alpha: 0.85),
       ),
       RButtonVariant.outlined => OutlinedButton.styleFrom(
         foregroundColor: colorScheme.onSurface,
@@ -149,7 +153,7 @@ class RButton extends StatelessWidget {
       final colorScheme = Theme.of(context).colorScheme;
       final indicatorColor = switch (variant) {
         RButtonVariant.primary => colorScheme.onPrimary,
-        RButtonVariant.tonal => colorScheme.onSecondaryContainer,
+        RButtonVariant.accent => colorScheme.onTertiary,
         RButtonVariant.outlined => colorScheme.onSurface,
         RButtonVariant.text => colorScheme.primary,
         RButtonVariant.danger => colorScheme.onError,
@@ -187,12 +191,9 @@ class RButton extends StatelessWidget {
     final content = _buildContent(context);
 
     final button = switch (variant) {
-      RButtonVariant.primary || RButtonVariant.danger => FilledButton(
-        onPressed: effectiveOnPressed,
-        style: mergedStyle,
-        child: content,
-      ),
-      RButtonVariant.tonal => FilledButton.tonal(
+      RButtonVariant.primary ||
+      RButtonVariant.accent ||
+      RButtonVariant.danger => FilledButton(
         onPressed: effectiveOnPressed,
         style: mergedStyle,
         child: content,

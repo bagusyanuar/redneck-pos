@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:redneck_pos/core/theme/app_colors.dart';
 import 'package:redneck_pos/core/theme/app_theme.dart';
 import 'package:redneck_pos/shared/widgets/r_badge.dart';
 import 'package:redneck_pos/shared/widgets/r_bottom_sheet.dart';
@@ -83,6 +84,61 @@ void main() {
       expect(taps, 1);
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
     });
+
+    testWidgets(
+      'uses deep teal tertiary accent colors in light and dark modes',
+      (tester) async {
+        await tester.pumpWidget(
+          _wrap(
+            RButton(
+              label: 'Simpan Bill',
+              variant: RButtonVariant.accent,
+              onPressed: () {},
+            ),
+          ),
+        );
+
+        final lightButton = tester.widget<FilledButton>(
+          find.byType(FilledButton),
+        );
+        expect(
+          lightButton.style?.backgroundColor?.resolve(<WidgetState>{}),
+          AppColors.accentTeal,
+        );
+        expect(
+          lightButton.style?.foregroundColor?.resolve(<WidgetState>{}),
+          Colors.white,
+        );
+
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.dark,
+            home: Scaffold(
+              body: Center(
+                child: RButton(
+                  label: 'Simpan Bill',
+                  variant: RButtonVariant.accent,
+                  onPressed: () {},
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final darkButton = tester.widget<FilledButton>(
+          find.byType(FilledButton),
+        );
+        expect(
+          darkButton.style?.backgroundColor?.resolve(<WidgetState>{}),
+          AppColors.accentTealDark,
+        );
+        expect(
+          darkButton.style?.foregroundColor?.resolve(<WidgetState>{}),
+          AppColors.espressoCharcoal,
+        );
+      },
+    );
   });
 
   group('RQuantityStepper', () {

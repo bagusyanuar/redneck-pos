@@ -81,7 +81,7 @@ class REmptyState extends StatelessWidget {
                 label: actionLabel,
                 variant: isError
                     ? RButtonVariant.primary
-                    : RButtonVariant.tonal,
+                    : RButtonVariant.accent,
                 isFullWidth: false,
                 onPressed: onAction,
               ),

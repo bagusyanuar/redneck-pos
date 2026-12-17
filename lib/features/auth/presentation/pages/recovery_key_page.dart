@@ -180,7 +180,7 @@ class _RecoveryKeyPageState extends ConsumerState<RecoveryKeyPage> {
                                       'copy_recovery_key_button',
                                     ),
                                     label: 'Salin Kode',
-                                    variant: RButtonVariant.tonal,
+                                    variant: RButtonVariant.accent,
                                     leading: const Icon(
                                       LucideIcons.copy,
                                       size: 18,

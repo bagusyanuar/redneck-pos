@@ -17,6 +17,10 @@ abstract final class AppColors {
   static const Color espressoCharcoal = Color(0xFF1C1917);
   static const Color warmStone = Color(0xFF5A6068);
 
+  // Secondary button / action accent (Deep Teal, warm-cool balance with Terracotta & Espresso)
+  static const Color accentTeal = Color(0xFF0F766E);
+  static const Color accentTealDark = Color(0xFF2DD4BF);
+
   // Light surfaces (Crisp Off-White canvas for clean contrast against #FFFFFF cards)
   static const Color surfaceLight = Color(0xFFF8F9FA);
   static const Color surfaceContainerLowestLight = Color(0xFFFFFFFF);

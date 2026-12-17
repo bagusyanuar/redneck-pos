@@ -175,7 +175,7 @@ class RBadge extends StatelessWidget {
       ),
     );
 
-    return Material(
+    final badge = Material(
       color: resolvedBg,
       shape: RoundedRectangleBorder(
         borderRadius: radius,
@@ -184,6 +184,21 @@ class RBadge extends StatelessWidget {
       child: onTap != null
           ? InkWell(borderRadius: radius, onTap: onTap, child: content)
           : content,
+    );
+
+    if (onTap == null) return badge;
+
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 36),
+        child: Align(
+          alignment: Alignment.center,
+          widthFactor: 1.0,
+          child: badge,
+        ),
+      ),
     );
   }
 }
