@@ -107,7 +107,7 @@ Spesifikasi lengkap: [option-3-hybrid-local-first-claim-on-upgrade.md](../accoun
 ## 6. Sistem Desain & Kebutuhan UX *(Terkunci)*
 
 Telah dibangun di `lib/core/theme/` dan `lib/shared/widgets/` (21 widget reusable berawalan `R` + Widgetbook stories):
-- **Palet Warna:** Crisp Off-White (`#F8F9FA`) untuk latar dengan kartu putih bersih (`#FFFFFF`), Espresso Charcoal (`#1C1917`) warna gelap utama, Burnt Terracotta (`#D94E28`) aksen CTA utama.
+- **Palet Warna:** Crisp Off-White (`#F8F9FA`) untuk latar dengan kartu putih bersih (`#FFFFFF`), Espresso Charcoal (`#1C1917`) warna gelap utama & dasar dark surfaces, Burnt Terracotta (`#D94E28` Light / `#EF6C45` Dark) aksen CTA utama (`RButtonVariant.primary`), serta Deep Teal (`#0F766E` Light / `#2DD4BF` Dark) sebagai aksen tombol sekunder (`colorScheme.tertiary` / `RButtonVariant.accent`).
 - **Aksen Semantik F&B:** Paid Emerald (`#059669`), Open Bill Amber (`#D97706`), Dine-in Cobalt (`#2563EB`), Takeaway Teal (`#0D9488`), Void/Error Crimson (`#DC2626`).
 - **Tipografi & Ikon:** `Outfit` untuk judul/display, `Inter` untuk UI/isi dengan `tabularFigures` pada seluruh angka mata uang dan kuantitas (`RMoneyText`), serta `lucide_icons_flutter` untuk ikon.
 - **Ergonomi Kasir Mobile & Performa 60/120fps:** Sticky checkout bar di bawah (`RStickyCartBar`), target sentuh besar (`RNumpad`, `RQuantityStepper`), bottom sheet (`RBottomSheet`) & dialog konfirmasi (`RConfirmDialog`), serta aturan rendering bebas patah-patah di `.agents/rules/mobile-pos-ui-ux.md`.
