@@ -1,9 +1,57 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:redneck_pos/core/constants/app_assets.dart';
 import 'package:redneck_pos/core/theme/app_colors.dart';
 import 'package:redneck_pos/core/theme/pos_tokens.dart';
 import 'package:redneck_pos/features/catalog/domain/entities/menu_item.dart';
+
+/// Square photo/placeholder thumbnail shared by cashier and management menu cards.
+class MenuCardThumbnail extends StatelessWidget {
+  const MenuCardThumbnail({
+    required this.isAvailable,
+    this.size = 88,
+    this.borderRadius = PosTokens.controlRadiusLarge,
+    super.key,
+  });
+
+  final bool isAvailable;
+  final double size;
+  final double borderRadius;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final cachePx = (size * 2).round();
+
+    return Opacity(
+      opacity: isAvailable ? 1.0 : 0.48,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(borderRadius),
+        child: Container(
+          width: size,
+          height: size,
+          color: colorScheme.surfaceContainerLow,
+          child: Image.asset(
+            AppAssets.menuPlaceholder,
+            width: size,
+            height: size,
+            fit: BoxFit.cover,
+            cacheWidth: cachePx,
+            cacheHeight: cachePx,
+            errorBuilder: (_, _, _) => Center(
+              child: Icon(
+                LucideIcons.utensilsCrossed,
+                size: 24,
+                color: colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
 
 /// Displays either a mock photo frame or a warm tonal monogram tile for a [MenuItem].
 class MenuThumbnail extends StatelessWidget {

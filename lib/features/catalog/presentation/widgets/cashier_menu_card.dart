@@ -1,9 +1,9 @@
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:redneck_pos/core/constants/app_assets.dart';
 import 'package:redneck_pos/core/theme/pos_tokens.dart';
 import 'package:redneck_pos/features/catalog/domain/entities/menu_item.dart';
+import 'package:redneck_pos/features/catalog/presentation/widgets/menu_thumbnail.dart';
 import 'package:redneck_pos/shared/widgets/r_badge.dart';
 import 'package:redneck_pos/shared/widgets/r_card.dart';
 import 'package:redneck_pos/shared/widgets/r_money_text.dart';
@@ -75,7 +75,7 @@ class CashierMenuCard extends StatelessWidget {
               children: [
                 Align(
                   alignment: Alignment.centerLeft,
-                  child: _CardThumbnail(isAvailable: item.isAvailable),
+                  child: MenuCardThumbnail(isAvailable: item.isAvailable),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -157,46 +157,6 @@ class CashierMenuCard extends StatelessWidget {
                   ),
                 ),
               ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _CardThumbnail extends StatelessWidget {
-  const _CardThumbnail({required this.isAvailable});
-
-  final bool isAvailable;
-
-  static const double _size = 88;
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
-    return Opacity(
-      opacity: isAvailable ? 1.0 : 0.48,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(PosTokens.controlRadiusLarge),
-        child: Container(
-          width: _size,
-          height: _size,
-          color: colorScheme.surfaceContainerLow,
-          child: Image.asset(
-            AppAssets.menuPlaceholder,
-            width: _size,
-            height: _size,
-            fit: BoxFit.cover,
-            cacheWidth: 176,
-            cacheHeight: 176,
-            errorBuilder: (_, _, _) => Center(
-              child: Icon(
-                LucideIcons.utensilsCrossed,
-                size: 24,
-                color: colorScheme.onSurfaceVariant,
-              ),
             ),
           ),
         ),

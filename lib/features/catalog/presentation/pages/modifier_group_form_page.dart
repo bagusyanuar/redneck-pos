@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:uuid/uuid.dart';
 
 import 'package:redneck_pos/core/theme/pos_tokens.dart';
+import 'package:redneck_pos/core/utils/rupiah_input_formatter.dart';
 import 'package:redneck_pos/features/catalog/domain/entities/modifier_group.dart';
 import 'package:redneck_pos/features/catalog/presentation/providers/catalog_mock_providers.dart';
 import 'package:redneck_pos/shared/widgets/r_button.dart';
@@ -75,7 +76,9 @@ class _ModifierGroupFormPageState extends ConsumerState<ModifierGroupFormPage> {
             id: opt.id,
             nameController: TextEditingController(text: opt.name),
             priceController: TextEditingController(
-              text: opt.priceDelta > 0 ? opt.priceDelta.toString() : '',
+              text: opt.priceDelta > 0
+                  ? RupiahInputFormatter.formatAmount(opt.priceDelta)
+                  : '',
             ),
             isAvailable: opt.isAvailable,
           ),
@@ -133,7 +136,9 @@ class _ModifierGroupFormPageState extends ConsumerState<ModifierGroupFormPage> {
       final draft = _options[i];
       final optName = draft.nameController.text.trim();
       if (optName.isEmpty) continue;
-      final priceDelta = int.tryParse(draft.priceController.text.trim()) ?? 0;
+      final priceDelta = RupiahInputFormatter.parseOrZero(
+        draft.priceController.text,
+      );
       parsedOptions.add(
         ModifierOption(
           id: draft.id,
@@ -526,11 +531,14 @@ class _OptionDraftRow extends StatelessWidget {
                 child: RTextField(
                   key: ValueKey('option_price_field_$index'),
                   controller: draft.priceController,
-                  label: 'Tambah Harga',
+                  label: 'Tambah Harga (Rp)',
                   hint: '0 = gratis',
                   size: RTextFieldSize.small,
                   keyboardType: TextInputType.number,
-                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                  style: textTheme.bodyMedium?.copyWith(
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                  inputFormatters: const [RupiahInputFormatter()],
                 ),
               ),
             ],

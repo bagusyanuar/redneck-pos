@@ -344,9 +344,9 @@ class _CashierFilterHeader extends StatelessWidget {
             variant: RTextFieldVariant.outlined,
             prefixIcon: const Icon(LucideIcons.search),
             suffixIcon: query.isNotEmpty
-                ? IconButton(
+                ? RFieldIconAction(
                     tooltip: 'Bersihkan pencarian',
-                    onPressed: onClearSearch,
+                    onTap: onClearSearch,
                     icon: const Icon(LucideIcons.x, size: 16),
                   )
                 : null,

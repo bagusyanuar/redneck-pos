@@ -29,9 +29,29 @@ void main() {
         await tester.pumpWidget(_buildTestApp());
         await tester.pumpAndSettle();
 
-        // Seeded mock items appear on Menu tab.
+        // Seeded mock items appear on Menu tab with clean 1-line subtitle and min-max price.
         expect(find.text('Kopi Susu Gula Aren'), findsOneWidget);
+        expect(find.text('Kopi • 2 varian • 2 add-on'), findsOneWidget);
+        expect(find.text('Rp 18.000 – 23.000'), findsOneWidget);
+        expect(
+          find.descendant(
+            of: find.byKey(const ValueKey('manage_menu_card_menu-1')),
+            matching: find.text('Habis'),
+          ),
+          findsNothing,
+        );
         expect(find.text('Nasi Goreng Kampung'), findsOneWidget);
+
+        // Search field and status filter button align in height both before and during search.
+        final initialSearchHeight = tester
+            .getSize(find.byKey(const ValueKey('catalog_menu_search_field')))
+            .height;
+        final initialFilterHeight = tester
+            .getSize(
+              find.byKey(const ValueKey('catalog_menu_status_filter_button')),
+            )
+            .height;
+        expect(initialSearchHeight, initialFilterHeight);
 
         // Filter via search.
         await tester.enterText(
@@ -39,6 +59,20 @@ void main() {
           'Matcha',
         );
         await tester.pumpAndSettle();
+        expect(
+          tester
+              .getSize(find.byKey(const ValueKey('catalog_menu_search_field')))
+              .height,
+          initialSearchHeight,
+        );
+        expect(
+          tester
+              .getSize(
+                find.byKey(const ValueKey('catalog_menu_status_filter_button')),
+              )
+              .height,
+          initialSearchHeight,
+        );
         expect(find.text('Matcha Latte'), findsOneWidget);
         expect(find.text('Kopi Susu Gula Aren'), findsNothing);
 
@@ -54,6 +88,13 @@ void main() {
           find.byKey(const ValueKey('manage_menu_switch_menu-3')),
         );
         await tester.pumpAndSettle();
+        expect(
+          find.descendant(
+            of: find.byKey(const ValueKey('manage_menu_card_menu-3')),
+            matching: find.text('Habis'),
+          ),
+          findsOneWidget,
+        );
         expect(
           find.text('Oke, Matcha Latte ditandai habis dulu.'),
           findsOneWidget,
@@ -119,12 +160,27 @@ void main() {
           find.byKey(const ValueKey('variant_price_field_1')),
           '15000',
         );
+        await tester.pumpAndSettle();
+        final price0Editable = tester.widget<EditableText>(
+          find.descendant(
+            of: find.byKey(const ValueKey('variant_price_field_0')),
+            matching: find.byType(EditableText),
+          ),
+        );
+        final price1Editable = tester.widget<EditableText>(
+          find.descendant(
+            of: find.byKey(const ValueKey('variant_price_field_1')),
+            matching: find.byType(EditableText),
+          ),
+        );
+        expect(price0Editable.controller.text, '12.000');
+        expect(price1Editable.controller.text, '15.000');
 
         await tester.tap(find.byKey(const ValueKey('menu_form_save_button')));
         await tester.pumpAndSettle();
         await tester.pump(const Duration(seconds: 4));
 
-        // Newly added menu appears in the management list.
+        // Newly added menu appears in the management list with formatted range.
         final verticalListScrollable = find.byWidgetPredicate(
           (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
         );
@@ -134,6 +190,7 @@ void main() {
           scrollable: verticalListScrollable.last,
         );
         expect(find.text('Es Teh Leci'), findsOneWidget);
+        expect(find.text('Rp 12.000 – 15.000'), findsOneWidget);
       },
     );
 
@@ -223,6 +280,14 @@ void main() {
       await tester.enterText(
         find.byKey(const ValueKey('option_price_field_0')),
         '3000',
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('option_price_field_0')),
+          matching: find.text('3.000'),
+        ),
+        findsOneWidget,
       );
       await tester.ensureVisible(
         find.byKey(const ValueKey('modifier_add_option_button')),
@@ -429,6 +494,113 @@ void main() {
         await tester.pump(const Duration(seconds: 4));
 
         expect(find.text('Dessert'), findsNothing);
+      },
+    );
+
+    testWidgets(
+      'long-press on manage menu card opens 4 quick actions and supports duplicate, toggle, and delete',
+      (tester) async {
+        tester.view.physicalSize = const Size(390, 844);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+
+        await tester.pumpWidget(_buildTestApp());
+        await tester.pumpAndSettle();
+
+        // Long-press Kopi Susu Gula Aren card to open Aksi Cepat sheet.
+        await tester.longPress(
+          find.byKey(const ValueKey('manage_menu_card_menu-1')),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text('Aksi Cepat'), findsOneWidget);
+        expect(
+          find.byKey(const ValueKey('manage_quick_action_toggle_availability')),
+          findsOneWidget,
+        );
+        expect(
+          find.byKey(const ValueKey('manage_quick_action_duplicate')),
+          findsOneWidget,
+        );
+        expect(
+          find.byKey(const ValueKey('manage_quick_action_edit')),
+          findsOneWidget,
+        );
+        expect(
+          find.byKey(const ValueKey('manage_quick_action_delete')),
+          findsOneWidget,
+        );
+
+        // Toggle availability from quick action sheet.
+        await tester.tap(
+          find.byKey(const ValueKey('manage_quick_action_toggle_availability')),
+        );
+        await tester.pumpAndSettle();
+        expect(
+          find.descendant(
+            of: find.byKey(const ValueKey('manage_menu_card_menu-1')),
+            matching: find.text('Habis'),
+          ),
+          findsOneWidget,
+        );
+        await tester.pump(const Duration(seconds: 4));
+
+        // Long-press again -> Duplikat Menu opens pre-filled form as new menu.
+        await tester.longPress(
+          find.byKey(const ValueKey('manage_menu_card_menu-1')),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.byKey(const ValueKey('manage_quick_action_duplicate')),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.byType(MenuItemFormPage), findsOneWidget);
+        expect(find.text('Duplikat Menu'), findsOneWidget);
+        expect(find.text('Kopi Susu Gula Aren (Salinan)'), findsOneWidget);
+
+        await tester.enterText(
+          find.byKey(const ValueKey('menu_form_name_field')),
+          'Kopi Susu Caramel',
+        );
+        await tester.tap(find.byKey(const ValueKey('menu_form_save_button')));
+        await tester.pumpAndSettle();
+        await tester.pump(const Duration(seconds: 4));
+
+        // Original and duplicated menu both exist.
+        expect(find.text('Kopi Susu Gula Aren'), findsOneWidget);
+        final verticalListScrollable = find.byWidgetPredicate(
+          (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+        );
+        await tester.scrollUntilVisible(
+          find.text('Kopi Susu Caramel'),
+          300,
+          scrollable: verticalListScrollable.last,
+        );
+        expect(find.text('Kopi Susu Caramel'), findsOneWidget);
+
+        // Long-press Americano (menu-2) -> Hapus Menu -> confirm delete.
+        await tester.scrollUntilVisible(
+          find.byKey(const ValueKey('manage_menu_card_menu-2')),
+          -300,
+          scrollable: verticalListScrollable.last,
+        );
+        await tester.longPress(
+          find.byKey(const ValueKey('manage_menu_card_menu-2')),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.byKey(const ValueKey('manage_quick_action_delete')),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text('Hapus Menu Ini?'), findsOneWidget);
+        await tester.tap(find.text('Hapus Menu'));
+        await tester.pumpAndSettle();
+        await tester.pump(const Duration(seconds: 4));
+
+        expect(find.text('Americano'), findsNothing);
       },
     );
   });

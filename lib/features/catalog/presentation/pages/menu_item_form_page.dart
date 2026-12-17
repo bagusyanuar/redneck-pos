@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -6,6 +5,7 @@ import 'package:uuid/uuid.dart';
 
 import 'package:redneck_pos/core/theme/app_colors.dart';
 import 'package:redneck_pos/core/theme/pos_tokens.dart';
+import 'package:redneck_pos/core/utils/rupiah_input_formatter.dart';
 import 'package:redneck_pos/features/catalog/domain/entities/menu_item.dart';
 import 'package:redneck_pos/features/catalog/domain/entities/menu_variant.dart';
 import 'package:redneck_pos/features/catalog/domain/entities/modifier_group.dart';
@@ -48,9 +48,14 @@ class _VariantDraft {
 /// Full-screen Add / Edit Menu Item form showcasing per-item variants
 /// (one-to-many with quick presets) + attachable Master Data Add-On groups.
 class MenuItemFormPage extends ConsumerStatefulWidget {
-  const MenuItemFormPage({this.item, super.key});
+  const MenuItemFormPage({this.item, this.duplicateFrom, super.key})
+    : assert(
+        item == null || duplicateFrom == null,
+        'Cannot pass both item and duplicateFrom.',
+      );
 
   final MenuItem? item;
+  final MenuItem? duplicateFrom;
 
   @override
   ConsumerState<MenuItemFormPage> createState() => _MenuItemFormPageState();
@@ -72,40 +77,49 @@ class _MenuItemFormPageState extends ConsumerState<MenuItemFormPage> {
   late final Set<String> _selectedModifierGroupIds;
 
   bool get _isEditing => widget.item != null;
+  bool get _isDuplicating => widget.duplicateFrom != null;
 
   @override
   void initState() {
     super.initState();
-    final existing = widget.item;
+    final seed = widget.item ?? widget.duplicateFrom;
     final catalog = ref.read(catalogMockProvider);
 
-    _nameController = TextEditingController(text: existing?.name ?? '');
+    final initialName = widget.item != null
+        ? widget.item!.name
+        : (widget.duplicateFrom != null
+              ? '${widget.duplicateFrom!.name} (Salinan)'
+              : '');
+
+    _nameController = TextEditingController(text: initialName);
     _descriptionController = TextEditingController(
-      text: existing?.description ?? '',
+      text: seed?.description ?? '',
     );
     _basePriceController = TextEditingController(
-      text: existing != null && !existing.hasVariants
-          ? existing.basePrice.toString()
+      text: seed != null && !seed.hasVariants
+          ? RupiahInputFormatter.formatAmount(seed.basePrice)
           : '',
     );
 
     _categoryId =
-        existing?.categoryId ??
+        seed?.categoryId ??
         (catalog.categories.isNotEmpty ? catalog.categories.first.id : null);
-    _hasMockPhoto = existing?.hasMockPhoto ?? false;
-    _monogramTone = existing?.monogramTone ?? MenuMonogramTone.terracotta;
-    _hasVariants = existing?.hasVariants ?? false;
-    _isAvailable = existing?.isAvailable ?? true;
-    _trackStock = existing?.trackStock ?? false;
-    _selectedModifierGroupIds = {...?existing?.modifierGroupIds};
+    _hasMockPhoto = seed?.hasMockPhoto ?? false;
+    _monogramTone = seed?.monogramTone ?? MenuMonogramTone.terracotta;
+    _hasVariants = seed?.hasVariants ?? false;
+    _isAvailable = seed?.isAvailable ?? true;
+    _trackStock = seed?.trackStock ?? false;
+    _selectedModifierGroupIds = {...?seed?.modifierGroupIds};
 
-    if (existing != null && existing.variants.isNotEmpty) {
+    if (seed != null && seed.variants.isNotEmpty) {
       _variants = [
-        for (final v in existing.variants)
+        for (final v in seed.variants)
           _VariantDraft(
-            id: v.id,
+            id: _isEditing ? v.id : _uuid.v4(),
             nameController: TextEditingController(text: v.name),
-            priceController: TextEditingController(text: v.price.toString()),
+            priceController: TextEditingController(
+              text: RupiahInputFormatter.formatAmount(v.price),
+            ),
             isDefault: v.isDefault,
           ),
       ];
@@ -229,13 +243,15 @@ class _MenuItemFormPageState extends ConsumerState<MenuItemFormPage> {
     }
 
     var parsedVariants = <MenuVariant>[];
-    var basePrice = int.tryParse(_basePriceController.text.trim()) ?? 0;
+    var basePrice =
+        RupiahInputFormatter.tryParse(_basePriceController.text) ?? 0;
 
     if (_hasVariants) {
       for (var i = 0; i < _variants.length; i++) {
         final draft = _variants[i];
         final vName = draft.nameController.text.trim();
-        final vPrice = int.tryParse(draft.priceController.text.trim()) ?? -1;
+        final vPrice =
+            RupiahInputFormatter.tryParse(draft.priceController.text) ?? -1;
         if (vName.isEmpty || vPrice < 0) {
           RToast.show(
             context,
@@ -347,7 +363,11 @@ class _MenuItemFormPageState extends ConsumerState<MenuItemFormPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(_isEditing ? 'Edit Menu' : 'Tambah Menu'),
+        title: Text(
+          _isEditing
+              ? 'Edit Menu'
+              : (_isDuplicating ? 'Duplikat Menu' : 'Tambah Menu'),
+        ),
         actions: [
           if (_isEditing)
             IconButton(
@@ -587,17 +607,30 @@ class _MenuItemFormPageState extends ConsumerState<MenuItemFormPage> {
                                     ),
                                     controller: _basePriceController,
                                     label: 'Harga Jual',
-                                    hint: 'Misal: 18000',
+                                    hint: 'Misal: 18.000',
                                     isRequired: true,
                                     keyboardType: TextInputType.number,
-                                    inputFormatters: [
-                                      FilteringTextInputFormatter.digitsOnly,
+                                    prefixIcon: Text(
+                                      'Rp',
+                                      style: textTheme.bodyLarge?.copyWith(
+                                        fontWeight: FontWeight.w600,
+                                        color: colorScheme.onSurfaceVariant,
+                                      ),
+                                    ),
+                                    style: textTheme.bodyLarge?.copyWith(
+                                      fontFeatures: const [
+                                        FontFeature.tabularFigures(),
+                                      ],
+                                    ),
+                                    inputFormatters: const [
+                                      RupiahInputFormatter(),
                                     ],
                                     validator: (val) {
                                       if (_hasVariants) return null;
-                                      final parsed = int.tryParse(
-                                        val?.trim() ?? '',
-                                      );
+                                      final parsed =
+                                          RupiahInputFormatter.tryParse(
+                                            val ?? '',
+                                          );
                                       if (parsed == null || parsed <= 0) {
                                         return 'Masukin harga lebih dari Rp 0 ya.';
                                       }
@@ -962,10 +995,13 @@ class _VariantDraftRow extends StatelessWidget {
                   key: ValueKey('variant_price_field_$index'),
                   controller: draft.priceController,
                   label: 'Harga (Rp)',
-                  hint: '15000',
+                  hint: '15.000',
                   size: RTextFieldSize.small,
                   keyboardType: TextInputType.number,
-                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                  style: textTheme.bodyMedium?.copyWith(
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                  inputFormatters: const [RupiahInputFormatter()],
                 ),
               ),
             ],

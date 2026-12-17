@@ -58,6 +58,14 @@ class _CatalogManagementPageState extends ConsumerState<CatalogManagementPage>
     );
   }
 
+  void _openDuplicateMenuForm(MenuItem source) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => MenuItemFormPage(duplicateFrom: source),
+      ),
+    );
+  }
+
   void _openCategorySheet() {
     showCategoryFormSheet(context);
   }
@@ -190,6 +198,7 @@ class _CatalogManagementPageState extends ConsumerState<CatalogManagementPage>
                       child: CatalogMenuTabSection(
                         onAddItem: _openMenuForm,
                         onEditItem: _openMenuForm,
+                        onDuplicateItem: _openDuplicateMenuForm,
                       ),
                     ),
                     _KeepAliveTabPage(

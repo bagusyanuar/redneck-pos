@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -6,11 +7,13 @@ import 'package:redneck_pos/core/theme/pos_tokens.dart';
 import 'package:redneck_pos/features/catalog/domain/entities/menu_category.dart';
 import 'package:redneck_pos/features/catalog/domain/entities/menu_item.dart';
 import 'package:redneck_pos/features/catalog/presentation/providers/catalog_mock_providers.dart';
+import 'package:redneck_pos/features/catalog/presentation/widgets/menu_manage_quick_action_sheet.dart';
 import 'package:redneck_pos/features/catalog/presentation/widgets/menu_thumbnail.dart';
 import 'package:redneck_pos/shared/widgets/r_badge.dart';
 import 'package:redneck_pos/shared/widgets/r_bottom_sheet.dart';
 import 'package:redneck_pos/shared/widgets/r_card.dart';
 import 'package:redneck_pos/shared/widgets/r_chip.dart';
+import 'package:redneck_pos/shared/widgets/r_confirm_dialog.dart';
 import 'package:redneck_pos/shared/widgets/r_empty_state.dart';
 import 'package:redneck_pos/shared/widgets/r_list_tile.dart';
 import 'package:redneck_pos/shared/widgets/r_money_text.dart';
@@ -26,11 +29,13 @@ enum _AvailabilityFilter { all, available, soldOut }
 class CatalogMenuTabSection extends ConsumerStatefulWidget {
   const CatalogMenuTabSection({
     required this.onEditItem,
+    required this.onDuplicateItem,
     required this.onAddItem,
     super.key,
   });
 
   final ValueChanged<MenuItem> onEditItem;
+  final ValueChanged<MenuItem> onDuplicateItem;
   final VoidCallback onAddItem;
 
   @override
@@ -112,6 +117,53 @@ class _CatalogMenuTabSectionState extends ConsumerState<CatalogMenuTabSection> {
     }
   }
 
+  void _toggleAvailability(MenuItem item, bool next) {
+    ref
+        .read(catalogMockProvider.notifier)
+        .toggleMenuAvailability(item.id, next);
+    RToast.show(
+      context,
+      message: next
+          ? 'Sip, ${item.name} siap dijual lagi!'
+          : 'Oke, ${item.name} ditandai habis dulu.',
+      tone: next ? RToastTone.success : RToastTone.warning,
+    );
+  }
+
+  Future<void> _handleLongPress(MenuItem item) async {
+    HapticFeedback.mediumImpact();
+    final action = await MenuManageQuickActionSheet.show(
+      context: context,
+      item: item,
+    );
+    if (action == null || !mounted) return;
+
+    switch (action) {
+      case MenuManageQuickAction.toggleAvailability:
+        _toggleAvailability(item, !item.isAvailable);
+      case MenuManageQuickAction.duplicate:
+        widget.onDuplicateItem(item);
+      case MenuManageQuickAction.edit:
+        widget.onEditItem(item);
+      case MenuManageQuickAction.delete:
+        final confirmed = await RConfirmDialog.show(
+          context,
+          title: 'Hapus Menu Ini?',
+          message:
+              'Menu "${item.name}" bakal dihapus dari kasir. Tenang, catatan penjualan lama tetap aman kok.',
+          confirmLabel: 'Hapus Menu',
+          tone: RConfirmDialogTone.danger,
+        );
+        if (!confirmed || !mounted) return;
+        ref.read(catalogMockProvider.notifier).deleteMenuItem(item.id);
+        RToast.show(
+          context,
+          message: 'Oke, menu "${item.name}" udah dihapus.',
+          tone: RToastTone.success,
+        );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final data = ref.watch(
@@ -137,35 +189,38 @@ class _CatalogMenuTabSectionState extends ConsumerState<CatalogMenuTabSection> {
           ),
           child: Column(
             children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: RTextField(
-                      key: const ValueKey('catalog_menu_search_field'),
-                      controller: _searchController,
-                      hint: 'Cari menu apa nih?',
-                      size: RTextFieldSize.small,
-                      variant: RTextFieldVariant.outlined,
-                      prefixIcon: const Icon(LucideIcons.search),
-                      suffixIcon: _query.isNotEmpty
-                          ? IconButton(
-                              tooltip: 'Bersihkan pencarian',
-                              onPressed: () {
-                                _searchController.clear();
-                                setState(() => _query = '');
-                              },
-                              icon: const Icon(LucideIcons.x, size: 16),
-                            )
-                          : null,
-                      onChanged: (value) => setState(() => _query = value),
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(
+                      child: RTextField(
+                        key: const ValueKey('catalog_menu_search_field'),
+                        controller: _searchController,
+                        hint: 'Cari menu apa nih?',
+                        size: RTextFieldSize.small,
+                        variant: RTextFieldVariant.outlined,
+                        prefixIcon: const Icon(LucideIcons.search),
+                        suffixIcon: _query.isNotEmpty
+                            ? RFieldIconAction(
+                                tooltip: 'Bersihkan pencarian',
+                                onTap: () {
+                                  _searchController.clear();
+                                  setState(() => _query = '');
+                                },
+                                icon: const Icon(LucideIcons.x, size: 16),
+                              )
+                            : null,
+                        onChanged: (value) => setState(() => _query = value),
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 8),
-                  _StatusFilterButton(
-                    filter: _availabilityFilter,
-                    onTap: _openStatusFilterSheet,
-                  ),
-                ],
+                    const SizedBox(width: 8),
+                    _StatusFilterButton(
+                      filter: _availabilityFilter,
+                      onTap: _openStatusFilterSheet,
+                    ),
+                  ],
+                ),
               ),
               const SizedBox(height: 10),
               SizedBox(
@@ -242,20 +297,9 @@ class _CatalogMenuTabSectionState extends ConsumerState<CatalogMenuTabSection> {
                         item: item,
                         category: category,
                         onTap: () => widget.onEditItem(item),
-                        onToggleAvailability: (next) {
-                          ref
-                              .read(catalogMockProvider.notifier)
-                              .toggleMenuAvailability(item.id, next);
-                          RToast.show(
-                            context,
-                            message: next
-                                ? 'Sip, ${item.name} siap dijual lagi!'
-                                : 'Oke, ${item.name} ditandai habis dulu.',
-                            tone: next
-                                ? RToastTone.success
-                                : RToastTone.warning,
-                          );
-                        },
+                        onLongPress: () => _handleLongPress(item),
+                        onToggleAvailability: (next) =>
+                            _toggleAvailability(item, next),
                       ),
                     );
                   },
@@ -290,7 +334,7 @@ class _StatusFilterButton extends StatelessWidget {
       child: Material(
         color: isFiltered ? colorScheme.primary : colorScheme.surface,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(PosTokens.controlRadiusMedium),
+          borderRadius: BorderRadius.circular(PosTokens.controlRadiusSmall),
           side: BorderSide(
             color: isFiltered
                 ? colorScheme.primary
@@ -301,11 +345,11 @@ class _StatusFilterButton extends StatelessWidget {
         child: InkWell(
           key: const ValueKey('catalog_menu_status_filter_button'),
           onTap: onTap,
-          borderRadius: BorderRadius.circular(PosTokens.controlRadiusMedium),
+          borderRadius: BorderRadius.circular(PosTokens.controlRadiusSmall),
           child: Container(
-            height: 42,
             constraints: const BoxConstraints(
               minWidth: PosTokens.minTouchTarget,
+              minHeight: PosTokens.controlHeightSmall,
             ),
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: Row(
@@ -371,138 +415,158 @@ class _MenuItemManageCard extends StatelessWidget {
     required this.item,
     required this.category,
     required this.onTap,
+    required this.onLongPress,
     required this.onToggleAvailability,
   });
 
   final MenuItem item;
   final MenuCategory? category;
   final VoidCallback onTap;
+  final VoidCallback onLongPress;
   final ValueChanged<bool> onToggleAvailability;
+
+  String? _resolveSubtitle() {
+    final parts = <String>[
+      if (category != null && category!.name.trim().isNotEmpty)
+        category!.name.trim(),
+      if (item.variants.isNotEmpty) '${item.variants.length} varian',
+      if (item.modifierGroupIds.isNotEmpty)
+        '${item.modifierGroupIds.length} add-on',
+    ];
+    if (parts.isNotEmpty) {
+      return parts.join(' • ');
+    }
+    final description = item.description?.trim();
+    if (description != null && description.isNotEmpty) {
+      return description;
+    }
+    return null;
+  }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final textTheme = theme.textTheme;
-    final hasRange = item.hasVariants && item.minPrice != item.maxPrice;
+    final textScale = MediaQuery.textScalerOf(context)
+        .scale(1.0)
+        .clamp(1.0, 1.4);
+    final contentMinHeight = 88.0 + ((textScale - 1.0) * 44.0);
+    final hasPriceRange = item.hasVariants && item.minPrice != item.maxPrice;
+    final subtitle = _resolveSubtitle();
+    final priceColor = item.isAvailable
+        ? colorScheme.primary
+        : colorScheme.onSurfaceVariant;
+    final priceStyle = textTheme.titleSmall?.copyWith(
+      height: 1.15,
+      fontWeight: FontWeight.w800,
+      color: priceColor,
+      fontFeatures: const [FontFeature.tabularFigures()],
+    );
 
     return RCard(
-      key: ValueKey('manage_menu_card_${item.id}'),
-      padding: const EdgeInsets.all(12),
-      onTap: onTap,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          MenuThumbnail(
-            name: item.name,
-            tone: item.monogramTone,
-            hasMockPhoto: item.hasMockPhoto,
-            isAvailable: item.isAvailable,
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Flexible(
-                      child: Text(
-                        item.name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: item.isAvailable
-                              ? colorScheme.onSurface
-                              : colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                    ),
-                    if (!item.isAvailable) ...[
-                      const SizedBox(width: 6),
-                      const RBadge(
-                        label: 'Habis',
-                        tone: RBadgeTone.error,
-                        size: RBadgeSize.small,
-                      ),
-                    ],
-                  ],
-                ),
-                const SizedBox(height: 3),
-                if (hasRange)
-                  Row(
+      variant: RCardVariant.elevated,
+      padding: EdgeInsets.zero,
+      child: InkWell(
+        key: ValueKey('manage_menu_card_${item.id}'),
+        onTap: onTap,
+        onLongPress: onLongPress,
+        borderRadius: BorderRadius.circular(PosTokens.cardRadius),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(10, 10, 12, 10),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              MenuCardThumbnail(isAvailable: item.isAvailable),
+              const SizedBox(width: 12),
+              Expanded(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: contentMinHeight),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      RMoneyText(
-                        item.minPrice,
-                        style: textTheme.bodyMedium?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: colorScheme.primary,
-                        ),
-                      ),
-                      Text(
-                        ' – ',
-                        style: textTheme.bodyMedium?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: colorScheme.primary,
-                        ),
-                      ),
-                      Flexible(
-                        child: RMoneyText(
-                          item.maxPrice,
-                          style: textTheme.bodyMedium?.copyWith(
-                            fontWeight: FontWeight.w700,
-                            color: colorScheme.primary,
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  item.name,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: textTheme.titleSmall?.copyWith(
+                                    fontWeight: FontWeight.w700,
+                                    height: 1.18,
+                                    color: item.isAvailable
+                                        ? colorScheme.onSurface
+                                        : colorScheme.onSurfaceVariant,
+                                  ),
+                                ),
+                              ),
+                              if (!item.isAvailable) ...[
+                                const SizedBox(width: 8),
+                                const RBadge(
+                                  label: 'Habis',
+                                  tone: RBadgeTone.error,
+                                  variant: RBadgeVariant.tonal,
+                                  size: RBadgeSize.small,
+                                ),
+                              ],
+                            ],
                           ),
-                        ),
+                          if (subtitle != null) ...[
+                            const SizedBox(height: 3),
+                            Text(
+                              subtitle,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: textTheme.labelSmall?.copyWith(
+                                color: colorScheme.onSurfaceVariant,
+                                height: 1.2,
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Expanded(
+                            child: hasPriceRange
+                                ? Align(
+                                    alignment: Alignment.centerLeft,
+                                    child: FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      alignment: Alignment.centerLeft,
+                                      child: Text(
+                                        '${RMoneyText.formatRupiah(item.minPrice)} – ${RMoneyText.formatRupiah(item.maxPrice, prefix: '')}',
+                                        maxLines: 1,
+                                        style: priceStyle,
+                                      ),
+                                    ),
+                                  )
+                                : RMoneyText(item.minPrice, style: priceStyle),
+                          ),
+                          const SizedBox(width: 4),
+                          RSwitch(
+                            key: ValueKey('manage_menu_switch_${item.id}'),
+                            value: item.isAvailable,
+                            size: RSwitchSize.small,
+                            onChanged: onToggleAvailability,
+                          ),
+                        ],
                       ),
                     ],
-                  )
-                else
-                  RMoneyText(
-                    item.minPrice,
-                    style: textTheme.bodyMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
-                      color: colorScheme.primary,
-                    ),
                   ),
-                const SizedBox(height: 6),
-                Wrap(
-                  spacing: 6,
-                  runSpacing: 4,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    if (category != null)
-                      RBadge(
-                        label: category!.name,
-                        tone: RBadgeTone.neutral,
-                        size: RBadgeSize.small,
-                      ),
-                    if (item.hasVariants)
-                      RBadge(
-                        label: '${item.variants.length} Varian',
-                        tone: RBadgeTone.info,
-                        size: RBadgeSize.small,
-                      ),
-                    if (item.modifierGroupIds.isNotEmpty)
-                      RBadge(
-                        label: '${item.modifierGroupIds.length} Add-On',
-                        tone: RBadgeTone.teal,
-                        size: RBadgeSize.small,
-                      ),
-                  ],
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
-          const SizedBox(width: 6),
-          RSwitch(
-            key: ValueKey('manage_menu_switch_${item.id}'),
-            value: item.isAvailable,
-            size: RSwitchSize.small,
-            onChanged: onToggleAvailability,
-          ),
-        ],
+        ),
       ),
     );
   }
