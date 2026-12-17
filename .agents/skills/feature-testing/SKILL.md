@@ -39,6 +39,8 @@ Write comprehensive unit and widget tests for a feature under `test/features/<fe
   - Wrap `<Feature>Page` in `ProviderScope(overrides: [...])` + `MaterialApp`.
   - Verify **loading**, **data**, **empty**, and **error** UI states, mobile viewport overflow safety, and key cashier interactions (taps, quantity changes, bottom sheet modifiers, entitlement lock badges).
   - For screens with repeating ambient animations (`AnimationController.repeat()`), drive transitions deterministically with `tester.pump(Duration(...))` instead of `pumpAndSettle()` to avoid animation-settlement timeouts.
+  - When a test interaction triggers `RToast`, remember it renders a top-aligned `OverlayEntry` for ~4 seconds that can intercept subsequent taps near the top of the viewport; run `await tester.pump(const Duration(seconds: 4)); await tester.pumpAndSettle();` before tapping top-area controls again or ending the test.
+  - When switching `MaterialApp.theme` between `AppTheme.light` and `AppTheme.dark` mid-test, call `await tester.pumpAndSettle()` so `AnimatedTheme` finishes transitioning before asserting colors.
 
 ### 4. Execute & Verify
 Run:
